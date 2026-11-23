@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог відеоігор — Демченко Станіслав, ІН 42/1</title>
+  <meta name="description" content="Лабораторна робота №2: семантична структура каталогу відеоігор без CSS.">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <p class="site-brand"><strong>Video Games Catalog</strong> — персональний каталог відеоігор</p>
+    <nav class="main-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="#filters">Фільтри</a></li>
+        <li><a href="#catalog">Каталог ігор</a></li>
+        <li><a href="#about-project">Про проєкт</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>Каталог відеоігор</h1>
+
+    <section id="filters" class="filters-section" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Фільтрація та сортування</h2>
+      <form id="filter-form" action="#catalog" method="get">
+        <fieldset>
+          <legend>Параметри відбору ігор</legend>
+          <p>
+            <label for="search-query">Пошук за назвою:</label>
+            <input type="search" id="search-query" name="q" placeholder="Наприклад, Skyrim">
+          </p>
+          <p>
+            <label for="genre-filter">Жанр:</label>
+            <select id="genre-filter" name="genre">
+              <option value="all">Усі жанри</option>
+              <option value="arpg">Action RPG</option>
+              <option value="rpg">RPG</option>
+              <option value="strategy">Стратегія</option>
+              <option value="shooter">Шутер</option>
+              <option value="moba">MOBA</option>
+            </select>
+          </p>
+          <p>
+            <label for="sort-by">Сортувати за:</label>
+            <select id="sort-by" name="sort">
+              <option value="title">Назвою</option>
+              <option value="year">Роком виходу</option>
+              <option value="hours">Часом проходження</option>
+            </select>
+          </p>
+          <p>
+            <input type="checkbox" id="completed-only" name="completed">
+            <label for="completed-only">Показати лише пройдені</label>
+          </p>
+          <p>
+            <button type="submit">Застосувати</button>
+            <button type="reset">Скинути</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="catalog" class="catalog-section" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Колекція ігор</h2>
+      <ul id="games-list" class="games-list">
+        <li>
+          <article id="game-poe2" class="game-card">
+            <h3>Path of Exile 2</h3>
+            <img
+              src="./assets/img/poe2-800.jpg"
+              srcset="./assets/img/poe2-400.jpg 400w, ./assets/img/poe2-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, 400px"
+              alt="Обкладинка гри Path of Exile 2"
+              title="Path of Exile 2 — Action RPG"
+              width="400"
+              height="225"
+              fetchpriority="high"
+            >
+            <dl>
+              <dt>Жанр</dt>
+              <dd>Action RPG</dd>
+              <dt>Рік виходу</dt>
+              <dd><time datetime="2024">2024</time></dd>
+              <dt>Час проходження</dt>
+              <dd><data value="120">120 год</data></dd>
+              <dt>Статус</dt>
+              <dd>У процесі</dd>
+            </dl>
+            <p>Темна ізометрична Action RPG із глибокою системою крафту, розгалуженим деревом пасивних навичок та складним ендгейм-контентом.</p>
+          </article>
+        </li>
+
+        <li>
+          <article id="game-skyrim" class="game-card">
+            <h3>The Elder Scrolls V: Skyrim</h3>
+            <img
+              src="./assets/img/skyrim-800.jpg"
+              srcset="./assets/img/skyrim-400.jpg 400w, ./assets/img/skyrim-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, 400px"
+              alt="Обкладинка гри The Elder Scrolls V: Skyrim"
+              title="The Elder Scrolls V: Skyrim — RPG"
+              width="400"
+              height="225"
+              loading="lazy"
+            >
+            <dl>
+              <dt>Жанр</dt>
+              <dd>RPG</dd>
+              <dt>Рік виходу</dt>
+              <dd><time datetime="2011">2011</time></dd>
+              <dt>Час проходження</dt>
+              <dd><data value="110">110 год</data></dd>
+              <dt>Статус</dt>
+              <dd>Пройдено</dd>
+            </dl>
+            <p>Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою користувацьких модифікацій.</p>
+          </article>
+        </li>
+
+        <li>
+          <article id="game-civ6" class="game-card">
+            <h3>Sid Meier's Civilization VI</h3>
+            <img
+              src="./assets/img/civ6-800.jpg"
+              srcset="./assets/img/civ6-400.jpg 400w, ./assets/img/civ6-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, 400px"
+              alt="Обкладинка гри Sid Meier's Civilization VI"
+              title="Sid Meier's Civilization VI — Стратегія"
+              width="400"
+              height="225"
+              loading="lazy"
+            >
+            <dl>
+              <dt>Жанр</dt>
+              <dd>Стратегія</dd>
+              <dt>Рік виходу</dt>
+              <dd><time datetime="2016">2016</time></dd>
+              <dt>Час проходження</dt>
+              <dd><data value="45">45 год</data></dd>
+              <dt>Статус</dt>
+              <dd>Пройдено</dd>
+            </dl>
+            <p>Покрокова 4X-стратегія, у якій гравець розвиває власну цивілізацію від античних поселень до освоєння космосу через дипломатію, науку або війну.</p>
+          </article>
+        </li>
+
+        <li>
+          <article id="game-kcd" class="game-card">
+            <h3>Kingdom Come: Deliverance</h3>
+            <img
+              src="./assets/img/kcd-800.jpg"
+              srcset="./assets/img/kcd-400.jpg 400w, ./assets/img/kcd-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, 400px"
+              alt="Обкладинка гри Kingdom Come: Deliverance"
+              title="Kingdom Come: Deliverance — RPG"
+              width="400"
+              height="225"
+              loading="lazy"
+            >
+            <dl>
+              <dt>Жанр</dt>
+              <dd>RPG</dd>
+              <dt>Рік виходу</dt>
+              <dd><time datetime="2018">2018</time></dd>
+              <dt>Час проходження</dt>
+              <dd><data value="75">75 год</data></dd>
+              <dt>Статус</dt>
+              <dd>Пройдено</dd>
+            </dl>
+            <p>Реалістична історична RPG без магії, події якої розгортаються в Богемії XV століття з акцентом на автентичне фехтування та нелінійні квести.</p>
+          </article>
+        </li>
+
+        <li>
+          <article id="game-cs2" class="game-card">
+            <h3>Counter-Strike 2</h3>
+            <img
+              src="./assets/img/cs2-800.jpg"
+              srcset="./assets/img/cs2-400.jpg 400w, ./assets/img/cs2-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, 400px"
+              alt="Обкладинка гри Counter-Strike 2"
+              title="Counter-Strike 2 — Шутер"
+              width="400"
+              height="225"
+              loading="lazy"
+            >
+            <dl>
+              <dt>Жанр</dt>
+              <dd>Шутер</dd>
+              <dt>Рік виходу</dt>
+              <dd><time datetime="2023">2023</time></dd>
+              <dt>Час проходження</dt>
+              <dd><data value="200">200 год</data></dd>
+              <dt>Статус</dt>
+              <dd>У процесі</dd>
+            </dl>
+            <p>Змагальний тактичний шутер від першої особи на рушії Source 2 з оновленою фізикою димових гранат і субтіковою архітектурою серверів.</p>
+          </article>
+        </li>
+
+        <li>
+          <article id="game-dota2" class="game-card">
+            <h3>Dota 2</h3>
+            <img
+              src="./assets/img/dota2-800.jpg"
+              srcset="./assets/img/dota2-400.jpg 400w, ./assets/img/dota2-800.jpg 800w"
+              sizes="(max-width: 600px) 100vw, 400px"
+              alt="Обкладинка гри Dota 2"
+              title="Dota 2 — MOBA"
+              width="400"
+              height="225"
+              loading="lazy"
+            >
+            <dl>
+              <dt>Жанр</dt>
+              <dd>MOBA</dd>
+              <dt>Рік виходу</dt>
+              <dd><time datetime="2013">2013</time></dd>
+              <dt>Час проходження</dt>
+              <dd><data value="300">300 год</data></dd>
+              <dt>Статус</dt>
+              <dd>У процесі</dd>
+            </dl>
+            <p>Командна стратегічна MOBA-гра у форматі 5 на 5 із понад сотнею унікальних героїв, складною економікою та високими вимогами до макроконтролю.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside id="about-project" class="project-aside" aria-labelledby="about-heading">
+    <h2 id="about-heading">Про проєкт та автора</h2>
+    <p>Навчальний каталог розроблено студентом групи ІН 42/1 Демченком Станіславом у межах курсу клієнтських технологій вебпрограмування.</p>
+  </aside>
+
+  <footer id="contacts" class="site-footer">
+    <address>
+      Автор: Демченко Станіслав, група ІН 42/1 —
+      <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
+    </address>
+    <p><small>&copy; <time datetime="2026">2026</time> — Лабораторна робота №2, Клієнтські технології вебпрограмування.</small></p>
+  </footer>
+</body>
+</html>
