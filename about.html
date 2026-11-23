@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Про проєкт - Video Games Catalog</title>
+  <meta name="description" content="Інформація про навчальний проєкт Video Games Catalog: інструкція користувача, демонстрація ігрового процесу та часті запитання.">
+  <link rel="icon" href="./favicon.ico">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
+    <nav class="main-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./about.html" aria-current="page">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>Про проєкт</h1>
+    <p>
+      <strong>Video Games Catalog</strong> - це навчальний вебзастосунок для систематизації власної колекції відеоігор,
+      обліку пройдених тайтлів, перегляду характеристик та порівняння системних вимог.
+    </p>
+
+    <nav class="page-toc" aria-label="На цій сторінці">
+      <p>На цій сторінці:</p>
+      <ul>
+        <li><a href="#how-to-use">Як користуватися каталогом</a></li>
+        <li><a href="#roadmap">Заплановані можливості</a></li>
+        <li><a href="#media-demo">Запис ігрового процесу</a></li>
+        <li><a href="#faq">Часті запитання</a></li>
+        <li><a href="#author-contact">Контакти автора</a></li>
+      </ul>
+    </nav>
+
+    <section id="how-to-use" aria-labelledby="how-to-use-heading">
+      <h2 id="how-to-use-heading">Як користуватися каталогом</h2>
+      <ol>
+        <li>Відкрийте головну сторінку <a href="./index.html">Каталог</a>, щоб переглянути весь перелік доступних відеоігор.</li>
+        <li>Задайте потрібний жанр, пошуковий запит або критерій сортування у формі фільтрів.</li>
+        <li>Натисніть на назву обраної гри, щоб перейти на сторінку з детальним описом і системними вимогами.</li>
+        <li>Використовуйте хлібні крихти або посилання повернення для швидкої навігації назад до колекції.</li>
+      </ol>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading">Можливості, що з'являться в наступних роботах</h2>
+      <ul>
+        <li>Адаптивне оформлення інтерфейсу засобами сучасного CSS (Grid, Flexbox, змінні теми).</li>
+        <li>Динамічна фільтрація, пошук у реальному часі та сортування карток за допомогою JavaScript.</li>
+        <li>Автоматичне наповнення сторінки деталей даними обраної гри без дублювання HTML-файлів.</li>
+        <li>Завантаження колекції ігор та збереження статусів проходження через REST API.</li>
+      </ul>
+    </section>
+
+    <section id="media-demo" aria-labelledby="media-demo-heading">
+      <h2 id="media-demo-heading">Запис ігрового процесу</h2>
+      <figure>
+        <video controls width="640" height="360" preload="metadata" poster="./media/preview.jpg">
+          <source src="./media/gameplay.webm" type="video/webm">
+          <source src="./media/gameplay.mp4" type="video/mp4">
+          <track kind="captions" src="./media/gameplay.uk.vtt" srclang="uk" label="Українська" default>
+          <p>
+            Ваш браузер не підтримує вбудоване відтворення відео.
+            <a href="./media/gameplay.mp4">Завантажте відеофайл у форматі MP4</a>.
+          </p>
+        </video>
+        <figcaption>Короткий фрагмент ігрового процесу Path of Exile 2 з українськими субтитрами.</figcaption>
+      </figure>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Часті запитання</h2>
+      <details name="faq" open>
+        <summary>Чому зараз сайт відображається без візуальних стилів?</summary>
+        <p>На етапі лабораторних робіт № 2 та № 3 свідомо не підключається CSS, щоб перевірити чистоту семантичної структури, доступність і логіку документа без візуальної обгортки.</p>
+      </details>
+      <details name="faq">
+        <summary>Чому всі картки каталогу ведуть на одну сторінку деталей?</summary>
+        <p>У межах чистого HTML створено еталонний шаблон сторінки деталей. У наступних роботах із JavaScript вміст сторінки буде генеруватися динамічно залежно від вибраної гри.</p>
+      </details>
+      <details name="faq">
+        <summary>Як формується орієнтовний час проходження в картках?</summary>
+        <p>Час проходження відображає середню тривалість основної кампанії разом із додатковими активностями та збережений у машиночитаному тезі <code>&lt;data&gt;</code> для майбутнього сортування.</p>
+      </details>
+    </section>
+
+    <section id="author-contact" aria-labelledby="author-contact-heading">
+      <h2 id="author-contact-heading">Контакти автора</h2>
+      <address>
+        Демченко Станіслав, студент групи ІН 42/1<br>
+        Сумський державний університет, факультет ЕлІТ<br>
+        Електронна пошта: <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a><br>
+        GitHub: <a href="https://github.com/yasuuonx/video-games-catalog">github.com/yasuuonx/video-games-catalog</a>
+      </address>
+    </section>
+  </main>
+
+  <footer id="contacts" class="site-footer">
+    <address>
+      Автор: Демченко Станіслав, група ІН 42/1 -
+      <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
+    </address>
+    <p><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
+  </footer>
+</body>
+</html>
