@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редагування: The Elder Scrolls V: Skyrim - Video Games Catalog</title>
+  <meta name="description" content="Форма редагування запису гри The Elder Scrolls V: Skyrim у навчальній панелі адміністрування.">
+  <link rel="icon" href="./favicon.ico">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
+    <nav class="main-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="./admin.html">Адміністрування</a></li>
+        <li aria-current="page">Редагування: The Elder Scrolls V: Skyrim</li>
+      </ol>
+    </nav>
+
+    <h1>Редагування: The Elder Scrolls V: Skyrim</h1>
+
+    <section id="edit-game" aria-labelledby="edit-game-heading">
+      <h2 id="edit-game-heading">Параметри запису</h2>
+      <form id="edit-game-form" action="./admin-edit.html" method="get">
+        <input type="hidden" name="id" value="game-skyrim">
+        <fieldset>
+          <legend>Основні дані</legend>
+          <p>
+            <label for="edit-game-title">Назва гри:</label>
+            <input id="edit-game-title" name="title" type="text" value="The Elder Scrolls V: Skyrim" required minlength="2" maxlength="100">
+          </p>
+          <p>
+            <label for="edit-game-code">Код гри в каталозі:</label>
+            <input id="edit-game-code" name="gameCode" type="text" value="RPG-002" required pattern="[A-Z]{2,4}-[0-9]{3}" aria-describedby="edit-game-code-hint">
+            <small id="edit-game-code-hint">Формат: від 2 до 4 великих латинських літер, дефіс і 3 цифри, наприклад RPG-002.</small>
+          </p>
+          <p>
+            <label for="edit-game-category">Жанр (категорія):</label>
+            <select id="edit-game-category" name="category" required>
+              <option value="">Оберіть жанр</option>
+              <option value="arpg">Action RPG</option>
+              <option value="rpg" selected>RPG</option>
+              <option value="strategy">Стратегія</option>
+              <option value="shooter">Шутер</option>
+              <option value="moba">MOBA</option>
+            </select>
+          </p>
+          <p>
+            <label for="edit-game-platform">Основна платформа:</label>
+            <select id="edit-game-platform" name="platform" required>
+              <option value="">Оберіть платформу</option>
+              <optgroup label="ПК">
+                <option value="pc-windows" selected>Windows (PC)</option>
+                <option value="pc-linux">Linux / SteamOS</option>
+                <option value="pc-macos">macOS</option>
+              </optgroup>
+              <optgroup label="Консолі">
+                <option value="ps5">PlayStation 5</option>
+                <option value="xbox-series">Xbox Series X/S</option>
+                <option value="nintendo-switch">Nintendo Switch</option>
+              </optgroup>
+            </select>
+          </p>
+          <p>
+            <label for="edit-game-playtime">Орієнтовний час проходження (год):</label>
+            <input id="edit-game-playtime" name="playtimeHours" type="number" value="110" min="1" max="2000" step="1" inputmode="numeric" required aria-describedby="edit-game-playtime-hint">
+            <small id="edit-game-playtime-hint">Ціле число від 1 до 2000 годин.</small>
+          </p>
+          <p>
+            <label for="edit-game-release-date">Дата виходу:</label>
+            <input id="edit-game-release-date" name="releaseDate" type="date" value="2011-11-11" min="1980-01-01" max="2027-12-31" required aria-describedby="edit-game-release-hint">
+            <small id="edit-game-release-hint">Дата релізу в межах від 1980-01-01 до 2027-12-31.</small>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Медіа, опис і статус</legend>
+          <p>
+            <label for="edit-game-cover">Замінити обкладинку гри:</label>
+            <input id="edit-game-cover" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="edit-game-cover-hint">
+            <small id="edit-game-cover-hint">Поточний файл: skyrim-800.jpg. Залиште поле порожнім, щоб не змінювати зображення.</small>
+          </p>
+          <p>
+            <label for="edit-game-description">Короткий опис:</label>
+            <textarea id="edit-game-description" name="description" rows="4" required minlength="10" maxlength="500" aria-describedby="edit-game-description-hint">Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою користувацьких модифікацій.</textarea>
+            <small id="edit-game-description-hint">Від 10 до 500 символів.</small>
+          </p>
+          <p>
+            <input id="edit-game-completed" name="isCompleted" type="checkbox" value="true" checked>
+            <label for="edit-game-completed">Гру пройдено</label>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Зберегти зміни</button>
+          <button type="reset">Скасувати зміни</button>
+        </p>
+      </form>
+    </section>
+
+    <p><a href="./admin.html">Повернутися до адміністрування</a></p>
+  </main>
+
+  <footer id="contacts" class="site-footer">
+    <nav class="footer-nav" aria-label="Службова навігація">
+      <ul>
+        <li><a href="./admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
+    <address>
+      Автор: Демченко Станіслав, група ІН 42/1 -
+      <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
+    </address>
+    <p><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
+  </footer>
+</body>
+</html>
