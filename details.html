@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Path of Exile 2 - Video Games Catalog</title>
-  <meta name="description" content="Детальний огляд відеогри Path of Exile 2: опис, характеристики та таблиця системних вимог.">
+  <meta name="description" content="Детальний огляд відеогри Path of Exile 2: опис, характеристики, таблиця системних вимог та форма відгуку.">
   <link rel="icon" href="./favicon.ico">
 </head>
 <body>
@@ -35,6 +35,7 @@
         <li><a href="#overview">Огляд гри</a></li>
         <li><a href="#characteristics">Основні характеристики</a></li>
         <li><a href="#requirements">Системні вимоги</a></li>
+        <li><a href="#review">Відгук</a></li>
       </ul>
     </nav>
 
@@ -125,10 +126,66 @@
       </table>
     </section>
 
+    <section id="review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Відгук</h2>
+      <p>Поділіться враженнями від проходження Path of Exile 2. Форма надсилається методом GET для навчальної перевірки параметрів у адресному рядку.</p>
+      <form id="review-form" action="./details.html#review" method="get">
+        <p>
+          <label for="reviewer-name">Ім'я:</label>
+          <input id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60">
+        </p>
+        <p>
+          <label for="reviewer-email">Електронна пошта:</label>
+          <input id="reviewer-email" name="reviewerEmail" type="email" autocomplete="email" required>
+        </p>
+        <p>
+          <label for="reviewer-phone">Телефон:</label>
+          <input id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+380[0-9]{9}" aria-describedby="reviewer-phone-hint">
+          <small id="reviewer-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</small>
+        </p>
+        <fieldset>
+          <legend>Оцінка гри</legend>
+          <p><label><input type="radio" name="rating" value="1" required> 1 - погано</label></p>
+          <p><label><input type="radio" name="rating" value="2"> 2 - нижче середнього</label></p>
+          <p><label><input type="radio" name="rating" value="3"> 3 - задовільно</label></p>
+          <p><label><input type="radio" name="rating" value="4"> 4 - добре</label></p>
+          <p><label><input type="radio" name="rating" value="5"> 5 - відмінно</label></p>
+        </fieldset>
+        <p>
+          <label for="played-platform">Платформа, на якій ви грали:</label>
+          <input id="played-platform" name="playedPlatform" type="text" list="platforms-datalist" required aria-describedby="played-platform-hint">
+          <datalist id="platforms-datalist">
+            <option value="Windows (PC)"></option>
+            <option value="Steam Deck"></option>
+            <option value="PlayStation 5"></option>
+            <option value="Xbox Series X/S"></option>
+          </datalist>
+          <small id="played-platform-hint">Оберіть варіант зі списку підказок або введіть власну платформу.</small>
+        </p>
+        <p>
+          <label for="review-comment">Коментар:</label>
+          <textarea id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+          <small id="review-comment-hint">Від 10 до 500 символів.</small>
+        </p>
+        <p>
+          <input id="rules-accepted" name="rulesAccepted" type="checkbox" value="yes" required>
+          <label for="rules-accepted">Погоджуюся з правилами публікації відгуку</label>
+        </p>
+        <p>
+          <button type="submit">Надіслати відгук</button>
+        </p>
+      </form>
+    </section>
+
     <p><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
   </main>
 
   <footer id="contacts" class="site-footer">
+    <nav class="footer-nav" aria-label="Службова навігація">
+      <ul>
+        <li><a href="./admin.html">Адміністрування</a></li>
+      </ul>
+    </nav>
     <address>
       Автор: Демченко Станіслав, група ІН 42/1 -
       <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
