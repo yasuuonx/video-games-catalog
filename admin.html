@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адміністрування каталогу - Video Games Catalog</title>
+  <meta name="description" content="Навчальна сторінка адміністрування каталогу відеоігор: таблиця елементів і форма додавання нової гри.">
+  <link rel="icon" href="./favicon.ico">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
+    <nav class="main-nav" aria-label="Основна навігація">
+      <ul>
+        <li><a href="./index.html">Каталог</a></li>
+        <li><a href="./about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>Адміністрування каталогу відеоігор</h1>
+    <p>
+      Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Перенесення посилання у підвал та вбудована перевірка полів у браузері
+      не захищають дані: справжній контроль доступу й остаточна валідація виконуються виключно на сервері.
+    </p>
+
+    <section id="admin-catalog" aria-labelledby="admin-catalog-heading">
+      <h2 id="admin-catalog-heading">Елементи каталогу</h2>
+      <p>На цьому етапі посилання «Редагувати» відкривають навчальну форму редагування із заповненими даними обраної гри.</p>
+      <table>
+        <caption>Перелік відеоігор у каталозі</caption>
+        <thead>
+          <tr>
+            <th scope="col">Назва</th>
+            <th scope="col">Жанр</th>
+            <th scope="col">Час проходження</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Path of Exile 2</th>
+            <td>Action RPG</td>
+            <td><data value="120">120 год</data></td>
+            <td>У процесі</td>
+            <td><a href="./admin-edit.html">Редагувати Path of Exile 2</a></td>
+          </tr>
+          <tr>
+            <th scope="row">The Elder Scrolls V: Skyrim</th>
+            <td>RPG</td>
+            <td><data value="110">110 год</data></td>
+            <td>Пройдено</td>
+            <td><a href="./admin-edit.html">Редагувати The Elder Scrolls V: Skyrim</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Sid Meier's Civilization VI</th>
+            <td>Стратегія</td>
+            <td><data value="45">45 год</data></td>
+            <td>Пройдено</td>
+            <td><a href="./admin-edit.html">Редагувати Sid Meier's Civilization VI</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Kingdom Come: Deliverance</th>
+            <td>RPG</td>
+            <td><data value="75">75 год</data></td>
+            <td>Пройдено</td>
+            <td><a href="./admin-edit.html">Редагувати Kingdom Come: Deliverance</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Counter-Strike 2</th>
+            <td>Шутер</td>
+            <td><data value="200">200 год</data></td>
+            <td>У процесі</td>
+            <td><a href="./admin-edit.html">Редагувати Counter-Strike 2</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Dota 2</th>
+            <td>MOBA</td>
+            <td><data value="300">300 год</data></td>
+            <td>У процесі</td>
+            <td><a href="./admin-edit.html">Редагувати Dota 2</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="add-game" aria-labelledby="add-game-heading">
+      <h2 id="add-game-heading">Додати нову гру</h2>
+      <form id="add-game-form" action="./admin.html" method="get">
+        <fieldset>
+          <legend>Основні дані</legend>
+          <p>
+            <label for="game-title">Назва гри:</label>
+            <input id="game-title" name="title" type="text" required minlength="2" maxlength="100">
+          </p>
+          <p>
+            <label for="game-code">Код гри в каталозі:</label>
+            <input id="game-code" name="gameCode" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" aria-describedby="game-code-hint">
+            <small id="game-code-hint">Формат: від 2 до 4 великих латинських літер, дефіс і 3 цифри, наприклад RPG-002 або ARPG-001.</small>
+          </p>
+          <p>
+            <label for="game-category">Жанр (категорія):</label>
+            <select id="game-category" name="category" required>
+              <option value="">Оберіть жанр</option>
+              <option value="arpg">Action RPG</option>
+              <option value="rpg">RPG</option>
+              <option value="strategy">Стратегія</option>
+              <option value="shooter">Шутер</option>
+              <option value="moba">MOBA</option>
+            </select>
+          </p>
+          <p>
+            <label for="game-platform">Основна платформа:</label>
+            <select id="game-platform" name="platform" required>
+              <option value="">Оберіть платформу</option>
+              <optgroup label="ПК">
+                <option value="pc-windows">Windows (PC)</option>
+                <option value="pc-linux">Linux / SteamOS</option>
+                <option value="pc-macos">macOS</option>
+              </optgroup>
+              <optgroup label="Консолі">
+                <option value="ps5">PlayStation 5</option>
+                <option value="xbox-series">Xbox Series X/S</option>
+                <option value="nintendo-switch">Nintendo Switch</option>
+              </optgroup>
+            </select>
+          </p>
+          <p>
+            <label for="game-playtime">Орієнтовний час проходження (год):</label>
+            <input id="game-playtime" name="playtimeHours" type="number" min="1" max="2000" step="1" inputmode="numeric" required aria-describedby="game-playtime-hint">
+            <small id="game-playtime-hint">Ціле число від 1 до 2000 годин.</small>
+          </p>
+          <p>
+            <label for="game-release-date">Дата виходу:</label>
+            <input id="game-release-date" name="releaseDate" type="date" min="1980-01-01" max="2027-12-31" required aria-describedby="game-release-hint">
+            <small id="game-release-hint">Дата релізу в межах від 1980-01-01 до 2027-12-31.</small>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Медіа, опис і статус</legend>
+          <p>
+            <label for="game-cover">Обкладинка гри:</label>
+            <input id="game-cover" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="game-cover-hint">
+            <small id="game-cover-hint">Необов'язково. Допустимі формати: JPEG, PNG або WebP.</small>
+          </p>
+          <p>
+            <label for="game-description">Короткий опис:</label>
+            <textarea id="game-description" name="description" rows="4" required minlength="10" maxlength="500" aria-describedby="game-description-hint"></textarea>
+            <small id="game-description-hint">Від 10 до 500 символів.</small>
+          </p>
+          <p>
+            <input id="game-completed" name="isCompleted" type="checkbox" value="true">
+            <label for="game-completed">Гру пройдено</label>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Додати</button>
+          <button type="reset">Очистити</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts" class="site-footer">
+    <nav class="footer-nav" aria-label="Службова навігація">
+      <ul>
+        <li><a href="./admin.html" aria-current="page">Адміністрування</a></li>
+      </ul>
+    </nav>
+    <address>
+      Автор: Демченко Станіслав, група ІН 42/1 -
+      <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
+    </address>
+    <p><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
+  </footer>
+</body>
+</html>
