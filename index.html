@@ -6,33 +6,34 @@
   <title>Каталог відеоігор - Video Games Catalog</title>
   <meta name="description" content="Персональний каталог відеоігор із фільтрацією, сортуванням та переходами на сторінки огляду.">
   <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
   <header id="top" class="site-header">
     <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
-    <nav class="main-nav" aria-label="Основна навігація">
-      <ul>
-        <li><a href="./index.html" aria-current="page">Каталог</a></li>
-        <li><a href="./about.html">Про проєкт</a></li>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="./index.html" aria-current="page">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="page-main">
     <h1>Каталог відеоігор</h1>
 
-    <section id="filters" class="filters-section" aria-labelledby="filters-heading">
+    <section id="filters" class="page-section" aria-labelledby="filters-heading">
       <h2 id="filters-heading">Фільтрація та сортування</h2>
-      <form id="filter-form" action="#catalog" method="get">
-        <fieldset>
-          <legend>Параметри відбору ігор</legend>
-          <p>
-            <label for="search-query">Пошук за назвою:</label>
-            <input type="search" id="search-query" name="q" placeholder="Наприклад, Skyrim">
+      <form id="filter-form" class="form" action="#catalog" method="get">
+        <fieldset class="form__group">
+          <legend class="form__legend">Параметри відбору ігор</legend>
+          <p class="form__row">
+            <label class="form__label" for="search-query">Пошук за назвою:</label>
+            <input class="form__field" type="search" id="search-query" name="q" placeholder="Наприклад, Skyrim">
           </p>
-          <p>
-            <label for="genre-filter">Жанр:</label>
-            <select id="genre-filter" name="genre">
+          <p class="form__row">
+            <label class="form__label" for="genre-filter">Жанр:</label>
+            <select class="form__field" id="genre-filter" name="genre">
               <option value="all">Усі жанри</option>
               <option value="arpg">Action RPG</option>
               <option value="rpg">RPG</option>
@@ -41,33 +42,34 @@
               <option value="moba">MOBA</option>
             </select>
           </p>
-          <p>
-            <label for="sort-by">Сортувати за:</label>
-            <select id="sort-by" name="sort">
+          <p class="form__row">
+            <label class="form__label" for="sort-by">Сортувати за:</label>
+            <select class="form__field" id="sort-by" name="sort">
               <option value="title">Назвою</option>
               <option value="year">Роком виходу</option>
               <option value="hours">Часом проходження</option>
             </select>
           </p>
-          <p>
-            <input type="checkbox" id="completed-only" name="completed">
+          <p class="form__choice">
+            <input class="form__choice-input" type="checkbox" id="completed-only" name="completed">
             <label for="completed-only">Показати лише пройдені</label>
           </p>
-          <p>
-            <button type="submit">Застосувати</button>
-            <button type="reset">Скинути</button>
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Застосувати</button>
+            <button class="button button--secondary" type="reset">Скинути</button>
           </p>
         </fieldset>
       </form>
     </section>
 
-    <section id="catalog" class="catalog-section" aria-labelledby="catalog-heading">
+    <section id="catalog" class="page-section" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Колекція ігор</h2>
-      <ul id="games-list" class="games-list">
-        <li>
-          <article id="game-poe2" class="game-card">
-            <h3><a href="./details.html">Path of Exile 2</a></h3>
+      <ul id="games-list" class="catalog-list">
+        <li class="catalog-list__item">
+          <article id="game-poe2" class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html">Path of Exile 2</a></h3>
             <img
+              class="card__image"
               src="./assets/img/poe2-800.jpg"
               srcset="./assets/img/poe2-400.jpg 400w, ./assets/img/poe2-800.jpg 800w"
               sizes="(max-width: 600px) 100vw, 400px"
@@ -77,24 +79,27 @@
               height="225"
               fetchpriority="high"
             >
-            <dl>
-              <dt>Жанр</dt>
-              <dd>Action RPG</dd>
-              <dt>Рік виходу</dt>
-              <dd><time datetime="2024">2024</time></dd>
-              <dt>Час проходження</dt>
-              <dd><data value="120">120 год</data></dd>
-              <dt>Статус</dt>
-              <dd>У процесі</dd>
+            <dl class="details-list">
+              <dt class="details-list__term">Жанр</dt>
+              <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
+              <dt class="details-list__term">Платформа</dt>
+              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+              <dt class="details-list__term">Рік виходу</dt>
+              <dd class="details-list__value"><time datetime="2024">2024</time></dd>
+              <dt class="details-list__term">Час проходження</dt>
+              <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
+              <dt class="details-list__term">Статус</dt>
+              <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
             </dl>
-            <p>Темна ізометрична Action RPG із глибокою системою крафту, розгалуженим деревом пасивних навичок та складним ендгейм-контентом.</p>
+            <p class="card__description">Темна ізометрична Action RPG із глибокою системою крафту, розгалуженим деревом пасивних навичок та складним ендгейм-контентом.</p>
           </article>
         </li>
 
-        <li>
-          <article id="game-skyrim" class="game-card">
-            <h3><a href="./details.html">The Elder Scrolls V: Skyrim</a></h3>
+        <li class="catalog-list__item">
+          <article id="game-skyrim" class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html">The Elder Scrolls V: Skyrim</a></h3>
             <img
+              class="card__image"
               src="./assets/img/skyrim-800.jpg"
               srcset="./assets/img/skyrim-400.jpg 400w, ./assets/img/skyrim-800.jpg 800w"
               sizes="(max-width: 600px) 100vw, 400px"
@@ -104,24 +109,27 @@
               height="225"
               loading="lazy"
             >
-            <dl>
-              <dt>Жанр</dt>
-              <dd>RPG</dd>
-              <dt>Рік виходу</dt>
-              <dd><time datetime="2011">2011</time></dd>
-              <dt>Час проходження</dt>
-              <dd><data value="110">110 год</data></dd>
-              <dt>Статус</dt>
-              <dd>Пройдено</dd>
+            <dl class="details-list">
+              <dt class="details-list__term">Жанр</dt>
+              <dd class="details-list__value"><span class="badge" data-category="rpg">RPG</span></dd>
+              <dt class="details-list__term">Платформа</dt>
+              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+              <dt class="details-list__term">Рік виходу</dt>
+              <dd class="details-list__value"><time datetime="2011">2011</time></dd>
+              <dt class="details-list__term">Час проходження</dt>
+              <dd class="details-list__value"><data class="card__metric" value="110">110 год</data></dd>
+              <dt class="details-list__term">Статус</dt>
+              <dd class="details-list__value"><span class="badge" data-status="completed">Пройдено</span></dd>
             </dl>
-            <p>Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою користувацьких модифікацій.</p>
+            <p class="card__description">Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою користувацьких модифікацій.</p>
           </article>
         </li>
 
-        <li>
-          <article id="game-civ6" class="game-card">
-            <h3><a href="./details.html">Sid Meier's Civilization VI</a></h3>
+        <li class="catalog-list__item">
+          <article id="game-civ6" class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html">Sid Meier's Civilization VI</a></h3>
             <img
+              class="card__image"
               src="./assets/img/civ6-800.jpg"
               srcset="./assets/img/civ6-400.jpg 400w, ./assets/img/civ6-800.jpg 800w"
               sizes="(max-width: 600px) 100vw, 400px"
@@ -131,24 +139,27 @@
               height="225"
               loading="lazy"
             >
-            <dl>
-              <dt>Жанр</dt>
-              <dd>Стратегія</dd>
-              <dt>Рік виходу</dt>
-              <dd><time datetime="2016">2016</time></dd>
-              <dt>Час проходження</dt>
-              <dd><data value="45">45 год</data></dd>
-              <dt>Статус</dt>
-              <dd>Пройдено</dd>
+            <dl class="details-list">
+              <dt class="details-list__term">Жанр</dt>
+              <dd class="details-list__value"><span class="badge" data-category="strategy">Стратегія</span></dd>
+              <dt class="details-list__term">Платформа</dt>
+              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+              <dt class="details-list__term">Рік виходу</dt>
+              <dd class="details-list__value"><time datetime="2016">2016</time></dd>
+              <dt class="details-list__term">Час проходження</dt>
+              <dd class="details-list__value"><data class="card__metric" value="45">45 год</data></dd>
+              <dt class="details-list__term">Статус</dt>
+              <dd class="details-list__value"><span class="badge" data-status="completed">Пройдено</span></dd>
             </dl>
-            <p>Покрокова 4X-стратегія, у якій гравець розвиває власну цивілізацію від античних поселень до освоєння космосу через дипломатію, науку або війну.</p>
+            <p class="card__description">Покрокова 4X-стратегія, у якій гравець розвиває власну цивілізацію від античних поселень до освоєння космосу через дипломатію, науку або війну.</p>
           </article>
         </li>
 
-        <li>
-          <article id="game-kcd" class="game-card">
-            <h3><a href="./details.html">Kingdom Come: Deliverance</a></h3>
+        <li class="catalog-list__item">
+          <article id="game-kcd" class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html">Kingdom Come: Deliverance</a></h3>
             <img
+              class="card__image"
               src="./assets/img/kcd-800.jpg"
               srcset="./assets/img/kcd-400.jpg 400w, ./assets/img/kcd-800.jpg 800w"
               sizes="(max-width: 600px) 100vw, 400px"
@@ -158,24 +169,27 @@
               height="225"
               loading="lazy"
             >
-            <dl>
-              <dt>Жанр</dt>
-              <dd>RPG</dd>
-              <dt>Рік виходу</dt>
-              <dd><time datetime="2018">2018</time></dd>
-              <dt>Час проходження</dt>
-              <dd><data value="75">75 год</data></dd>
-              <dt>Статус</dt>
-              <dd>Пройдено</dd>
+            <dl class="details-list">
+              <dt class="details-list__term">Жанр</dt>
+              <dd class="details-list__value"><span class="badge" data-category="rpg">RPG</span></dd>
+              <dt class="details-list__term">Платформа</dt>
+              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+              <dt class="details-list__term">Рік виходу</dt>
+              <dd class="details-list__value"><time datetime="2018">2018</time></dd>
+              <dt class="details-list__term">Час проходження</dt>
+              <dd class="details-list__value"><data class="card__metric" value="75">75 год</data></dd>
+              <dt class="details-list__term">Статус</dt>
+              <dd class="details-list__value"><span class="badge" data-status="completed">Пройдено</span></dd>
             </dl>
-            <p>Реалістична історична RPG без магії, події якої розгортаються в Богемії XV століття з акцентом на автентичне фехтування та нелінійні квести.</p>
+            <p class="card__description">Реалістична історична RPG без магії, події якої розгортаються в Богемії XV століття з акцентом на автентичне фехтування та нелінійні квести.</p>
           </article>
         </li>
 
-        <li>
-          <article id="game-cs2" class="game-card">
-            <h3><a href="./details.html">Counter-Strike 2</a></h3>
+        <li class="catalog-list__item">
+          <article id="game-cs2" class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html">Counter-Strike 2</a></h3>
             <img
+              class="card__image"
               src="./assets/img/cs2-800.jpg"
               srcset="./assets/img/cs2-400.jpg 400w, ./assets/img/cs2-800.jpg 800w"
               sizes="(max-width: 600px) 100vw, 400px"
@@ -185,24 +199,27 @@
               height="225"
               loading="lazy"
             >
-            <dl>
-              <dt>Жанр</dt>
-              <dd>Шутер</dd>
-              <dt>Рік виходу</dt>
-              <dd><time datetime="2023">2023</time></dd>
-              <dt>Час проходження</dt>
-              <dd><data value="200">200 год</data></dd>
-              <dt>Статус</dt>
-              <dd>У процесі</dd>
+            <dl class="details-list">
+              <dt class="details-list__term">Жанр</dt>
+              <dd class="details-list__value"><span class="badge" data-category="shooter">Шутер</span></dd>
+              <dt class="details-list__term">Платформа</dt>
+              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+              <dt class="details-list__term">Рік виходу</dt>
+              <dd class="details-list__value"><time datetime="2023">2023</time></dd>
+              <dt class="details-list__term">Час проходження</dt>
+              <dd class="details-list__value"><data class="card__metric" value="200">200 год</data></dd>
+              <dt class="details-list__term">Статус</dt>
+              <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
             </dl>
-            <p>Змагальний тактичний шутер від першої особи на рушії Source 2 з оновленою фізикою димових гранат і субтіковою архітектурою серверів.</p>
+            <p class="card__description">Змагальний тактичний шутер від першої особи на рушії Source 2 з оновленою фізикою димових гранат і субтіковою архітектурою серверів.</p>
           </article>
         </li>
 
-        <li>
-          <article id="game-dota2" class="game-card">
-            <h3><a href="./details.html">Dota 2</a></h3>
+        <li class="catalog-list__item">
+          <article id="game-dota2" class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html">Dota 2</a></h3>
             <img
+              class="card__image"
               src="./assets/img/dota2-800.jpg"
               srcset="./assets/img/dota2-400.jpg 400w, ./assets/img/dota2-800.jpg 800w"
               sizes="(max-width: 600px) 100vw, 400px"
@@ -212,17 +229,19 @@
               height="225"
               loading="lazy"
             >
-            <dl>
-              <dt>Жанр</dt>
-              <dd>MOBA</dd>
-              <dt>Рік виходу</dt>
-              <dd><time datetime="2013">2013</time></dd>
-              <dt>Час проходження</dt>
-              <dd><data value="300">300 год</data></dd>
-              <dt>Статус</dt>
-              <dd>У процесі</dd>
+            <dl class="details-list">
+              <dt class="details-list__term">Жанр</dt>
+              <dd class="details-list__value"><span class="badge" data-category="moba">MOBA</span></dd>
+              <dt class="details-list__term">Платформа</dt>
+              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+              <dt class="details-list__term">Рік виходу</dt>
+              <dd class="details-list__value"><time datetime="2013">2013</time></dd>
+              <dt class="details-list__term">Час проходження</dt>
+              <dd class="details-list__value"><data class="card__metric" value="300">300 год</data></dd>
+              <dt class="details-list__term">Статус</dt>
+              <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
             </dl>
-            <p>Командна стратегічна MOBA-гра у форматі 5 на 5 із понад сотнею унікальних героїв, складною економікою та високими вимогами до макроконтролю.</p>
+            <p class="card__description">Командна стратегічна MOBA-гра у форматі 5 на 5 із понад сотнею унікальних героїв, складною економікою та високими вимогами до макроконтролю.</p>
           </article>
         </li>
       </ul>
@@ -231,15 +250,15 @@
 
   <footer id="contacts" class="site-footer">
     <nav class="footer-nav" aria-label="Службова навігація">
-      <ul>
-        <li><a href="./admin.html">Адміністрування</a></li>
+      <ul class="footer-nav__list">
+        <li><a class="footer-nav__link" href="./admin.html">Адміністрування</a></li>
       </ul>
     </nav>
-    <address>
+    <address class="site-footer__address">
       Автор: Демченко Станіслав, група ІН 42/1 -
       <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
     </address>
-    <p><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
+    <p class="site-footer__copy"><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
   </footer>
 </body>
 </html>

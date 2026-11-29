@@ -6,32 +6,33 @@
   <title>Path of Exile 2 - Video Games Catalog</title>
   <meta name="description" content="Детальний огляд відеогри Path of Exile 2: опис, характеристики, таблиця системних вимог та форма відгуку.">
   <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
   <header id="top" class="site-header">
     <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
-    <nav class="main-nav" aria-label="Основна навігація">
-      <ul>
-        <li><a href="./index.html">Каталог</a></li>
-        <li><a href="./about.html">Про проєкт</a></li>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="page-main">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
-      <ol>
-        <li><a href="./index.html">Каталог</a></li>
-        <li><a href="./index.html#catalog">Action RPG</a></li>
-        <li aria-current="page">Path of Exile 2</li>
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
+        <li class="breadcrumbs__item"><a href="./index.html#catalog">Action RPG</a></li>
+        <li class="breadcrumbs__item" aria-current="page">Path of Exile 2</li>
       </ol>
     </nav>
 
     <h1>Path of Exile 2</h1>
 
     <nav class="page-toc" aria-label="На цій сторінці">
-      <p>На цій сторінці:</p>
-      <ul>
+      <p class="page-toc__title">На цій сторінці:</p>
+      <ul class="page-toc__list">
         <li><a href="#overview">Огляд гри</a></li>
         <li><a href="#characteristics">Основні характеристики</a></li>
         <li><a href="#requirements">Системні вимоги</a></li>
@@ -43,6 +44,7 @@
       <picture>
         <source type="image/webp" srcset="./assets/img/poe2-800.webp">
         <img
+          class="game-hero__image"
           src="./assets/img/poe2-800.jpg"
           alt="Темне фентезійне зображення локації та логотипа Path of Exile 2"
           width="800"
@@ -50,10 +52,10 @@
           fetchpriority="high"
         >
       </picture>
-      <figcaption>Офіційний промо-арт нової сюжетної кампанії Path of Exile 2 у світі Рекласт.</figcaption>
+      <figcaption class="game-hero__caption">Офіційний промо-арт нової сюжетної кампанії Path of Exile 2 у світі Рекласт.</figcaption>
     </figure>
 
-    <section id="overview" aria-labelledby="overview-heading">
+    <section id="overview" class="page-section text-measure" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Огляд гри</h2>
       <p>
         <cite>Path of Exile 2</cite> - це сучасна ізометрична <abbr title="Action Role-Playing Game">ARPG</abbr> нового покоління від студії
@@ -69,110 +71,112 @@
       </blockquote>
     </section>
 
-    <section id="characteristics" aria-labelledby="characteristics-heading">
+    <section id="characteristics" class="page-section" aria-labelledby="characteristics-heading">
       <h2 id="characteristics-heading">Основні характеристики</h2>
-      <dl>
-        <dt>Жанр (категорія)</dt>
-        <dd>Action RPG</dd>
-        <dt>Рік виходу</dt>
-        <dd><time datetime="2024">2024</time></dd>
-        <dt>Орієнтовний час проходження</dt>
-        <dd><data value="120">120 год</data></dd>
-        <dt>Статус проходження</dt>
-        <dd>У процесі</dd>
-        <dt>Розробник</dt>
-        <dd>Grinding Gear Games</dd>
+      <dl class="details-list">
+        <dt class="details-list__term">Жанр (категорія)</dt>
+        <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
+        <dt class="details-list__term">Платформа</dt>
+        <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+        <dt class="details-list__term">Рік виходу</dt>
+        <dd class="details-list__value"><time datetime="2024">2024</time></dd>
+        <dt class="details-list__term">Орієнтовний час проходження</dt>
+        <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
+        <dt class="details-list__term">Статус проходження</dt>
+        <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
+        <dt class="details-list__term">Розробник</dt>
+        <dd class="details-list__value">Grinding Gear Games</dd>
       </dl>
     </section>
 
-    <section id="requirements" aria-labelledby="requirements-heading">
+    <section id="requirements" class="page-section" aria-labelledby="requirements-heading">
       <h2 id="requirements-heading">Системні вимоги</h2>
-      <table>
-        <caption>Мінімальні та рекомендовані системні вимоги для ПК (Windows)</caption>
+      <table class="data-table">
+        <caption class="data-table__caption">Мінімальні та рекомендовані системні вимоги для ПК (Windows)</caption>
         <thead>
           <tr>
-            <th scope="col">Параметр</th>
-            <th scope="col">Мінімальні</th>
-            <th scope="col">Рекомендовані</th>
+            <th class="data-table__head-cell" scope="col">Параметр</th>
+            <th class="data-table__head-cell" scope="col">Мінімальні</th>
+            <th class="data-table__head-cell" scope="col">Рекомендовані</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Операційна система</th>
-            <td>Windows 10 64-bit</td>
-            <td>Windows 10 / 11 64-bit</td>
+            <th class="data-table__row-head" scope="row">Операційна система</th>
+            <td class="data-table__cell">Windows 10 64-bit</td>
+            <td class="data-table__cell">Windows 10 / 11 64-bit</td>
           </tr>
           <tr>
-            <th scope="row">Процесор</th>
-            <td>Intel Core i7-7700 або AMD Ryzen 5 2500X</td>
-            <td>Intel Core i5-10500 або AMD Ryzen 5 3700X</td>
+            <th class="data-table__row-head" scope="row">Процесор</th>
+            <td class="data-table__cell">Intel Core i7-7700 або AMD Ryzen 5 2500X</td>
+            <td class="data-table__cell">Intel Core i5-10500 або AMD Ryzen 5 3700X</td>
           </tr>
           <tr>
-            <th scope="row">Оперативна пам'ять</th>
-            <td><data value="8">8 ГБ</data></td>
-            <td><data value="16">16 ГБ</data></td>
+            <th class="data-table__row-head" scope="row">Оперативна пам'ять</th>
+            <td class="data-table__cell data-table__cell--numeric"><data value="8">8 ГБ</data></td>
+            <td class="data-table__cell data-table__cell--numeric"><data value="16">16 ГБ</data></td>
           </tr>
           <tr>
-            <th scope="row">Відеокарта</th>
-            <td>NVIDIA GeForce GTX 960 або Radeon RX 470</td>
-            <td>NVIDIA GeForce RTX 2060 або Radeon RX 5600XT</td>
+            <th class="data-table__row-head" scope="row">Відеокарта</th>
+            <td class="data-table__cell">NVIDIA GeForce GTX 960 або Radeon RX 470</td>
+            <td class="data-table__cell">NVIDIA GeForce RTX 2060 або Radeon RX 5600XT</td>
           </tr>
           <tr>
-            <th scope="row">Місце на накопичувачі</th>
-            <td><data value="100">100 ГБ</data> (SSD)</td>
-            <td><data value="100">100 ГБ</data> (NVMe SSD)</td>
+            <th class="data-table__row-head" scope="row">Місце на накопичувачі</th>
+            <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (SSD)</td>
+            <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (NVMe SSD)</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <section id="review" aria-labelledby="review-heading">
+    <section id="review" class="page-section" aria-labelledby="review-heading">
       <h2 id="review-heading">Відгук</h2>
-      <p>Поділіться враженнями від проходження Path of Exile 2. Форма надсилається методом GET для навчальної перевірки параметрів у адресному рядку.</p>
-      <form id="review-form" action="./details.html#review" method="get">
-        <p>
-          <label for="reviewer-name">Ім'я:</label>
-          <input id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60">
+      <p class="text-measure">Поділіться враженнями від проходження Path of Exile 2. Форма надсилається методом GET для навчальної перевірки параметрів у адресному рядку.</p>
+      <form id="review-form" class="form" action="./details.html#review" method="get">
+        <p class="form__row">
+          <label class="form__label" for="reviewer-name">Ім'я:</label>
+          <input class="form__field" id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60">
         </p>
-        <p>
-          <label for="reviewer-email">Електронна пошта:</label>
-          <input id="reviewer-email" name="reviewerEmail" type="email" autocomplete="email" required>
+        <p class="form__row">
+          <label class="form__label" for="reviewer-email">Електронна пошта:</label>
+          <input class="form__field" id="reviewer-email" name="reviewerEmail" type="email" autocomplete="email" required>
         </p>
-        <p>
-          <label for="reviewer-phone">Телефон:</label>
-          <input id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+380[0-9]{9}" aria-describedby="reviewer-phone-hint">
-          <small id="reviewer-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</small>
+        <p class="form__row">
+          <label class="form__label" for="reviewer-phone">Телефон:</label>
+          <input class="form__field" id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+380[0-9]{9}" aria-describedby="reviewer-phone-hint">
+          <small class="form__hint" id="reviewer-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</small>
         </p>
-        <fieldset>
-          <legend>Оцінка гри</legend>
-          <p><label><input type="radio" name="rating" value="1" required> 1 - погано</label></p>
-          <p><label><input type="radio" name="rating" value="2"> 2 - нижче середнього</label></p>
-          <p><label><input type="radio" name="rating" value="3"> 3 - задовільно</label></p>
-          <p><label><input type="radio" name="rating" value="4"> 4 - добре</label></p>
-          <p><label><input type="radio" name="rating" value="5"> 5 - відмінно</label></p>
+        <fieldset class="form__group">
+          <legend class="form__legend">Оцінка гри</legend>
+          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="1" required> 1 - погано</label></p>
+          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="2"> 2 - нижче середнього</label></p>
+          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="3"> 3 - задовільно</label></p>
+          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="4"> 4 - добре</label></p>
+          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="5"> 5 - відмінно</label></p>
         </fieldset>
-        <p>
-          <label for="played-platform">Платформа, на якій ви грали:</label>
-          <input id="played-platform" name="playedPlatform" type="text" list="platforms-datalist" required aria-describedby="played-platform-hint">
+        <p class="form__row">
+          <label class="form__label" for="played-platform">Платформа, на якій ви грали:</label>
+          <input class="form__field" id="played-platform" name="playedPlatform" type="text" list="platforms-datalist" required aria-describedby="played-platform-hint">
+          <small class="form__hint" id="played-platform-hint">Оберіть варіант зі списку підказок або введіть власну платформу.</small>
           <datalist id="platforms-datalist">
             <option value="Windows (PC)"></option>
             <option value="Steam Deck"></option>
             <option value="PlayStation 5"></option>
             <option value="Xbox Series X/S"></option>
           </datalist>
-          <small id="played-platform-hint">Оберіть варіант зі списку підказок або введіть власну платформу.</small>
         </p>
-        <p>
-          <label for="review-comment">Коментар:</label>
-          <textarea id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
-          <small id="review-comment-hint">Від 10 до 500 символів.</small>
+        <p class="form__row">
+          <label class="form__label" for="review-comment">Коментар:</label>
+          <textarea class="form__field" id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+          <small class="form__hint" id="review-comment-hint">Від 10 до 500 символів.</small>
         </p>
-        <p>
-          <input id="rules-accepted" name="rulesAccepted" type="checkbox" value="yes" required>
+        <p class="form__choice">
+          <input class="form__choice-input" id="rules-accepted" name="rulesAccepted" type="checkbox" value="yes" required>
           <label for="rules-accepted">Погоджуюся з правилами публікації відгуку</label>
         </p>
-        <p>
-          <button type="submit">Надіслати відгук</button>
+        <p class="form__actions">
+          <button class="button button--primary" type="submit">Надіслати відгук</button>
         </p>
       </form>
     </section>
@@ -182,15 +186,15 @@
 
   <footer id="contacts" class="site-footer">
     <nav class="footer-nav" aria-label="Службова навігація">
-      <ul>
-        <li><a href="./admin.html">Адміністрування</a></li>
+      <ul class="footer-nav__list">
+        <li><a class="footer-nav__link" href="./admin.html">Адміністрування</a></li>
       </ul>
     </nav>
-    <address>
+    <address class="site-footer__address">
       Автор: Демченко Станіслав, група ІН 42/1 -
       <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
     </address>
-    <p><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
+    <p class="site-footer__copy"><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
   </footer>
 </body>
 </html>
