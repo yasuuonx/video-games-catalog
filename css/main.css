@@ -608,3 +608,38 @@
     border-color: var(--color-accent);
   }
 }
+/* ==================================================
+   6. Темна тема (перевизначення токенів у base)
+   ================================================== */
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #0B1120;
+      --color-surface: #111827;
+      --color-surface-alt: #1E293B;
+      --color-text: #F1F5F9;
+      --color-text-muted: #94A3B8;
+      --color-accent: #10B981;
+      --color-accent-hover: #34D399;
+      --color-accent-text: #022C22;
+      --color-border: #64748B;
+      --color-focus: #34D399;
+      --color-error: #F87171;
+      --color-success: #34D399;
+      --color-badge-bg: #064E3B;
+      --color-badge-text: #A7F3D0;
+      --color-platform-bg: #0C4A6E;
+      --color-platform-text: #BAE6FD;
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+  }
+}
+
+/* ==================================================
+   7. Утиліти (utilities)
+   ================================================== */
+@layer utilities {
+  .text-measure {
+    max-inline-size: 65ch;
+  }
+}
