@@ -1,0 +1,74 @@
+@layer reset, base, components, utilities;
+
+/* ==================================================
+   1. Скидання базових стилів (reset)
+   ================================================== */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img {
+    max-inline-size: 100%;
+    block-size: auto;
+    display: block;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+/* ==================================================
+   2. Дизайн-токени світлої теми (base)
+   ================================================== */
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    /* Кольорова палітра світлої теми */
+    --color-bg: #F1F5F9;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #E2E8F0;
+    --color-text: #0F172A;
+    --color-text-muted: #475569;
+    --color-accent: #047857;
+    --color-accent-hover: #065F46;
+    --color-accent-text: #FFFFFF;
+    --color-border: #64748B;
+    --color-focus: #047857;
+    --color-error: #B91C1C;
+    --color-success: #047857;
+    --color-badge-bg: #D1FAE5;
+    --color-badge-text: #065F46;
+    --color-platform-bg: #E0F2FE;
+    --color-platform-text: #075985;
+
+    /* Шрифти */
+    --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+    --font-heading: "Segoe UI", system-ui, Roboto, sans-serif;
+    --font-mono: ui-monospace, Consolas, "Courier New", monospace;
+
+    /* Шкала відступів */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    /* Радіуси та тіні */
+    --radius-s: 6px;
+    --radius-card: 12px;
+    --radius-pill: 999px;
+    --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+}
