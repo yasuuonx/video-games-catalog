@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог відеоігор - Video Games Catalog</title>
-  <meta name="description" content="Персональний каталог відеоігор із фільтрацією, сортуванням та переходами на сторінки огляду.">
+  <meta name="description" content="Персональний каталог відеоігор із фільтрацією, сортуванням, статистикою та переходами на сторінки огляду.">
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
   <script type="module" src="./js/main.js"></script>
@@ -21,7 +21,7 @@
     <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 ігор</p>
     <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
       <label class="site-header__search-label" for="header-search">Пошук гри:</label>
-      <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
+      <input class="form__field site-header__search-input" id="header-search" name="query" type="search" placeholder="Наприклад, Skyrim">
       <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
     </form>
   </header>
@@ -35,14 +35,15 @@
         <div class="filter-form__controls">
           <p class="form__row filter-form__control">
             <label class="form__label" for="search-query">Пошук у каталозі:</label>
-            <input class="form__field" type="search" id="search-query" name="q" placeholder="Назва або жанр гри">
+            <input class="form__field" type="search" id="search-query" name="query" placeholder="Назва або ключове слово з опису">
           </p>
           <p class="form__row filter-form__control">
             <label class="form__label" for="sort-by">Сортувати за:</label>
             <select class="form__field" id="sort-by" name="sort">
-              <option value="title">Назвою</option>
-              <option value="year">Роком виходу</option>
-              <option value="hours">Часом проходження</option>
+              <option value="title-asc" selected>За назвою (А-Я)</option>
+              <option value="hours-asc">За часом проходження: спочатку коротші</option>
+              <option value="hours-desc">За часом проходження: спочатку довші</option>
+              <option value="date-desc">За датою виходу: спочатку нові</option>
             </select>
           </p>
         </div>
@@ -51,7 +52,7 @@
           <legend class="form__legend">Жанр (категорія)</legend>
           <div class="chips">
             <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="" checked>
+              <input class="chip__input" type="radio" name="category" value="all" checked>
               Усі
             </label>
             <label class="chip">
@@ -74,12 +75,16 @@
               <input class="chip__input" type="radio" name="category" value="moba">
               MOBA
             </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="simulator">
+              Симулятор
+            </label>
           </div>
         </fieldset>
 
         <div class="filter-form__bottom">
           <p class="form__choice">
-            <input class="form__choice-input" type="checkbox" id="completed-only" name="isCompleted" value="true">
+            <input class="form__choice-input" type="checkbox" id="completed-only" name="completedOnly" value="true">
             <label for="completed-only">Показати лише пройдені</label>
           </p>
           <p class="form__actions">
@@ -90,8 +95,14 @@
       </form>
     </section>
 
+    <section id="stats" class="page-section" aria-labelledby="stats-heading">
+      <h2 id="stats-heading">Статистика відібраних ігор</h2>
+      <dl id="catalog-stats" class="stats-grid"></dl>
+    </section>
+
     <section id="catalog" class="page-section" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Колекція ігор</h2>
+      <p id="results-count" class="catalog-status" aria-live="polite"></p>
       <ul id="games-list" class="catalog-list"></ul>
       <noscript>
         <p class="noscript-notice">Для відображення каталогу відеоігор увімкніть JavaScript у налаштуваннях браузера.</p>

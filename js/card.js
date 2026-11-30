@@ -5,6 +5,7 @@ import {
   formatHours,
   formatPrice,
 } from './format.js';
+import { createHighlightedText } from './highlight.js';
 
 function getStatusInfo(item) {
   if (!item.isAvailable) {
@@ -16,7 +17,7 @@ function getStatusInfo(item) {
   return { code: 'in-progress', label: 'У процесі' };
 }
 
-export function createCard(item, template, baseHref) {
+export function createCard(item, template, baseHref, query = '') {
   const fragment = template.content.cloneNode(true);
   const listItem = fragment.firstElementChild;
   const card = listItem.querySelector('.card');
@@ -30,7 +31,7 @@ export function createCard(item, template, baseHref) {
 
   const titleLink = card.querySelector('.card__title-link');
   titleLink.href = detailsUrl;
-  titleLink.textContent = item.title;
+  titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
   const image = card.querySelector('.card__image');
   image.src = item.coverImage;
