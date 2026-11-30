@@ -643,3 +643,107 @@
     max-inline-size: 65ch;
   }
 }
+/* ==================================================
+   8. Компонування засобами Flexbox - ЛР № 6 (components)
+   ================================================== */
+@layer components {
+  /* 8.1. Шапка, навігація, хлібні крихти та підвал */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .site-brand {
+    margin-block-end: 0;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .site-nav__item {
+    display: block;
+    margin-inline-end: 0;
+  }
+
+  .site-header__search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-inline-start: auto;
+    max-inline-size: 100%;
+  }
+
+  .site-header__search-label {
+    font-weight: 600;
+    font-size: 0.925rem;
+  }
+
+  .site-header__search-input {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
+    inline-size: auto;
+    max-inline-size: 100%;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-s);
+  }
+
+  .site-header__search-button {
+    flex: none;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+  }
+
+  .page-main {
+    max-inline-size: 76rem;
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .breadcrumbs__item + .breadcrumbs__item::before {
+    content: "/";
+    margin-inline-start: 0;
+    margin-inline-end: var(--space-xs);
+  }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .footer-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-end: 0;
+  }
+
+  .site-footer__address {
+    margin-block-end: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

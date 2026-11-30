@@ -17,6 +17,11 @@
         <li class="site-nav__item"><a class="site-nav__link" href="./about.html" aria-current="page">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
+      <label class="site-header__search-label" for="header-search">Пошук гри:</label>
+      <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
+      <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
+    </form>
   </header>
 
   <main id="main-content" class="page-main">
@@ -41,7 +46,7 @@
       <h2 id="how-to-use-heading">Як користуватися каталогом</h2>
       <ol>
         <li>Відкрийте головну сторінку <a href="./index.html">Каталог</a>, щоб переглянути весь перелік доступних відеоігор.</li>
-        <li>Задайте потрібний жанр, пошуковий запит або критерій сортування у формі фільтрів.</li>
+        <li>Задайте потрібний жанр через чипи, пошуковий запит або критерій сортування у формі фільтрів.</li>
         <li>Натисніть на назву обраної гри, щоб перейти на сторінку з детальним описом і системними вимогами.</li>
         <li>Використовуйте хлібні крихти або посилання повернення для швидкої навігації назад до колекції.</li>
       </ol>
@@ -50,7 +55,7 @@
     <section id="roadmap" class="page-section text-measure" aria-labelledby="roadmap-heading">
       <h2 id="roadmap-heading">Можливості, що з'являться в наступних роботах</h2>
       <ul>
-        <li>Адаптивне компонування інтерфейсу засобами Flexbox і CSS Grid.</li>
+        <li>Двовимірна сітка карток каталогу та каркас сторінки засобами CSS Grid.</li>
         <li>Динамічна фільтрація, пошук у реальному часі та сортування карток за допомогою JavaScript.</li>
         <li>Автоматичне наповнення сторінки деталей даними обраної гри без дублювання HTML-файлів.</li>
         <li>Завантаження колекції ігор та збереження статусів проходження через REST API.</li>
