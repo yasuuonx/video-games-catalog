@@ -7,6 +7,7 @@
   <meta name="description" content="Персональний каталог відеоігор із фільтрацією, сортуванням та переходами на сторінки огляду.">
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body class="page">
   <header id="top" class="site-header">
@@ -17,6 +18,7 @@
         <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 ігор</p>
     <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
       <label class="site-header__search-label" for="header-search">Пошук гри:</label>
       <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
@@ -90,187 +92,46 @@
 
     <section id="catalog" class="page-section" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Колекція ігор</h2>
-      <ul id="games-list" class="catalog-list">
-        <li class="catalog-list__item">
-          <article id="game-poe2" class="card">
-            <h3 class="card__title"><a class="card__title-link" href="./details.html">Path of Exile 2</a></h3>
-            <img
-              class="card__image"
-              src="./assets/img/poe2-800.jpg"
-              srcset="./assets/img/poe2-400.jpg 400w, ./assets/img/poe2-800.jpg 800w"
-              sizes="(max-width: 600px) 100vw, 400px"
-              alt="Обкладинка гри Path of Exile 2"
-              title="Path of Exile 2 - Action RPG"
-              width="400"
-              height="225"
-              fetchpriority="high"
-            >
-            <p class="card__description">Темна ізометрична Action RPG із глибокою системою крафту, розгалуженим деревом пасивних навичок та складним ендгейм-контентом.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <span class="badge" data-category="arpg">Action RPG</span>
-                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
-                <span class="badge" data-status="in-progress">У процесі</span>
-              </div>
-              <div class="card__bottom">
-                <data class="card__metric" value="120">120 год</data>
-                <time class="card__year" datetime="2024">2024</time>
-                <a class="card__details-link" href="./details.html">Детальніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
+      <ul id="games-list" class="catalog-list"></ul>
+      <noscript>
+        <p class="noscript-notice">Для відображення каталогу відеоігор увімкніть JavaScript у налаштуваннях браузера.</p>
+      </noscript>
 
+      <template id="game-card-template">
         <li class="catalog-list__item">
-          <article id="game-skyrim" class="card">
-            <h3 class="card__title"><a class="card__title-link" href="./details.html">The Elder Scrolls V: Skyrim</a></h3>
+          <article class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html">Назва гри</a></h3>
             <img
               class="card__image"
-              src="./assets/img/skyrim-800.jpg"
-              srcset="./assets/img/skyrim-400.jpg 400w, ./assets/img/skyrim-800.jpg 800w"
-              sizes="(max-width: 600px) 100vw, 400px"
-              alt="Обкладинка гри The Elder Scrolls V: Skyrim"
-              title="The Elder Scrolls V: Skyrim - RPG"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt=""
               width="400"
-              height="225"
+              height="533"
               loading="lazy"
             >
-            <p class="card__description">Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження.</p>
+            <div class="card__desc-box">
+              <p class="card__description" hidden></p>
+            </div>
             <div class="card__footer">
               <div class="card__meta">
-                <span class="badge" data-category="rpg">RPG</span>
-                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
-                <span class="badge" data-status="completed">Пройдено</span>
+                <span class="badge" data-field="category"></span>
+                <span class="badge badge--platform" data-field="platform"></span>
+                <span class="badge" data-field="status"></span>
               </div>
               <div class="card__bottom">
-                <data class="card__metric" value="110">110 год</data>
-                <time class="card__year" datetime="2011">2011</time>
+                <data class="card__metric" data-field="price" value="0"></data>
+                <data class="card__metric" data-field="hours" value="0"></data>
+                <time class="card__year" data-field="date" datetime="2026-01-01"></time>
+              </div>
+              <div class="card__actions">
+                <button class="button button--secondary card__action-btn" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+                <button class="button button--secondary card__action-btn" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
                 <a class="card__details-link" href="./details.html">Детальніше</a>
               </div>
             </div>
           </article>
         </li>
-
-        <li class="catalog-list__item">
-          <article id="game-civ6" class="card">
-            <h3 class="card__title"><a class="card__title-link" href="./details.html">Sid Meier's Civilization VI</a></h3>
-            <img
-              class="card__image"
-              src="./assets/img/civ6-800.jpg"
-              srcset="./assets/img/civ6-400.jpg 400w, ./assets/img/civ6-800.jpg 800w"
-              sizes="(max-width: 600px) 100vw, 400px"
-              alt="Обкладинка гри Sid Meier's Civilization VI"
-              title="Sid Meier's Civilization VI - Стратегія"
-              width="400"
-              height="225"
-              loading="lazy"
-            >
-            <p class="card__description">Покрокова 4X-стратегія, у якій гравець розвиває власну цивілізацію від античних поселень до освоєння космосу через дипломатію, науку або війну.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <span class="badge" data-category="strategy">Стратегія</span>
-                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
-                <span class="badge" data-status="completed">Пройдено</span>
-              </div>
-              <div class="card__bottom">
-                <data class="card__metric" value="45">45 год</data>
-                <time class="card__year" datetime="2016">2016</time>
-                <a class="card__details-link" href="./details.html">Детальніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog-list__item">
-          <article id="game-kcd" class="card">
-            <h3 class="card__title"><a class="card__title-link" href="./details.html">Kingdom Come: Deliverance</a></h3>
-            <img
-              class="card__image"
-              src="./assets/img/kcd-800.jpg"
-              srcset="./assets/img/kcd-400.jpg 400w, ./assets/img/kcd-800.jpg 800w"
-              sizes="(max-width: 600px) 100vw, 400px"
-              alt="Обкладинка гри Kingdom Come: Deliverance"
-              title="Kingdom Come: Deliverance - RPG"
-              width="400"
-              height="225"
-              loading="lazy"
-            >
-            <p class="card__description">Реалістична історична RPG без магії в Богемії XV століття.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <span class="badge" data-category="rpg">RPG</span>
-                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
-                <span class="badge" data-status="completed">Пройдено</span>
-              </div>
-              <div class="card__bottom">
-                <data class="card__metric" value="75">75 год</data>
-                <time class="card__year" datetime="2018">2018</time>
-                <a class="card__details-link" href="./details.html">Детальніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog-list__item">
-          <article id="game-cs2" class="card">
-            <h3 class="card__title"><a class="card__title-link" href="./details.html">Counter-Strike 2</a></h3>
-            <img
-              class="card__image"
-              src="./assets/img/cs2-800.jpg"
-              srcset="./assets/img/cs2-400.jpg 400w, ./assets/img/cs2-800.jpg 800w"
-              sizes="(max-width: 600px) 100vw, 400px"
-              alt="Обкладинка гри Counter-Strike 2"
-              title="Counter-Strike 2 - Шутер"
-              width="400"
-              height="225"
-              loading="lazy"
-            >
-            <p class="card__description">Змагальний тактичний шутер від першої особи на рушії Source 2 з оновленою фізикою димових гранат і субтіковою архітектурою серверів.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <span class="badge" data-category="shooter">Шутер</span>
-                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
-                <span class="badge" data-status="in-progress">У процесі</span>
-              </div>
-              <div class="card__bottom">
-                <data class="card__metric" value="200">200 год</data>
-                <time class="card__year" datetime="2023">2023</time>
-                <a class="card__details-link" href="./details.html">Детальніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog-list__item">
-          <article id="game-dota2" class="card">
-            <h3 class="card__title"><a class="card__title-link" href="./details.html">Dota 2</a></h3>
-            <img
-              class="card__image"
-              src="./assets/img/dota2-800.jpg"
-              srcset="./assets/img/dota2-400.jpg 400w, ./assets/img/dota2-800.jpg 800w"
-              sizes="(max-width: 600px) 100vw, 400px"
-              alt="Обкладинка гри Dota 2"
-              title="Dota 2 - MOBA"
-              width="400"
-              height="225"
-              loading="lazy"
-            >
-            <p class="card__description">Командна стратегічна MOBA-гра у форматі 5 на 5 із понад сотнею героїв.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <span class="badge" data-category="moba">MOBA</span>
-                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
-                <span class="badge" data-status="in-progress">У процесі</span>
-              </div>
-              <div class="card__bottom">
-                <data class="card__metric" value="300">300 год</data>
-                <time class="card__year" datetime="2013">2013</time>
-                <a class="card__details-link" href="./details.html">Детальніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-      </ul>
+      </template>
     </section>
   </main>
 
