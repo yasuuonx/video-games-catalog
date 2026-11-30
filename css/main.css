@@ -1206,3 +1206,43 @@
     overflow-wrap: anywhere;
   }
 }
+@layer components {
+  /* 9.5. Сітка полів у формах адміністратора та відвідувача */
+  .form--wide {
+    max-inline-size: 56rem;
+  }
+
+  .form--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+    align-items: start;
+  }
+
+  .form__group--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+    align-items: start;
+  }
+
+  .form--grid .form__row,
+  .form__group--grid .form__row {
+    margin-block-end: 0;
+    min-inline-size: 0;
+  }
+
+  .form--grid .form__field,
+  .form__group--grid .form__field {
+    max-inline-size: 100%;
+  }
+
+  .form__row--full {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  .form--grid .form__actions {
+    margin-block-start: 0;
+  }
+}

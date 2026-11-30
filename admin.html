@@ -8,7 +8,7 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
 </head>
-<body>
+<body class="page">
   <header id="top" class="site-header">
     <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
     <nav class="site-nav" aria-label="Основна навігація">
@@ -126,8 +126,8 @@
 
     <section id="add-game" class="page-section" aria-labelledby="add-game-heading">
       <h2 id="add-game-heading">Додати нову гру</h2>
-      <form id="add-game-form" class="form" action="./admin.html" method="get">
-        <fieldset class="form__group">
+      <form id="add-game-form" class="form form--wide" action="./admin.html" method="get">
+        <fieldset class="form__group form__group--grid">
           <legend class="form__legend">Основні дані</legend>
           <p class="form__row">
             <label class="form__label" for="game-title">Назва гри:</label>
@@ -177,19 +177,19 @@
           </p>
         </fieldset>
 
-        <fieldset class="form__group">
+        <fieldset class="form__group form__group--grid">
           <legend class="form__legend">Медіа, опис і статус</legend>
-          <p class="form__row">
+          <p class="form__row form__row--full">
             <label class="form__label" for="game-cover">Обкладинка гри:</label>
             <input class="form__field" id="game-cover" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="game-cover-hint">
             <small class="form__hint" id="game-cover-hint">Необов'язково. Допустимі формати: JPEG, PNG або WebP.</small>
           </p>
-          <p class="form__row">
+          <p class="form__row form__row--full">
             <label class="form__label" for="game-description">Короткий опис:</label>
             <textarea class="form__field" id="game-description" name="description" rows="4" required minlength="10" maxlength="500" aria-describedby="game-description-hint"></textarea>
             <small class="form__hint" id="game-description-hint">Від 10 до 500 символів.</small>
           </p>
-          <p class="form__choice">
+          <p class="form__choice form__row--full">
             <input class="form__choice-input" id="game-completed" name="isCompleted" type="checkbox" value="true">
             <label for="game-completed">Гру пройдено</label>
           </p>

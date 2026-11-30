@@ -8,7 +8,7 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
 </head>
-<body>
+<body class="page">
   <header id="top" class="site-header">
     <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
     <nav class="site-nav" aria-label="Основна навігація">
@@ -36,9 +36,9 @@
 
     <section id="edit-game" class="page-section" aria-labelledby="edit-game-heading">
       <h2 id="edit-game-heading">Параметри запису</h2>
-      <form id="edit-game-form" class="form" action="./admin-edit.html" method="get">
+      <form id="edit-game-form" class="form form--wide" action="./admin-edit.html" method="get">
         <input type="hidden" name="id" value="game-skyrim">
-        <fieldset class="form__group">
+        <fieldset class="form__group form__group--grid">
           <legend class="form__legend">Основні дані</legend>
           <p class="form__row">
             <label class="form__label" for="edit-game-title">Назва гри:</label>
@@ -88,19 +88,19 @@
           </p>
         </fieldset>
 
-        <fieldset class="form__group">
+        <fieldset class="form__group form__group--grid">
           <legend class="form__legend">Медіа, опис і статус</legend>
-          <p class="form__row">
+          <p class="form__row form__row--full">
             <label class="form__label" for="edit-game-cover">Замінити обкладинку гри:</label>
             <input class="form__field" id="edit-game-cover" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="edit-game-cover-hint">
             <small class="form__hint" id="edit-game-cover-hint">Поточний файл: skyrim-800.jpg. Залиште поле порожнім, щоб не змінювати зображення.</small>
           </p>
-          <p class="form__row">
+          <p class="form__row form__row--full">
             <label class="form__label" for="edit-game-description">Короткий опис:</label>
             <textarea class="form__field" id="edit-game-description" name="description" rows="4" required minlength="10" maxlength="500" aria-describedby="edit-game-description-hint">Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою користувацьких модифікацій.</textarea>
             <small class="form__hint" id="edit-game-description-hint">Від 10 до 500 символів.</small>
           </p>
-          <p class="form__choice">
+          <p class="form__choice form__row--full">
             <input class="form__choice-input" id="edit-game-completed" name="isCompleted" type="checkbox" value="true" checked>
             <label for="edit-game-completed">Гру пройдено</label>
           </p>
