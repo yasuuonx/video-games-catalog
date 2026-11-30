@@ -17,6 +17,11 @@
         <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
+      <label class="site-header__search-label" for="header-search">Пошук гри:</label>
+      <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
+      <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
+    </form>
   </header>
 
   <main id="main-content" class="page-main">
@@ -29,62 +34,94 @@
     <section id="admin-catalog" class="page-section" aria-labelledby="admin-catalog-heading">
       <h2 id="admin-catalog-heading">Елементи каталогу</h2>
       <p class="text-measure">На цьому етапі посилання «Редагувати» відкривають навчальну форму редагування із заповненими даними обраної гри.</p>
-      <table class="data-table">
-        <caption class="data-table__caption">Перелік відеоігор у каталозі</caption>
-        <thead>
-          <tr>
-            <th class="data-table__head-cell" scope="col">Назва</th>
-            <th class="data-table__head-cell" scope="col">Жанр</th>
-            <th class="data-table__head-cell data-table__cell--numeric" scope="col">Час проходження</th>
-            <th class="data-table__head-cell" scope="col">Статус</th>
-            <th class="data-table__head-cell" scope="col">Дії</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th class="data-table__row-head" scope="row">Path of Exile 2</th>
-            <td class="data-table__cell">Action RPG</td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="120">120 год</data></td>
-            <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
-            <td class="data-table__cell"><a href="./admin-edit.html">Редагувати Path of Exile 2</a></td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">The Elder Scrolls V: Skyrim</th>
-            <td class="data-table__cell">RPG</td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="110">110 год</data></td>
-            <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
-            <td class="data-table__cell"><a href="./admin-edit.html">Редагувати The Elder Scrolls V: Skyrim</a></td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Sid Meier's Civilization VI</th>
-            <td class="data-table__cell">Стратегія</td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="45">45 год</data></td>
-            <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
-            <td class="data-table__cell"><a href="./admin-edit.html">Редагувати Sid Meier's Civilization VI</a></td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Kingdom Come: Deliverance</th>
-            <td class="data-table__cell">RPG</td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="75">75 год</data></td>
-            <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
-            <td class="data-table__cell"><a href="./admin-edit.html">Редагувати Kingdom Come: Deliverance</a></td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Counter-Strike 2</th>
-            <td class="data-table__cell">Шутер</td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="200">200 год</data></td>
-            <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
-            <td class="data-table__cell"><a href="./admin-edit.html">Редагувати Counter-Strike 2</a></td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Dota 2</th>
-            <td class="data-table__cell">MOBA</td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="300">300 год</data></td>
-            <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
-            <td class="data-table__cell"><a href="./admin-edit.html">Редагувати Dota 2</a></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="data-table__caption">Перелік відеоігор у каталозі</caption>
+          <thead>
+            <tr>
+              <th class="data-table__head-cell" scope="col">Назва</th>
+              <th class="data-table__head-cell" scope="col">Жанр</th>
+              <th class="data-table__head-cell data-table__cell--numeric" scope="col">Час проходження</th>
+              <th class="data-table__head-cell" scope="col">Статус</th>
+              <th class="data-table__head-cell" scope="col">Дії</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="data-table__row-head" scope="row">Path of Exile 2</th>
+              <td class="data-table__cell">Action RPG</td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="120">120 год</data></td>
+              <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a href="./admin-edit.html">Редагувати Path of Exile 2</a>
+                  <a href="./details.html">Переглянути</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">The Elder Scrolls V: Skyrim</th>
+              <td class="data-table__cell">RPG</td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="110">110 год</data></td>
+              <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a href="./admin-edit.html">Редагувати The Elder Scrolls V: Skyrim</a>
+                  <a href="./details.html">Переглянути</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Sid Meier's Civilization VI</th>
+              <td class="data-table__cell">Стратегія</td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="45">45 год</data></td>
+              <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a href="./admin-edit.html">Редагувати Sid Meier's Civilization VI</a>
+                  <a href="./details.html">Переглянути</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Kingdom Come: Deliverance</th>
+              <td class="data-table__cell">RPG</td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="75">75 год</data></td>
+              <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a href="./admin-edit.html">Редагувати Kingdom Come: Deliverance</a>
+                  <a href="./details.html">Переглянути</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Counter-Strike 2</th>
+              <td class="data-table__cell">Шутер</td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="200">200 год</data></td>
+              <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a href="./admin-edit.html">Редагувати Counter-Strike 2</a>
+                  <a href="./details.html">Переглянути</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Dota 2</th>
+              <td class="data-table__cell">MOBA</td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="300">300 год</data></td>
+              <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
+              <td class="data-table__cell">
+                <div class="table-actions">
+                  <a href="./admin-edit.html">Редагувати Dota 2</a>
+                  <a href="./details.html">Переглянути</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="add-game" class="page-section" aria-labelledby="add-game-heading">

@@ -983,3 +983,57 @@
     block-size: auto;
   }
 }
+@layer components {
+  /* 8.5. Форми та дії таблиці адміністрування */
+  .form__radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  .form__choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-end: 0;
+  }
+
+  .form__radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    cursor: pointer;
+  }
+
+  .form__choice-input {
+    flex: none;
+    margin-inline-end: 0;
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-start: var(--space-m);
+    margin-block-end: 0;
+  }
+
+  .button {
+    flex: none;
+    margin-inline-end: 0;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    max-inline-size: 100%;
+  }
+
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+}
