@@ -8,7 +8,7 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
 </head>
-<body>
+<body class="page">
   <header id="top" class="site-header">
     <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
     <nav class="site-nav" aria-label="Основна навігація">
@@ -24,8 +24,8 @@
     </form>
   </header>
 
-  <main id="main-content" class="page-main">
-    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+  <main id="main-content" class="page-main details-grid">
+    <nav class="breadcrumbs details-grid__full" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
         <li class="breadcrumbs__item"><a href="./index.html#catalog">Action RPG</a></li>
@@ -33,9 +33,9 @@
       </ol>
     </nav>
 
-    <h1>Path of Exile 2</h1>
+    <h1 class="details-grid__full">Path of Exile 2</h1>
 
-    <nav class="page-toc" aria-label="На цій сторінці">
+    <nav class="page-toc details-grid__full" aria-label="На цій сторінці">
       <p class="page-toc__title">На цій сторінці:</p>
       <ul class="page-toc__list">
         <li><a href="#characteristics">Основні характеристики</a></li>
@@ -45,54 +45,52 @@
       </ul>
     </nav>
 
-    <div class="details-layout">
-      <figure class="game-hero details-layout__media">
-        <picture>
-          <source type="image/webp" srcset="./assets/img/poe2-800.webp">
-          <img
-            class="game-hero__image"
-            src="./assets/img/poe2-800.jpg"
-            alt="Темне фентезійне зображення локації та логотипа Path of Exile 2"
-            width="800"
-            height="450"
-            fetchpriority="high"
-          >
-        </picture>
-        <figcaption class="game-hero__caption">Офіційний промо-арт нової сюжетної кампанії Path of Exile 2 у світі Рекласт.</figcaption>
-      </figure>
+    <figure class="game-hero details-grid__media">
+      <picture>
+        <source type="image/webp" srcset="./assets/img/poe2-800.webp">
+        <img
+          class="game-hero__image"
+          src="./assets/img/poe2-800.jpg"
+          alt="Темне фентезійне зображення локації та логотипа Path of Exile 2"
+          width="800"
+          height="450"
+          fetchpriority="high"
+        >
+      </picture>
+      <figcaption class="game-hero__caption">Офіційний промо-арт нової сюжетної кампанії Path of Exile 2 у світі Рекласт.</figcaption>
+    </figure>
 
-      <section id="characteristics" class="page-section details-layout__info" aria-labelledby="characteristics-heading">
-        <h2 id="characteristics-heading">Основні характеристики</h2>
-        <dl class="details-list">
-          <div class="details-list__row">
-            <dt class="details-list__term">Жанр (категорія)</dt>
-            <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
-          </div>
-          <div class="details-list__row">
-            <dt class="details-list__term">Платформа</dt>
-            <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-          </div>
-          <div class="details-list__row">
-            <dt class="details-list__term">Рік виходу</dt>
-            <dd class="details-list__value"><time datetime="2024">2024</time></dd>
-          </div>
-          <div class="details-list__row">
-            <dt class="details-list__term">Орієнтовний час проходження</dt>
-            <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
-          </div>
-          <div class="details-list__row">
-            <dt class="details-list__term">Статус проходження</dt>
-            <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
-          </div>
-          <div class="details-list__row">
-            <dt class="details-list__term">Розробник</dt>
-            <dd class="details-list__value">Grinding Gear Games</dd>
-          </div>
-        </dl>
-      </section>
-    </div>
+    <section id="characteristics" class="page-section details-grid__info" aria-labelledby="characteristics-heading">
+      <h2 id="characteristics-heading">Основні характеристики</h2>
+      <dl class="details-list">
+        <div class="details-list__row">
+          <dt class="details-list__term">Жанр (категорія)</dt>
+          <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
+        </div>
+        <div class="details-list__row">
+          <dt class="details-list__term">Платформа</dt>
+          <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+        </div>
+        <div class="details-list__row">
+          <dt class="details-list__term">Рік виходу</dt>
+          <dd class="details-list__value"><time datetime="2024">2024</time></dd>
+        </div>
+        <div class="details-list__row">
+          <dt class="details-list__term">Орієнтовний час проходження</dt>
+          <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
+        </div>
+        <div class="details-list__row">
+          <dt class="details-list__term">Статус проходження</dt>
+          <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
+        </div>
+        <div class="details-list__row">
+          <dt class="details-list__term">Розробник</dt>
+          <dd class="details-list__value">Grinding Gear Games</dd>
+        </div>
+      </dl>
+    </section>
 
-    <section id="overview" class="page-section text-measure" aria-labelledby="overview-heading">
+    <section id="overview" class="page-section text-measure details-grid__full" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Огляд гри</h2>
       <p>
         <cite>Path of Exile 2</cite> - це сучасна ізометрична <abbr title="Action Role-Playing Game">ARPG</abbr> нового покоління від студії
@@ -108,7 +106,7 @@
       </blockquote>
     </section>
 
-    <section id="requirements" class="page-section" aria-labelledby="requirements-heading">
+    <section id="requirements" class="page-section details-grid__full" aria-labelledby="requirements-heading">
       <h2 id="requirements-heading">Системні вимоги</h2>
       <div class="table-wrap">
         <table class="data-table">
@@ -151,10 +149,10 @@
       </div>
     </section>
 
-    <section id="review" class="page-section" aria-labelledby="review-heading">
+    <section id="review" class="page-section details-grid__full" aria-labelledby="review-heading">
       <h2 id="review-heading">Відгук</h2>
       <p class="text-measure">Поділіться враженнями від проходження Path of Exile 2. Форма надсилається методом GET для навчальної перевірки параметрів у адресному рядку.</p>
-      <form id="review-form" class="form" action="./details.html#review" method="get">
+      <form id="review-form" class="form form--wide form--grid" action="./details.html#review" method="get">
         <p class="form__row">
           <label class="form__label" for="reviewer-name">Ім'я:</label>
           <input class="form__field" id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60">
@@ -168,16 +166,6 @@
           <input class="form__field" id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+380[0-9]{9}" aria-describedby="reviewer-phone-hint">
           <small class="form__hint" id="reviewer-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</small>
         </p>
-        <fieldset class="form__group">
-          <legend class="form__legend">Оцінка гри</legend>
-          <div class="form__radio-group">
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="1" required> 1 - погано</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="2"> 2 - нижче середнього</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="3"> 3 - задовільно</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="4"> 4 - добре</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="5"> 5 - відмінно</label>
-          </div>
-        </fieldset>
         <p class="form__row">
           <label class="form__label" for="played-platform">Платформа, на якій ви грали:</label>
           <input class="form__field" id="played-platform" name="playedPlatform" type="text" list="platforms-datalist" required aria-describedby="played-platform-hint">
@@ -189,22 +177,32 @@
             <option value="Xbox Series X/S"></option>
           </datalist>
         </p>
-        <p class="form__row">
+        <fieldset class="form__group form__row--full">
+          <legend class="form__legend">Оцінка гри</legend>
+          <div class="form__radio-group">
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="1" required> 1 - погано</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="2"> 2 - нижче середнього</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="3"> 3 - задовільно</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="4"> 4 - добре</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="5"> 5 - відмінно</label>
+          </div>
+        </fieldset>
+        <p class="form__row form__row--full">
           <label class="form__label" for="review-comment">Коментар:</label>
           <textarea class="form__field" id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
           <small class="form__hint" id="review-comment-hint">Від 10 до 500 символів.</small>
         </p>
-        <p class="form__choice">
+        <p class="form__choice form__row--full">
           <input class="form__choice-input" id="rules-accepted" name="rulesAccepted" type="checkbox" value="yes" required>
           <label for="rules-accepted">Погоджуюся з правилами публікації відгуку</label>
         </p>
-        <p class="form__actions">
+        <p class="form__actions form__row--full">
           <button class="button button--primary" type="submit">Надіслати відгук</button>
         </p>
       </form>
     </section>
 
-    <p><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
+    <p class="details-grid__full"><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
   </main>
 
   <footer id="contacts" class="site-footer">
