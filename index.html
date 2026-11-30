@@ -17,6 +17,11 @@
         <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
+      <label class="site-header__search-label" for="header-search">Пошук гри:</label>
+      <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
+      <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
+    </form>
   </header>
 
   <main id="main-content" class="page-main">
@@ -24,25 +29,13 @@
 
     <section id="filters" class="page-section" aria-labelledby="filters-heading">
       <h2 id="filters-heading">Фільтрація та сортування</h2>
-      <form id="filter-form" class="form" action="#catalog" method="get">
-        <fieldset class="form__group">
-          <legend class="form__legend">Параметри відбору ігор</legend>
-          <p class="form__row">
-            <label class="form__label" for="search-query">Пошук за назвою:</label>
-            <input class="form__field" type="search" id="search-query" name="q" placeholder="Наприклад, Skyrim">
+      <form id="filter-form" class="form filter-form" action="#catalog" method="get">
+        <div class="filter-form__controls">
+          <p class="form__row filter-form__control">
+            <label class="form__label" for="search-query">Пошук у каталозі:</label>
+            <input class="form__field" type="search" id="search-query" name="q" placeholder="Назва або жанр гри">
           </p>
-          <p class="form__row">
-            <label class="form__label" for="genre-filter">Жанр:</label>
-            <select class="form__field" id="genre-filter" name="genre">
-              <option value="all">Усі жанри</option>
-              <option value="arpg">Action RPG</option>
-              <option value="rpg">RPG</option>
-              <option value="strategy">Стратегія</option>
-              <option value="shooter">Шутер</option>
-              <option value="moba">MOBA</option>
-            </select>
-          </p>
-          <p class="form__row">
+          <p class="form__row filter-form__control">
             <label class="form__label" for="sort-by">Сортувати за:</label>
             <select class="form__field" id="sort-by" name="sort">
               <option value="title">Назвою</option>
@@ -50,15 +43,48 @@
               <option value="hours">Часом проходження</option>
             </select>
           </p>
+        </div>
+
+        <fieldset class="filter-form__chips-group">
+          <legend class="form__legend">Жанр (категорія)</legend>
+          <div class="chips">
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="" checked>
+              Усі
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="arpg">
+              Action RPG
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="rpg">
+              RPG
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="strategy">
+              Стратегія
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="shooter">
+              Шутер
+            </label>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="category" value="moba">
+              MOBA
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="filter-form__bottom">
           <p class="form__choice">
-            <input class="form__choice-input" type="checkbox" id="completed-only" name="completed">
+            <input class="form__choice-input" type="checkbox" id="completed-only" name="isCompleted" value="true">
             <label for="completed-only">Показати лише пройдені</label>
           </p>
           <p class="form__actions">
             <button class="button button--primary" type="submit">Застосувати</button>
             <button class="button button--secondary" type="reset">Скинути</button>
           </p>
-        </fieldset>
+        </div>
       </form>
     </section>
 
@@ -79,19 +105,19 @@
               height="225"
               fetchpriority="high"
             >
-            <dl class="details-list">
-              <dt class="details-list__term">Жанр</dt>
-              <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
-              <dt class="details-list__term">Платформа</dt>
-              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-              <dt class="details-list__term">Рік виходу</dt>
-              <dd class="details-list__value"><time datetime="2024">2024</time></dd>
-              <dt class="details-list__term">Час проходження</dt>
-              <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
-              <dt class="details-list__term">Статус</dt>
-              <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
-            </dl>
             <p class="card__description">Темна ізометрична Action RPG із глибокою системою крафту, розгалуженим деревом пасивних навичок та складним ендгейм-контентом.</p>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-category="arpg">Action RPG</span>
+                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
+                <span class="badge" data-status="in-progress">У процесі</span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" value="120">120 год</data>
+                <time class="card__year" datetime="2024">2024</time>
+                <a class="card__details-link" href="./details.html">Детальніше</a>
+              </div>
+            </div>
           </article>
         </li>
 
@@ -109,19 +135,19 @@
               height="225"
               loading="lazy"
             >
-            <dl class="details-list">
-              <dt class="details-list__term">Жанр</dt>
-              <dd class="details-list__value"><span class="badge" data-category="rpg">RPG</span></dd>
-              <dt class="details-list__term">Платформа</dt>
-              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-              <dt class="details-list__term">Рік виходу</dt>
-              <dd class="details-list__value"><time datetime="2011">2011</time></dd>
-              <dt class="details-list__term">Час проходження</dt>
-              <dd class="details-list__value"><data class="card__metric" value="110">110 год</data></dd>
-              <dt class="details-list__term">Статус</dt>
-              <dd class="details-list__value"><span class="badge" data-status="completed">Пройдено</span></dd>
-            </dl>
-            <p class="card__description">Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою користувацьких модифікацій.</p>
+            <p class="card__description">Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження.</p>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-category="rpg">RPG</span>
+                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
+                <span class="badge" data-status="completed">Пройдено</span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" value="110">110 год</data>
+                <time class="card__year" datetime="2011">2011</time>
+                <a class="card__details-link" href="./details.html">Детальніше</a>
+              </div>
+            </div>
           </article>
         </li>
 
@@ -139,19 +165,19 @@
               height="225"
               loading="lazy"
             >
-            <dl class="details-list">
-              <dt class="details-list__term">Жанр</dt>
-              <dd class="details-list__value"><span class="badge" data-category="strategy">Стратегія</span></dd>
-              <dt class="details-list__term">Платформа</dt>
-              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-              <dt class="details-list__term">Рік виходу</dt>
-              <dd class="details-list__value"><time datetime="2016">2016</time></dd>
-              <dt class="details-list__term">Час проходження</dt>
-              <dd class="details-list__value"><data class="card__metric" value="45">45 год</data></dd>
-              <dt class="details-list__term">Статус</dt>
-              <dd class="details-list__value"><span class="badge" data-status="completed">Пройдено</span></dd>
-            </dl>
             <p class="card__description">Покрокова 4X-стратегія, у якій гравець розвиває власну цивілізацію від античних поселень до освоєння космосу через дипломатію, науку або війну.</p>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-category="strategy">Стратегія</span>
+                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
+                <span class="badge" data-status="completed">Пройдено</span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" value="45">45 год</data>
+                <time class="card__year" datetime="2016">2016</time>
+                <a class="card__details-link" href="./details.html">Детальніше</a>
+              </div>
+            </div>
           </article>
         </li>
 
@@ -169,19 +195,19 @@
               height="225"
               loading="lazy"
             >
-            <dl class="details-list">
-              <dt class="details-list__term">Жанр</dt>
-              <dd class="details-list__value"><span class="badge" data-category="rpg">RPG</span></dd>
-              <dt class="details-list__term">Платформа</dt>
-              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-              <dt class="details-list__term">Рік виходу</dt>
-              <dd class="details-list__value"><time datetime="2018">2018</time></dd>
-              <dt class="details-list__term">Час проходження</dt>
-              <dd class="details-list__value"><data class="card__metric" value="75">75 год</data></dd>
-              <dt class="details-list__term">Статус</dt>
-              <dd class="details-list__value"><span class="badge" data-status="completed">Пройдено</span></dd>
-            </dl>
-            <p class="card__description">Реалістична історична RPG без магії, події якої розгортаються в Богемії XV століття з акцентом на автентичне фехтування та нелінійні квести.</p>
+            <p class="card__description">Реалістична історична RPG без магії в Богемії XV століття.</p>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-category="rpg">RPG</span>
+                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
+                <span class="badge" data-status="completed">Пройдено</span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" value="75">75 год</data>
+                <time class="card__year" datetime="2018">2018</time>
+                <a class="card__details-link" href="./details.html">Детальніше</a>
+              </div>
+            </div>
           </article>
         </li>
 
@@ -199,19 +225,19 @@
               height="225"
               loading="lazy"
             >
-            <dl class="details-list">
-              <dt class="details-list__term">Жанр</dt>
-              <dd class="details-list__value"><span class="badge" data-category="shooter">Шутер</span></dd>
-              <dt class="details-list__term">Платформа</dt>
-              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-              <dt class="details-list__term">Рік виходу</dt>
-              <dd class="details-list__value"><time datetime="2023">2023</time></dd>
-              <dt class="details-list__term">Час проходження</dt>
-              <dd class="details-list__value"><data class="card__metric" value="200">200 год</data></dd>
-              <dt class="details-list__term">Статус</dt>
-              <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
-            </dl>
             <p class="card__description">Змагальний тактичний шутер від першої особи на рушії Source 2 з оновленою фізикою димових гранат і субтіковою архітектурою серверів.</p>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-category="shooter">Шутер</span>
+                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
+                <span class="badge" data-status="in-progress">У процесі</span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" value="200">200 год</data>
+                <time class="card__year" datetime="2023">2023</time>
+                <a class="card__details-link" href="./details.html">Детальніше</a>
+              </div>
+            </div>
           </article>
         </li>
 
@@ -229,19 +255,19 @@
               height="225"
               loading="lazy"
             >
-            <dl class="details-list">
-              <dt class="details-list__term">Жанр</dt>
-              <dd class="details-list__value"><span class="badge" data-category="moba">MOBA</span></dd>
-              <dt class="details-list__term">Платформа</dt>
-              <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-              <dt class="details-list__term">Рік виходу</dt>
-              <dd class="details-list__value"><time datetime="2013">2013</time></dd>
-              <dt class="details-list__term">Час проходження</dt>
-              <dd class="details-list__value"><data class="card__metric" value="300">300 год</data></dd>
-              <dt class="details-list__term">Статус</dt>
-              <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
-            </dl>
-            <p class="card__description">Командна стратегічна MOBA-гра у форматі 5 на 5 із понад сотнею унікальних героїв, складною економікою та високими вимогами до макроконтролю.</p>
+            <p class="card__description">Командна стратегічна MOBA-гра у форматі 5 на 5 із понад сотнею героїв.</p>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-category="moba">MOBA</span>
+                <span class="badge badge--platform" data-platform="pc">Windows (PC)</span>
+                <span class="badge" data-status="in-progress">У процесі</span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" value="300">300 год</data>
+                <time class="card__year" datetime="2013">2013</time>
+                <a class="card__details-link" href="./details.html">Детальніше</a>
+              </div>
+            </div>
           </article>
         </li>
       </ul>

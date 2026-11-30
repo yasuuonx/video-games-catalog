@@ -747,3 +747,89 @@
     overflow-wrap: anywhere;
   }
 }
+@layer components {
+  /* 8.2. Панель фільтрів каталогу та чипи категорій */
+  .filter-form {
+    max-inline-size: 100%;
+  }
+
+  .filter-form__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m);
+    margin-block-end: var(--space-m);
+  }
+
+  .filter-form__control {
+    flex: 1 1 13rem;
+    min-inline-size: 0;
+    margin-block-end: 0;
+  }
+
+  .filter-form__control .form__field {
+    max-inline-size: 100%;
+  }
+
+  .filter-form__chips-group {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-m);
+    margin-inline: 0;
+    margin-block-end: var(--space-m);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+  }
+
+  .chip__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chip:has(.chip__input:checked) {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .filter-form__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+  }
+}
