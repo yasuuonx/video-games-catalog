@@ -1037,3 +1037,35 @@
     gap: var(--space-s);
   }
 }
+/* ==================================================
+   9. Компонування сторінок засобами CSS Grid - ЛР № 7 (components)
+   ================================================== */
+@layer components {
+  /* 9.1. Каркас сторінки з іменованими областями */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    min-block-size: 100dvh;
+  }
+
+  .site-header {
+    grid-area: header;
+  }
+
+  .page-main {
+    grid-area: main;
+    inline-size: 100%;
+    max-inline-size: 76rem;
+    margin-inline: auto;
+  }
+
+  .site-footer {
+    grid-area: footer;
+    margin-block-start: 0;
+  }
+}
