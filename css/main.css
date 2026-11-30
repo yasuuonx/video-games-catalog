@@ -1094,3 +1094,52 @@
     color: var(--color-text-muted);
   }
 }
+@layer components {
+  /* 9.3. Дворівнева підсітка картки, пропорції 3/4, псевдокласи та ::before */
+  .catalog-list__item {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    min-inline-size: 0;
+  }
+
+  .catalog-list__item:only-child {
+    grid-column: 1 / -1;
+    max-inline-size: 26rem;
+    justify-self: center;
+    inline-size: 100%;
+  }
+
+  .card {
+    position: relative;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-s);
+    min-inline-size: 0;
+    padding-block-start: calc(var(--space-l) + 4px);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 4px;
+    background-color: var(--color-accent);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    pointer-events: none;
+  }
+
+  .card__image {
+    inline-size: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .card__footer {
+    margin-block-start: 0;
+    align-self: end;
+  }
+}
