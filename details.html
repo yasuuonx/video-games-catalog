@@ -17,6 +17,11 @@
         <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
+      <label class="site-header__search-label" for="header-search">Пошук гри:</label>
+      <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
+      <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
+    </form>
   </header>
 
   <main id="main-content" class="page-main">
@@ -33,27 +38,59 @@
     <nav class="page-toc" aria-label="На цій сторінці">
       <p class="page-toc__title">На цій сторінці:</p>
       <ul class="page-toc__list">
-        <li><a href="#overview">Огляд гри</a></li>
         <li><a href="#characteristics">Основні характеристики</a></li>
+        <li><a href="#overview">Огляд гри</a></li>
         <li><a href="#requirements">Системні вимоги</a></li>
         <li><a href="#review">Відгук</a></li>
       </ul>
     </nav>
 
-    <figure class="game-hero">
-      <picture>
-        <source type="image/webp" srcset="./assets/img/poe2-800.webp">
-        <img
-          class="game-hero__image"
-          src="./assets/img/poe2-800.jpg"
-          alt="Темне фентезійне зображення локації та логотипа Path of Exile 2"
-          width="800"
-          height="450"
-          fetchpriority="high"
-        >
-      </picture>
-      <figcaption class="game-hero__caption">Офіційний промо-арт нової сюжетної кампанії Path of Exile 2 у світі Рекласт.</figcaption>
-    </figure>
+    <div class="details-layout">
+      <figure class="game-hero details-layout__media">
+        <picture>
+          <source type="image/webp" srcset="./assets/img/poe2-800.webp">
+          <img
+            class="game-hero__image"
+            src="./assets/img/poe2-800.jpg"
+            alt="Темне фентезійне зображення локації та логотипа Path of Exile 2"
+            width="800"
+            height="450"
+            fetchpriority="high"
+          >
+        </picture>
+        <figcaption class="game-hero__caption">Офіційний промо-арт нової сюжетної кампанії Path of Exile 2 у світі Рекласт.</figcaption>
+      </figure>
+
+      <section id="characteristics" class="page-section details-layout__info" aria-labelledby="characteristics-heading">
+        <h2 id="characteristics-heading">Основні характеристики</h2>
+        <dl class="details-list">
+          <div class="details-list__row">
+            <dt class="details-list__term">Жанр (категорія)</dt>
+            <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
+          </div>
+          <div class="details-list__row">
+            <dt class="details-list__term">Платформа</dt>
+            <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
+          </div>
+          <div class="details-list__row">
+            <dt class="details-list__term">Рік виходу</dt>
+            <dd class="details-list__value"><time datetime="2024">2024</time></dd>
+          </div>
+          <div class="details-list__row">
+            <dt class="details-list__term">Орієнтовний час проходження</dt>
+            <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
+          </div>
+          <div class="details-list__row">
+            <dt class="details-list__term">Статус проходження</dt>
+            <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
+          </div>
+          <div class="details-list__row">
+            <dt class="details-list__term">Розробник</dt>
+            <dd class="details-list__value">Grinding Gear Games</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
 
     <section id="overview" class="page-section text-measure" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Огляд гри</h2>
@@ -71,63 +108,47 @@
       </blockquote>
     </section>
 
-    <section id="characteristics" class="page-section" aria-labelledby="characteristics-heading">
-      <h2 id="characteristics-heading">Основні характеристики</h2>
-      <dl class="details-list">
-        <dt class="details-list__term">Жанр (категорія)</dt>
-        <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
-        <dt class="details-list__term">Платформа</dt>
-        <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-        <dt class="details-list__term">Рік виходу</dt>
-        <dd class="details-list__value"><time datetime="2024">2024</time></dd>
-        <dt class="details-list__term">Орієнтовний час проходження</dt>
-        <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
-        <dt class="details-list__term">Статус проходження</dt>
-        <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
-        <dt class="details-list__term">Розробник</dt>
-        <dd class="details-list__value">Grinding Gear Games</dd>
-      </dl>
-    </section>
-
     <section id="requirements" class="page-section" aria-labelledby="requirements-heading">
       <h2 id="requirements-heading">Системні вимоги</h2>
-      <table class="data-table">
-        <caption class="data-table__caption">Мінімальні та рекомендовані системні вимоги для ПК (Windows)</caption>
-        <thead>
-          <tr>
-            <th class="data-table__head-cell" scope="col">Параметр</th>
-            <th class="data-table__head-cell" scope="col">Мінімальні</th>
-            <th class="data-table__head-cell" scope="col">Рекомендовані</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th class="data-table__row-head" scope="row">Операційна система</th>
-            <td class="data-table__cell">Windows 10 64-bit</td>
-            <td class="data-table__cell">Windows 10 / 11 64-bit</td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Процесор</th>
-            <td class="data-table__cell">Intel Core i7-7700 або AMD Ryzen 5 2500X</td>
-            <td class="data-table__cell">Intel Core i5-10500 або AMD Ryzen 5 3700X</td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Оперативна пам'ять</th>
-            <td class="data-table__cell data-table__cell--numeric"><data value="8">8 ГБ</data></td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="16">16 ГБ</data></td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Відеокарта</th>
-            <td class="data-table__cell">NVIDIA GeForce GTX 960 або Radeon RX 470</td>
-            <td class="data-table__cell">NVIDIA GeForce RTX 2060 або Radeon RX 5600XT</td>
-          </tr>
-          <tr>
-            <th class="data-table__row-head" scope="row">Місце на накопичувачі</th>
-            <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (SSD)</td>
-            <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (NVMe SSD)</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="data-table__caption">Мінімальні та рекомендовані системні вимоги для ПК (Windows)</caption>
+          <thead>
+            <tr>
+              <th class="data-table__head-cell" scope="col">Параметр</th>
+              <th class="data-table__head-cell" scope="col">Мінімальні</th>
+              <th class="data-table__head-cell" scope="col">Рекомендовані</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="data-table__row-head" scope="row">Операційна система</th>
+              <td class="data-table__cell">Windows 10 64-bit</td>
+              <td class="data-table__cell">Windows 10 / 11 64-bit</td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Процесор</th>
+              <td class="data-table__cell">Intel Core i7-7700 або AMD Ryzen 5 2500X</td>
+              <td class="data-table__cell">Intel Core i5-10500 або AMD Ryzen 5 3700X</td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Оперативна пам'ять</th>
+              <td class="data-table__cell data-table__cell--numeric"><data value="8">8 ГБ</data></td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="16">16 ГБ</data></td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Відеокарта</th>
+              <td class="data-table__cell">NVIDIA GeForce GTX 960 або Radeon RX 470</td>
+              <td class="data-table__cell">NVIDIA GeForce RTX 2060 або Radeon RX 5600XT</td>
+            </tr>
+            <tr>
+              <th class="data-table__row-head" scope="row">Місце на накопичувачі</th>
+              <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (SSD)</td>
+              <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (NVMe SSD)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="review" class="page-section" aria-labelledby="review-heading">
@@ -149,11 +170,13 @@
         </p>
         <fieldset class="form__group">
           <legend class="form__legend">Оцінка гри</legend>
-          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="1" required> 1 - погано</label></p>
-          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="2"> 2 - нижче середнього</label></p>
-          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="3"> 3 - задовільно</label></p>
-          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="4"> 4 - добре</label></p>
-          <p class="form__choice"><label><input class="form__choice-input" type="radio" name="rating" value="5"> 5 - відмінно</label></p>
+          <div class="form__radio-group">
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="1" required> 1 - погано</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="2"> 2 - нижче середнього</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="3"> 3 - задовільно</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="4"> 4 - добре</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="5"> 5 - відмінно</label>
+          </div>
         </fieldset>
         <p class="form__row">
           <label class="form__label" for="played-platform">Платформа, на якій ви грали:</label>
