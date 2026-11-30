@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Path of Exile 2 - Video Games Catalog</title>
-  <meta name="description" content="Детальний огляд відеогри Path of Exile 2: опис, характеристики, таблиця системних вимог та форма відгуку.">
+  <title>Деталі гри - Video Games Catalog</title>
+  <meta name="description" content="Динамічна сторінка деталей відеогри: опис, характеристики, таблиця системних вимог та форма відгуку.">
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/details-page.js"></script>
 </head>
 <body class="page">
   <header id="top" class="site-header">
@@ -28,130 +29,19 @@
     <nav class="breadcrumbs details-grid__full" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
-        <li class="breadcrumbs__item"><a href="./index.html#catalog">Action RPG</a></li>
-        <li class="breadcrumbs__item" aria-current="page">Path of Exile 2</li>
+        <li id="breadcrumb-current" class="breadcrumbs__item" aria-current="page">Деталі гри</li>
       </ol>
     </nav>
 
-    <h1 class="details-grid__full">Path of Exile 2</h1>
+    <div id="details-root" class="details-grid details-grid__full"></div>
 
-    <nav class="page-toc details-grid__full" aria-label="На цій сторінці">
-      <p class="page-toc__title">На цій сторінці:</p>
-      <ul class="page-toc__list">
-        <li><a href="#characteristics">Основні характеристики</a></li>
-        <li><a href="#overview">Огляд гри</a></li>
-        <li><a href="#requirements">Системні вимоги</a></li>
-        <li><a href="#review">Відгук</a></li>
-      </ul>
-    </nav>
-
-    <figure class="game-hero details-grid__media">
-      <picture>
-        <source type="image/webp" srcset="./assets/img/poe2-800.webp">
-        <img
-          class="game-hero__image"
-          src="./assets/img/poe2-800.jpg"
-          alt="Темне фентезійне зображення локації та логотипа Path of Exile 2"
-          width="800"
-          height="450"
-          fetchpriority="high"
-        >
-      </picture>
-      <figcaption class="game-hero__caption">Офіційний промо-арт нової сюжетної кампанії Path of Exile 2 у світі Рекласт.</figcaption>
-    </figure>
-
-    <section id="characteristics" class="page-section details-grid__info" aria-labelledby="characteristics-heading">
-      <h2 id="characteristics-heading">Основні характеристики</h2>
-      <dl class="details-list">
-        <div class="details-list__row">
-          <dt class="details-list__term">Жанр (категорія)</dt>
-          <dd class="details-list__value"><span class="badge" data-category="arpg">Action RPG</span></dd>
-        </div>
-        <div class="details-list__row">
-          <dt class="details-list__term">Платформа</dt>
-          <dd class="details-list__value"><span class="badge badge--platform" data-platform="pc">Windows (PC)</span></dd>
-        </div>
-        <div class="details-list__row">
-          <dt class="details-list__term">Рік виходу</dt>
-          <dd class="details-list__value"><time datetime="2024">2024</time></dd>
-        </div>
-        <div class="details-list__row">
-          <dt class="details-list__term">Орієнтовний час проходження</dt>
-          <dd class="details-list__value"><data class="card__metric" value="120">120 год</data></dd>
-        </div>
-        <div class="details-list__row">
-          <dt class="details-list__term">Статус проходження</dt>
-          <dd class="details-list__value"><span class="badge" data-status="in-progress">У процесі</span></dd>
-        </div>
-        <div class="details-list__row">
-          <dt class="details-list__term">Розробник</dt>
-          <dd class="details-list__value">Grinding Gear Games</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="overview" class="page-section text-measure details-grid__full" aria-labelledby="overview-heading">
-      <h2 id="overview-heading">Огляд гри</h2>
-      <p>
-        <cite>Path of Exile 2</cite> - це сучасна ізометрична <abbr title="Action Role-Playing Game">ARPG</abbr> нового покоління від студії
-        <strong>Grinding Gear Games</strong>. Події гри розгортаються через двадцять років після оригінальної частини, пропонуючи
-        <em>абсолютно нову сюжетну кампанію з шести актів</em> та перероблену бойову механіку з активним ухилянням.
-      </p>
-      <p>
-        Ключовою особливістю проєкту є <mark>нова система каменів умінь</mark>, де гнізда підтримки прив'язані безпосередньо до самих навичок, а не до спорядження.
-        Гравець отримує повну свободу експериментів із білдами завдяки дереву з понад півтори тисячі пасивних вузлів та глибокій системі крафту предметів.
-      </p>
-      <blockquote>
-        <p>Повноцінне переосмислення класичної формули рольових бойовиків із фокусом на тактичні битви з босами та багаторівневий ендгейм.</p>
-      </blockquote>
-    </section>
-
-    <section id="requirements" class="page-section details-grid__full" aria-labelledby="requirements-heading">
-      <h2 id="requirements-heading">Системні вимоги</h2>
-      <div class="table-wrap">
-        <table class="data-table">
-          <caption class="data-table__caption">Мінімальні та рекомендовані системні вимоги для ПК (Windows)</caption>
-          <thead>
-            <tr>
-              <th class="data-table__head-cell" scope="col">Параметр</th>
-              <th class="data-table__head-cell" scope="col">Мінімальні</th>
-              <th class="data-table__head-cell" scope="col">Рекомендовані</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th class="data-table__row-head" scope="row">Операційна система</th>
-              <td class="data-table__cell">Windows 10 64-bit</td>
-              <td class="data-table__cell">Windows 10 / 11 64-bit</td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Процесор</th>
-              <td class="data-table__cell">Intel Core i7-7700 або AMD Ryzen 5 2500X</td>
-              <td class="data-table__cell">Intel Core i5-10500 або AMD Ryzen 5 3700X</td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Оперативна пам'ять</th>
-              <td class="data-table__cell data-table__cell--numeric"><data value="8">8 ГБ</data></td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="16">16 ГБ</data></td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Відеокарта</th>
-              <td class="data-table__cell">NVIDIA GeForce GTX 960 або Radeon RX 470</td>
-              <td class="data-table__cell">NVIDIA GeForce RTX 2060 або Radeon RX 5600XT</td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Місце на накопичувачі</th>
-              <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (SSD)</td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="100">100 ГБ</data> (NVMe SSD)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <noscript class="details-grid__full">
+      <p class="noscript-notice">Для відображення сторінки деталей увімкніть JavaScript у налаштуваннях браузера.</p>
+    </noscript>
 
     <section id="review" class="page-section details-grid__full" aria-labelledby="review-heading">
       <h2 id="review-heading">Відгук</h2>
-      <p class="text-measure">Поділіться враженнями від проходження Path of Exile 2. Форма надсилається методом GET для навчальної перевірки параметрів у адресному рядку.</p>
+      <p class="text-measure">Поділіться враженнями від проходження гри. Форма надсилається методом GET для навчальної перевірки параметрів у адресному рядку.</p>
       <form id="review-form" class="form form--wide form--grid" action="./details.html#review" method="get">
         <p class="form__row">
           <label class="form__label" for="reviewer-name">Ім'я:</label>
