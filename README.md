@@ -1,15 +1,14 @@
-# Video Games Catalog - Лабораторна робота № 9
+# Video Games Catalog - Лабораторна робота № 10
 
 **Дисципліна:** Клієнтські технології вебпрограмування  
-**Тема:** Обробка колекцій та маніпуляції DOM: пошук, фільтрація, сортування та статистика каталогу  
+**Тема:** Валідація даних користувача засобами JavaScript  
 **Виконавець:** Демченко Станіслав, група ІН 42/1  
 **Репозиторій:** https://github.com/yasuuonx/video-games-catalog  
 
-## Нові та оновлені модулі у ЛР № 9
-- `js/data.js` - розширено до 16 відеоігор (включно з назвами на «Г, Ґ, Д, Е, Є, Ж, І, Ї», однаковими значеннями часу проходження та порожньою категорією `simulator`).
-- `js/collection.js` - чисті функції `normalize`, `filterByQuery`, `filterByCategory`, `filterByCompleted`, `COMPARATORS` з `Intl.Collator('uk-UA')`, `applyFilters` (`toSorted`), `calculateStats` (`reduce`), `countByCategory`, `countByPlatform`.
-- `js/filters.js` - `DEFAULT_STATE`, зчитування `FormData`, відновлення стану з URL і синхронізація через `history.replaceState`.
-- `js/debounce.js` - відкладена обробка введення пошуку (250 мс) на замиканні.
-- `js/highlight.js` - безпечне виділення збігів у назвах елементом `<mark>` без `innerHTML`.
-- `js/stats.js` - рендер панелі статистики `<dl>` для відібраних позицій.
-- `js/catalog.js`, `js/card.js`, `js/main.js` - контекстний порожній стан із кнопкою скидання, підсвічування назв та єдиний потік оновлення інтерфейсу.
+## Нові та оновлені модулі у ЛР № 10
+- `docs/model.md` - оновлений словник моделі з вбудованими обмеженнями HTML і власними правилами JS для кожного поля.
+- `js/messages.js` - локалізовані українські повідомлення для всіх властивостей `ValidityState`, сформовані з атрибутів поля.
+- `js/validators.js` - чисті правила валідації: `validateTrimmedLength`, `validateTitleUnique`, `validateNotInFuture`, `validatePlatformsGroup`, `validatePrimaryPlatform`, `validatePlayedPlatform`.
+- `js/form-validation.js` - `validateField` (`setCustomValidity`), доступний показ помилок (`aria-describedby`, `aria-invalid`), делегована перевірка «пізно повідомити, швидко зняти», зведення помилок із фокусом (`tabindex="-1"`).
+- `js/form-data.js` - нормалізація та перетворення `formDataToItem`, заповнення форми редагування `fillForm`.
+- `js/admin-page.js`, `js/admin-edit-page.js`, `js/feedback.js` - точки входу форм додавання, редагування та відгуку.
