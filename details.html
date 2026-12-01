@@ -8,6 +8,7 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
   <script type="module" src="./js/details-page.js"></script>
+  <script type="module" src="./js/feedback.js"></script>
 </head>
 <body class="page">
   <header id="top" class="site-header">
@@ -20,7 +21,7 @@
     </nav>
     <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
       <label class="site-header__search-label" for="header-search">Пошук гри:</label>
-      <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
+      <input class="form__field site-header__search-input" id="header-search" name="query" type="search" placeholder="Наприклад, Skyrim">
       <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
     </form>
   </header>
@@ -33,7 +34,9 @@
       </ol>
     </nav>
 
-    <div id="details-root" class="details-grid details-grid__full"></div>
+    <div id="details-root" class="details-grid details-grid__full">
+      <h1 class="details-grid__full">Деталі гри</h1>
+    </div>
 
     <noscript class="details-grid__full">
       <p class="noscript-notice">Для відображення сторінки деталей увімкніть JavaScript у налаштуваннях браузера.</p>
@@ -41,54 +44,78 @@
 
     <section id="review" class="page-section details-grid__full" aria-labelledby="review-heading">
       <h2 id="review-heading">Відгук</h2>
-      <p class="text-measure">Поділіться враженнями від проходження гри. Форма надсилається методом GET для навчальної перевірки параметрів у адресному рядку.</p>
+      <p class="text-measure">Поділіться враженнями від проходження гри. Перевірка полів працює на клієнті, а без JavaScript діє вбудована валідація браузера.</p>
+
+      <div id="review-form-errors" class="error-summary" tabindex="-1" hidden></div>
+
       <form id="review-form" class="form form--wide form--grid" action="./details.html#review" method="get">
-        <p class="form__row">
+        <div class="form__row">
           <label class="form__label" for="reviewer-name">Ім'я:</label>
-          <input class="form__field" id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60">
-        </p>
-        <p class="form__row">
+          <input class="form__field" id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="reviewer-name-error">
+          <p class="form__error" id="reviewer-name-error" data-error-for="reviewerName"></p>
+        </div>
+
+        <div class="form__row">
           <label class="form__label" for="reviewer-email">Електронна пошта:</label>
-          <input class="form__field" id="reviewer-email" name="reviewerEmail" type="email" autocomplete="email" required>
-        </p>
-        <p class="form__row">
+          <input class="form__field" id="reviewer-email" name="reviewerEmail" type="email" autocomplete="email" required data-required-message="Введіть електронну пошту, щоб ми могли відповісти" aria-describedby="reviewer-email-error">
+          <p class="form__error" id="reviewer-email-error" data-error-for="reviewerEmail"></p>
+        </div>
+
+        <div class="form__row">
           <label class="form__label" for="reviewer-phone">Телефон:</label>
-          <input class="form__field" id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+380[0-9]{9}" aria-describedby="reviewer-phone-hint">
+          <input class="form__field" id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+380[0-9]{9}" data-pattern-message="Введіть номер у форматі +380 і 9 цифр, наприклад +380501112233" aria-describedby="reviewer-phone-hint reviewer-phone-error">
           <small class="form__hint" id="reviewer-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</small>
-        </p>
-        <p class="form__row">
+          <p class="form__error" id="reviewer-phone-error" data-error-for="reviewerPhone"></p>
+        </div>
+
+        <div class="form__row">
           <label class="form__label" for="played-platform">Платформа, на якій ви грали:</label>
-          <input class="form__field" id="played-platform" name="playedPlatform" type="text" list="platforms-datalist" required aria-describedby="played-platform-hint">
-          <small class="form__hint" id="played-platform-hint">Оберіть варіант зі списку підказок або введіть власну платформу.</small>
+          <input class="form__field" id="played-platform" name="playedPlatform" type="text" list="platforms-datalist" required aria-describedby="played-platform-hint played-platform-error">
+          <small class="form__hint" id="played-platform-hint">Вкажіть одну з платформ, які підтримує обрана гра.</small>
+          <p class="form__error" id="played-platform-error" data-error-for="playedPlatform"></p>
           <datalist id="platforms-datalist">
             <option value="Windows (PC)"></option>
-            <option value="Steam Deck"></option>
+            <option value="Linux / SteamOS"></option>
+            <option value="macOS"></option>
             <option value="PlayStation 5"></option>
             <option value="Xbox Series X/S"></option>
+            <option value="Nintendo Switch"></option>
           </datalist>
-        </p>
-        <fieldset class="form__group form__row--full">
+        </div>
+
+        <fieldset class="form__group form__row--full" data-group="rating" aria-describedby="rating-error">
           <legend class="form__legend">Оцінка гри</legend>
           <div class="form__radio-group">
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="1" required> 1 - погано</label>
+            <label class="form__radio-label"><input class="form__choice-input" id="rating-1" type="radio" name="rating" value="1" required data-required-message="Оберіть оцінку гри від 1 до 5" data-group-label="Оцінка гри"> 1 - погано</label>
             <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="2"> 2 - нижче середнього</label>
             <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="3"> 3 - задовільно</label>
             <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="4"> 4 - добре</label>
             <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="5"> 5 - відмінно</label>
           </div>
+          <p class="form__error" id="rating-error" data-error-for="rating"></p>
         </fieldset>
-        <p class="form__row form__row--full">
+
+        <div class="form__row form__row--full">
           <label class="form__label" for="review-comment">Коментар:</label>
-          <textarea class="form__field" id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
-          <small class="form__hint" id="review-comment-hint">Від 10 до 500 символів.</small>
-        </p>
-        <p class="form__choice form__row--full">
-          <input class="form__choice-input" id="rules-accepted" name="rulesAccepted" type="checkbox" value="yes" required>
-          <label for="rules-accepted">Погоджуюся з правилами публікації відгуку</label>
-        </p>
+          <textarea class="form__field" id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500" aria-describedby="review-comment-hint review-comment-error"></textarea>
+          <small class="form__hint" id="review-comment-hint">Від 10 до 500 символів без урахування пробілів на краях.</small>
+          <p class="form__error" id="review-comment-error" data-error-for="comment"></p>
+        </div>
+
+        <div class="form__row form__row--full">
+          <p class="form__choice">
+            <input class="form__choice-input" id="rules-accepted" name="rulesAccepted" type="checkbox" value="yes" required data-required-message="Потрібно погодитися з правилами публікації відгуку" aria-describedby="rules-accepted-error">
+            <label for="rules-accepted">Погоджуюся з правилами публікації відгуку</label>
+          </p>
+          <p class="form__error" id="rules-accepted-error" data-error-for="rulesAccepted"></p>
+        </div>
+
         <p class="form__actions form__row--full">
           <button class="button button--primary" type="submit">Надіслати відгук</button>
+          <button class="button button--secondary" type="reset">Очистити</button>
         </p>
+
+        <p id="review-status" class="form-status form__row--full" aria-live="polite"></p>
       </form>
     </section>
 
