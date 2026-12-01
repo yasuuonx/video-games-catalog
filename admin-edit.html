@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Редагування: The Elder Scrolls V: Skyrim - Video Games Catalog</title>
-  <meta name="description" content="Форма редагування запису гри The Elder Scrolls V: Skyrim у навчальній панелі адміністрування.">
+  <title>Редагування гри - Video Games Catalog</title>
+  <meta name="description" content="Динамічна форма редагування запису гри у навчальній панелі адміністрування.">
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/admin-edit-page.js"></script>
 </head>
 <body class="page">
   <header id="top" class="site-header">
@@ -19,7 +20,7 @@
     </nav>
     <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
       <label class="site-header__search-label" for="header-search">Пошук гри:</label>
-      <input class="form__field site-header__search-input" id="header-search" name="q" type="search" placeholder="Наприклад, Skyrim">
+      <input class="form__field site-header__search-input" id="header-search" name="query" type="search" placeholder="Наприклад, Skyrim">
       <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
     </form>
   </header>
@@ -28,44 +29,63 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./admin.html">Адміністрування</a></li>
-        <li class="breadcrumbs__item" aria-current="page">Редагування: The Elder Scrolls V: Skyrim</li>
+        <li id="breadcrumb-current" class="breadcrumbs__item" aria-current="page">Редагування гри</li>
       </ol>
     </nav>
 
-    <h1>Редагування: The Elder Scrolls V: Skyrim</h1>
+    <h1 id="edit-page-title">Редагування гри</h1>
+
+    <section id="edit-not-found" class="not-found" hidden>
+      <h2>Запис відсутній</h2>
+      <p id="edit-not-found-text"></p>
+      <p><a class="button button--primary" href="./admin.html">Повернутися до адміністрування</a></p>
+    </section>
 
     <section id="edit-game" class="page-section" aria-labelledby="edit-game-heading">
       <h2 id="edit-game-heading">Параметри запису</h2>
+
+      <div id="edit-form-errors" class="error-summary" tabindex="-1" hidden></div>
+
       <form id="edit-game-form" class="form form--wide" action="./admin-edit.html" method="get">
-        <input type="hidden" name="id" value="game-skyrim">
+        <input type="hidden" name="id" value="">
+
         <fieldset class="form__group form__group--grid">
           <legend class="form__legend">Основні дані</legend>
-          <p class="form__row">
+
+          <div class="form__row">
             <label class="form__label" for="edit-game-title">Назва гри:</label>
-            <input class="form__field" id="edit-game-title" name="title" type="text" value="The Elder Scrolls V: Skyrim" required minlength="2" maxlength="100">
-          </p>
-          <p class="form__row">
+            <input class="form__field" id="edit-game-title" name="title" type="text" required minlength="2" maxlength="100" aria-describedby="edit-game-title-hint edit-game-title-error">
+            <small class="form__hint" id="edit-game-title-hint">Унікальна назва, від 2 до 100 символів.</small>
+            <p class="form__error" id="edit-game-title-error" data-error-for="title"></p>
+          </div>
+
+          <div class="form__row">
             <label class="form__label" for="edit-game-code">Код гри в каталозі:</label>
-            <input class="form__field" id="edit-game-code" name="gameCode" type="text" value="RPG-002" required pattern="[A-Z]{2,4}-[0-9]{3}" aria-describedby="edit-game-code-hint">
-            <small class="form__hint" id="edit-game-code-hint">Формат: від 2 до 4 великих латинських літер, дефіс і 3 цифри, наприклад RPG-002.</small>
-          </p>
-          <p class="form__row">
+            <input class="form__field" id="edit-game-code" name="gameCode" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" data-pattern-message="Використовуйте 2-4 великі латинські літери, дефіс і 3 цифри, наприклад RPG-002" aria-describedby="edit-game-code-hint edit-game-code-error">
+            <small class="form__hint" id="edit-game-code-hint">Формат: 2-4 великі латинські літери, дефіс і 3 цифри.</small>
+            <p class="form__error" id="edit-game-code-error" data-error-for="gameCode"></p>
+          </div>
+
+          <div class="form__row">
             <label class="form__label" for="edit-game-category">Жанр (категорія):</label>
-            <select class="form__field" id="edit-game-category" name="category" required>
+            <select class="form__field" id="edit-game-category" name="category" required aria-describedby="edit-game-category-error">
               <option value="">Оберіть жанр</option>
               <option value="arpg">Action RPG</option>
-              <option value="rpg" selected>RPG</option>
+              <option value="rpg">RPG</option>
               <option value="strategy">Стратегія</option>
               <option value="shooter">Шутер</option>
               <option value="moba">MOBA</option>
+              <option value="simulator">Симулятор</option>
             </select>
-          </p>
-          <p class="form__row">
+            <p class="form__error" id="edit-game-category-error" data-error-for="category"></p>
+          </div>
+
+          <div class="form__row">
             <label class="form__label" for="edit-game-platform">Основна платформа:</label>
-            <select class="form__field" id="edit-game-platform" name="platform" required>
+            <select class="form__field" id="edit-game-platform" name="platform" required aria-describedby="edit-game-platform-hint edit-game-platform-error">
               <option value="">Оберіть платформу</option>
               <optgroup label="ПК">
-                <option value="pc-windows" selected>Windows (PC)</option>
+                <option value="pc-windows">Windows (PC)</option>
                 <option value="pc-linux">Linux / SteamOS</option>
                 <option value="pc-macos">macOS</option>
               </optgroup>
@@ -75,34 +95,78 @@
                 <option value="nintendo-switch">Nintendo Switch</option>
               </optgroup>
             </select>
-          </p>
-          <p class="form__row">
+            <small class="form__hint" id="edit-game-platform-hint">Має входити до переліку доступних платформ нижче.</small>
+            <p class="form__error" id="edit-game-platform-error" data-error-for="platform"></p>
+          </div>
+
+          <div class="form__row">
             <label class="form__label" for="edit-game-playtime">Орієнтовний час проходження (год):</label>
-            <input class="form__field" id="edit-game-playtime" name="playtimeHours" type="number" value="110" min="1" max="2000" step="1" inputmode="numeric" required aria-describedby="edit-game-playtime-hint">
+            <input class="form__field" id="edit-game-playtime" name="playtimeHours" type="number" min="1" max="2000" step="1" inputmode="numeric" required aria-describedby="edit-game-playtime-hint edit-game-playtime-error">
             <small class="form__hint" id="edit-game-playtime-hint">Ціле число від 1 до 2000 годин.</small>
-          </p>
-          <p class="form__row">
+            <p class="form__error" id="edit-game-playtime-error" data-error-for="playtimeHours"></p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-game-price">Ціна, грн:</label>
+            <input class="form__field" id="edit-game-price" name="price" type="number" min="0" max="10000" step="1" inputmode="numeric" aria-describedby="edit-game-price-hint edit-game-price-error">
+            <small class="form__hint" id="edit-game-price-hint">Необов'язково. Залиште порожнім, якщо ціна невідома.</small>
+            <p class="form__error" id="edit-game-price-error" data-error-for="price"></p>
+          </div>
+
+          <div class="form__row">
             <label class="form__label" for="edit-game-release-date">Дата виходу:</label>
-            <input class="form__field" id="edit-game-release-date" name="releaseDate" type="date" value="2011-11-11" min="1980-01-01" max="2027-12-31" required aria-describedby="edit-game-release-hint">
-            <small class="form__hint" id="edit-game-release-hint">Дата релізу в межах від 1980-01-01 до 2027-12-31.</small>
-          </p>
+            <input class="form__field" id="edit-game-release-date" name="releaseDate" type="date" min="1980-01-01" max="2027-12-31" required aria-describedby="edit-game-release-hint edit-game-release-error">
+            <small class="form__hint" id="edit-game-release-hint">Не раніше 1980-01-01 і не пізніше сьогоднішньої дати.</small>
+            <p class="form__error" id="edit-game-release-error" data-error-for="releaseDate"></p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-game-developer">Розробник:</label>
+            <input class="form__field" id="edit-game-developer" name="developer" type="text" maxlength="80" aria-describedby="edit-game-developer-hint edit-game-developer-error">
+            <small class="form__hint" id="edit-game-developer-hint">Необов'язково. До 80 символів.</small>
+            <p class="form__error" id="edit-game-developer-error" data-error-for="developer"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group" data-group="platforms" aria-describedby="edit-platforms-hint edit-platforms-error">
+          <legend class="form__legend">Доступні платформи</legend>
+          <div class="form__radio-group">
+            <label class="form__radio-label"><input class="form__choice-input" id="edit-platform-pc-windows" type="checkbox" name="platforms" value="pc-windows" data-group-label="Доступні платформи"> Windows (PC)</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="pc-linux"> Linux / SteamOS</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="pc-macos"> macOS</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="ps5"> PlayStation 5</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="xbox-series"> Xbox Series X/S</label>
+            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="nintendo-switch"> Nintendo Switch</label>
+          </div>
+          <small class="form__hint" id="edit-platforms-hint">Позначте щонайменше одну платформу, на якій доступна гра.</small>
+          <p class="form__error" id="edit-platforms-error" data-error-for="platforms"></p>
         </fieldset>
 
         <fieldset class="form__group form__group--grid">
           <legend class="form__legend">Медіа, опис і статус</legend>
-          <p class="form__row form__row--full">
+
+          <div class="form__row form__row--full">
             <label class="form__label" for="edit-game-cover">Замінити обкладинку гри:</label>
-            <input class="form__field" id="edit-game-cover" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="edit-game-cover-hint">
-            <small class="form__hint" id="edit-game-cover-hint">Поточний файл: skyrim-800.jpg. Залиште поле порожнім, щоб не змінювати зображення.</small>
-          </p>
-          <p class="form__row form__row--full">
+            <input class="form__field" id="edit-game-cover" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="edit-game-cover-hint edit-game-cover-error">
+            <small class="form__hint" id="edit-game-cover-hint">Залиште поле порожнім, щоб зберегти поточне зображення.</small>
+            <p class="form__error" id="edit-game-cover-error" data-error-for="coverImage"></p>
+          </div>
+
+          <div class="form__row form__row--full">
             <label class="form__label" for="edit-game-description">Короткий опис:</label>
-            <textarea class="form__field" id="edit-game-description" name="description" rows="4" required minlength="10" maxlength="500" aria-describedby="edit-game-description-hint">Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою користувацьких модифікацій.</textarea>
-            <small class="form__hint" id="edit-game-description-hint">Від 10 до 500 символів.</small>
-          </p>
+            <textarea class="form__field" id="edit-game-description" name="description" rows="4" required minlength="10" maxlength="500" aria-describedby="edit-game-description-hint edit-game-description-error"></textarea>
+            <small class="form__hint" id="edit-game-description-hint">Від 10 до 500 символів без урахування пробілів на краях.</small>
+            <p class="form__error" id="edit-game-description-error" data-error-for="description"></p>
+          </div>
+
           <p class="form__choice form__row--full">
-            <input class="form__choice-input" id="edit-game-completed" name="isCompleted" type="checkbox" value="true" checked>
+            <input class="form__choice-input" id="edit-game-completed" name="isCompleted" type="checkbox" value="true">
             <label for="edit-game-completed">Гру пройдено</label>
+          </p>
+
+          <p class="form__choice form__row--full">
+            <input class="form__choice-input" id="edit-game-available" name="isAvailable" type="checkbox" value="true">
+            <label for="edit-game-available">Доступна в локальній колекції</label>
           </p>
         </fieldset>
 
@@ -112,6 +176,50 @@
         </p>
       </form>
     </section>
+
+    <section id="preview-section" class="page-section" aria-labelledby="preview-heading" hidden>
+      <h2 id="preview-heading">Попередній перегляд оновленого запису</h2>
+      <div class="preview-layout">
+        <ul id="preview-card-list" class="catalog-list"></ul>
+        <pre id="preview-json" class="preview-json"></pre>
+      </div>
+    </section>
+
+    <template id="game-card-template">
+      <li class="catalog-list__item">
+        <article class="card">
+          <h3 class="card__title"><a class="card__title-link" href="./details.html">Назва гри</a></h3>
+          <img
+            class="card__image"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+            width="400"
+            height="533"
+            loading="lazy"
+          >
+          <div class="card__desc-box">
+            <p class="card__description" hidden></p>
+          </div>
+          <div class="card__footer">
+            <div class="card__meta">
+              <span class="badge" data-field="category"></span>
+              <span class="badge badge--platform" data-field="platform"></span>
+              <span class="badge" data-field="status"></span>
+            </div>
+            <div class="card__bottom">
+              <data class="card__metric" data-field="price" value="0"></data>
+              <data class="card__metric" data-field="hours" value="0"></data>
+              <time class="card__year" data-field="date" datetime="2026-01-01"></time>
+            </div>
+            <div class="card__actions">
+              <button class="button button--secondary card__action-btn" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+              <button class="button button--secondary card__action-btn" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+              <a class="card__details-link" href="./details.html">Детальніше</a>
+            </div>
+          </div>
+        </article>
+      </li>
+    </template>
 
     <p><a href="./admin.html">Повернутися до адміністрування</a></p>
   </main>
