@@ -55,7 +55,7 @@ export function createCard(item, template, baseHref, query = '') {
   statusBadge.textContent = statusInfo.label;
 
   const priceEl = card.querySelector('[data-field="price"]');
-  priceEl.value = String(item.price);
+  priceEl.value = item.price === null || item.price === undefined ? '' : String(item.price);
   priceEl.textContent = formatPrice(item.price);
 
   const hoursEl = card.querySelector('[data-field="hours"]');

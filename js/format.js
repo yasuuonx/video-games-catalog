@@ -30,6 +30,9 @@ export function pluralize(count, forms) {
 }
 
 export function formatPrice(price) {
+  if (price === null || price === undefined) {
+    return 'Ціну не вказано';
+  }
   if (price === 0) {
     return 'Безкоштовно';
   }
