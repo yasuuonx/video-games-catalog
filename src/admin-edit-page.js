@@ -6,17 +6,17 @@ import { fillForm, formDataToItem, getTodayIsoDate } from './form-data.js';
 import { attachFormValidation } from './form-validation.js';
 import { ADMIN_RULES, validatePlatformsGroup } from './validators.js';
 
-const editSection = requireElement('#edit-game');
-const editHeading = requireElement('#edit-page-title');
-const breadcrumbCurrent = requireElement('#breadcrumb-current');
-const notFoundBox = requireElement('#edit-not-found');
-const notFoundText = requireElement('#edit-not-found-text');
-const editForm = requireElement('#edit-game-form');
-const summaryEl = requireElement('#edit-form-errors');
-const previewSection = requireElement('#preview-section');
-const previewCardList = requireElement('#preview-card-list');
-const previewJson = requireElement('#preview-json');
-const cardTemplate = requireElement('#game-card-template');
+const editSection = requireElement('#edit-game', HTMLElement);
+const editHeading = requireElement('#edit-page-title', HTMLHeadingElement);
+const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
+const notFoundBox = requireElement('#edit-not-found', HTMLElement);
+const notFoundText = requireElement('#edit-not-found-text', HTMLParagraphElement);
+const editForm = requireElement('#edit-game-form', HTMLFormElement);
+const summaryEl = requireElement('#edit-form-errors', HTMLDivElement);
+const previewSection = requireElement('#preview-section', HTMLElement);
+const previewCardList = requireElement('#preview-card-list', HTMLUListElement);
+const previewJson = requireElement('#preview-json', HTMLPreElement);
+const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
 
 const params = new URLSearchParams(window.location.search);
 const requestedId = params.get('id');

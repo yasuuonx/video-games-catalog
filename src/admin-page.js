@@ -5,12 +5,12 @@ import { formDataToItem, getTodayIsoDate } from './form-data.js';
 import { attachFormValidation } from './form-validation.js';
 import { ADMIN_RULES, validatePlatformsGroup } from './validators.js';
 
-const addForm = requireElement('#add-game-form');
-const summaryEl = requireElement('#add-form-errors');
-const previewSection = requireElement('#preview-section');
-const previewCardList = requireElement('#preview-card-list');
-const previewJson = requireElement('#preview-json');
-const cardTemplate = requireElement('#game-card-template');
+const addForm = requireElement('#add-game-form', HTMLFormElement);
+const summaryEl = requireElement('#add-form-errors', HTMLDivElement);
+const previewSection = requireElement('#preview-section', HTMLElement);
+const previewCardList = requireElement('#preview-card-list', HTMLUListElement);
+const previewJson = requireElement('#preview-json', HTMLPreElement);
+const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
 
 attachFormValidation(addForm, summaryEl, {
   rules: ADMIN_RULES,

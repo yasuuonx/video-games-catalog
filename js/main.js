@@ -7,12 +7,12 @@ import { requireElement } from './dom.js';
 import { DEFAULT_STATE, applyStateToForm, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
 import { GAME_FORMS, pluralize } from './format.js';
 import { renderStats } from './stats.js';
-const gamesList = requireElement('#games-list');
-const cardTemplate = requireElement('#game-card-template');
-const favoritesCounter = requireElement('#favorites-counter');
-const filterForm = requireElement('#filter-form');
-const resultsCount = requireElement('#results-count');
-const statsContainer = requireElement('#catalog-stats');
+const gamesList = requireElement('#games-list', HTMLUListElement);
+const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
+const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
+const filterForm = requireElement('#filter-form', HTMLFormElement);
+const resultsCount = requireElement('#results-count', HTMLParagraphElement);
+const statsContainer = requireElement('#catalog-stats', HTMLDListElement);
 let state = readStateFromUrl(window.location.search, Object.keys(CATEGORY_LABELS), Object.keys(COMPARATORS));
 applyStateToForm(filterForm, state);
 function updatePage() {

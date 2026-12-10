@@ -1,7 +1,7 @@
-export function requireElement(selector, root = document) {
+export function requireElement(selector, type, root = document) {
     const element = root.querySelector(selector);
-    if (element === null) {
-        throw new Error(`Обов'язковий елемент не знайдено: ${selector}`);
+    if (!(element instanceof type)) {
+        throw new Error(`Не знайдено елемент ${selector} потрібного типу`);
     }
     return element;
 }
