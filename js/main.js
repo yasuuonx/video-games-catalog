@@ -1,10 +1,10 @@
 import { handleCatalogClick, isResetFiltersClick, updateFavoritesCounter, } from './actions.js';
 import { renderCatalog } from './catalog.js';
-import { COMPARATORS, applyFilters } from './collection.js';
+import { applyFilters } from './collection.js';
 import { CATEGORY_LABELS, GAMES, PLATFORM_LABELS } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { DEFAULT_STATE, applyStateToForm, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
+import { DEFAULT_STATE, applyStateToForm, isQueryField, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
 import { GAME_FORMS, pluralize } from './format.js';
 import { renderStats } from './stats.js';
 const gamesList = requireElement('#games-list', HTMLUListElement);
@@ -13,13 +13,11 @@ const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphEleme
 const filterForm = requireElement('#filter-form', HTMLFormElement);
 const resultsCount = requireElement('#results-count', HTMLParagraphElement);
 const statsContainer = requireElement('#catalog-stats', HTMLDListElement);
-let state = readStateFromUrl(window.location.search, Object.keys(CATEGORY_LABELS), Object.keys(COMPARATORS));
+let state = readStateFromUrl(window.location.search);
 applyStateToForm(filterForm, state);
 function updatePage() {
     const filteredGames = applyFilters(GAMES, state);
-    const categoryLabel = state.category === 'all'
-        ? ''
-        : CATEGORY_LABELS[state.category] ?? state.category;
+    const categoryLabel = state.category === 'all' ? '' : CATEGORY_LABELS[state.category];
     const renderedCount = renderCatalog(filteredGames, gamesList, cardTemplate, window.location.href, {
         hasData: GAMES.length > 0,
         query: state.query,
@@ -31,28 +29,27 @@ function updatePage() {
     updateFavoritesCounter(gamesList, favoritesCounter);
     syncStateToUrl(state);
 }
-const debouncedQueryUpdate = debounce(() => {
-    state = readFilterState(filterForm);
+function refreshFromForm() {
+    state = readFilterState(new FormData(filterForm));
     updatePage();
-}, 250);
+}
+const debouncedQueryUpdate = debounce(refreshFromForm, 250);
 filterForm.addEventListener('input', (event) => {
-    if (event.target.name === 'query') {
+    if (isQueryField(event.target)) {
         debouncedQueryUpdate();
     }
 });
 filterForm.addEventListener('change', (event) => {
-    if (event.target.name === 'query') {
+    if (isQueryField(event.target)) {
         return;
     }
     debouncedQueryUpdate.cancel();
-    state = readFilterState(filterForm);
-    updatePage();
+    refreshFromForm();
 });
 filterForm.addEventListener('submit', (event) => {
     event.preventDefault();
     debouncedQueryUpdate.cancel();
-    state = readFilterState(filterForm);
-    updatePage();
+    refreshFromForm();
 });
 filterForm.addEventListener('reset', () => {
     debouncedQueryUpdate.cancel();
