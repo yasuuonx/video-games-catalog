@@ -4,12 +4,19 @@ import {
   countByPlatform,
 } from './collection.js';
 import { formatHours } from './format.js';
+import {
+  CATEGORIES,
+  PLATFORMS,
+  type Category,
+  type Platform,
+  type VideoGame,
+} from './types/game.js';
 
 const averageFormatter = new Intl.NumberFormat('uk-UA', {
   maximumFractionDigits: 1,
 });
 
-function createStatItem(label, valueText) {
+function createStatItem(label: string, valueText: string): HTMLDivElement {
   const wrapper = document.createElement('div');
   wrapper.className = 'stats-grid__item';
 
@@ -25,17 +32,26 @@ function createStatItem(label, valueText) {
   return wrapper;
 }
 
-function formatBreakdown(counts, labels) {
-  const parts = Object.entries(counts)
-    .filter(([, count]) => count > 0)
-    .map(([key, count]) => `${labels[key] ?? key}: ${count}`);
+function formatBreakdown<K extends string>(
+  keys: readonly K[],
+  counts: Readonly<Record<K, number>>,
+  labels: Readonly<Record<K, string>>,
+): string {
+  const parts = keys
+    .filter((key) => counts[key] > 0)
+    .map((key) => `${labels[key]}: ${counts[key]}`);
   return parts.length > 0 ? parts.join(', ') : '-';
 }
 
-export function renderStats(items, container, categoryLabels, platformLabels) {
+export function renderStats(
+  items: readonly VideoGame[],
+  container: HTMLElement,
+  categoryLabels: Readonly<Record<Category, string>>,
+  platformLabels: Readonly<Record<Platform, string>>,
+): void {
   const stats = calculateStats(items);
-  const byCategory = countByCategory(items, Object.keys(categoryLabels));
-  const byPlatform = countByPlatform(items, Object.keys(platformLabels));
+  const byCategory = countByCategory(items);
+  const byPlatform = countByPlatform(items);
 
   const averageText =
     stats.averageHours === null
@@ -54,8 +70,14 @@ export function renderStats(items, container, categoryLabels, platformLabels) {
     createStatItem('Мін. / Макс. тривалість', rangeText),
     createStatItem('Пройдено ігор', String(stats.completedCount)),
     createStatItem('Доступно в колекції', String(stats.availableCount)),
-    createStatItem('За жанрами', formatBreakdown(byCategory, categoryLabels)),
-    createStatItem('За платформами', formatBreakdown(byPlatform, platformLabels)),
+    createStatItem(
+      'За жанрами',
+      formatBreakdown(CATEGORIES, byCategory, categoryLabels),
+    ),
+    createStatItem(
+      'За платформами',
+      formatBreakdown(PLATFORMS, byPlatform, platformLabels),
+    ),
   ];
 
   container.replaceChildren(...nodes);

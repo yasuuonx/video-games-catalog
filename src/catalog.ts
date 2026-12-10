@@ -1,11 +1,19 @@
 import { createCard } from './card.js';
+import type { VideoGame } from './types/game.js';
+
+export interface EmptyStateOptions {
+  hasData?: boolean;
+  query?: string;
+  categoryLabel?: string;
+  completedOnly?: boolean;
+}
 
 export function createEmptyState({
   hasData = false,
   query = '',
   categoryLabel = '',
   completedOnly = false,
-} = {}) {
+}: EmptyStateOptions = {}): HTMLLIElement {
   const item = document.createElement('li');
   item.className = 'catalog-list__empty';
 
@@ -18,7 +26,7 @@ export function createEmptyState({
     return item;
   }
 
-  const conditions = [];
+  const conditions: string[] = [];
   const trimmedQuery = query.trim();
   if (trimmedQuery !== '') {
     conditions.push(`за запитом «${trimmedQuery}»`);
@@ -50,12 +58,12 @@ export function createEmptyState({
 }
 
 export function renderCatalog(
-  items,
-  container,
-  template,
-  baseHref,
-  options = {}
-) {
+  items: readonly VideoGame[],
+  container: HTMLElement,
+  template: HTMLTemplateElement,
+  baseHref: string,
+  options: EmptyStateOptions = {},
+): number {
   if (items.length === 0) {
     container.replaceChildren(createEmptyState(options));
     return 0;
@@ -63,7 +71,7 @@ export function renderCatalog(
 
   const query = options.query ?? '';
   const cards = items.map((item) =>
-    createCard(item, template, baseHref, query)
+    createCard(item, template, baseHref, query),
   );
   container.replaceChildren(...cards);
   return cards.length;
