@@ -1,36 +1,44 @@
 import { createCard } from './card.js';
 import { GAMES } from './data.js';
 import { requireElement } from './dom.js';
-import { formDataToItem, getTodayIsoDate } from './form-data.js';
-import { attachFormValidation } from './form-validation.js';
-import { ADMIN_RULES, validatePlatformsGroup } from './validators.js';
+import { createGameId, formDataToItem, getParseErrorMessage, getTodayIsoDate, } from './form-data.js';
+import { attachFormValidation, getRules, renderErrorSummary, showFieldErrorByName, } from './form-validation.js';
+import { validatePlatformsRequired } from './validators.js';
 const addForm = requireElement('#add-game-form', HTMLFormElement);
 const summaryEl = requireElement('#add-form-errors', HTMLDivElement);
 const previewSection = requireElement('#preview-section', HTMLElement);
 const previewCardList = requireElement('#preview-card-list', HTMLUListElement);
 const previewJson = requireElement('#preview-json', HTMLPreElement);
 const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
+const groupValidators = new Map([['platforms', (selected) => validatePlatformsRequired(selected)]]);
+const dependencies = new Map([
+    ['isCompleted', ['releaseDate']],
+]);
 attachFormValidation(addForm, summaryEl, {
-    rules: ADMIN_RULES,
-    groupValidators: {
-        platforms: validatePlatformsGroup,
-    },
-    dependencies: {
-        platforms: ['platform'],
-    },
+    getFieldRules: getRules,
+    groupValidators,
+    dependencies,
     buildContext(form) {
         const data = new FormData(form);
         return {
             items: GAMES,
             currentId: null,
             today: getTodayIsoDate(),
-            values: {
-                platforms: data.getAll('platforms').map(String),
-            },
+            isCompleted: data.has('isCompleted'),
         };
     },
-    onValidSubmit(formData) {
-        const newItem = formDataToItem(formData);
+    onValidSubmit(formData, form) {
+        const result = formDataToItem(formData);
+        if (!result.ok) {
+            const message = getParseErrorMessage(result.field);
+            showFieldErrorByName(result.field, message, form);
+            renderErrorSummary([{ targetId: form.id, label: result.field, message }], summaryEl);
+            return;
+        }
+        const newItem = {
+            id: createGameId(),
+            ...result.item,
+        };
         const cardNode = createCard(newItem, cardTemplate, window.location.href);
         previewCardList.replaceChildren(cardNode);
         previewJson.textContent = JSON.stringify(newItem, null, 2);

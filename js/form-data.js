@@ -2,6 +2,22 @@ import { getFields, isFormField } from './form-fields.js';
 import { parseOptionalNumber, readText } from './form-values.js';
 import { isCategory, isPlatform } from './guards.js';
 import { normalizeSpaces } from './validators.js';
+export function getParseErrorMessage(field) {
+    switch (field) {
+        case 'category':
+            return 'Оберіть коректний жанр зі списку';
+        case 'platform':
+            return 'Оберіть коректну основну платформу зі списку';
+        case 'platforms':
+            return 'Оберіть коректні доступні платформи зі списку';
+        case 'playtimeHours':
+            return 'Введіть коректну кількість годин проходження';
+        case 'price':
+            return 'Введіть коректну ціну або залиште поле порожнім';
+        default:
+            return 'Перевірте коректність значення поля';
+    }
+}
 export function getTodayIsoDate() {
     const now = new Date();
     const year = now.getFullYear();
