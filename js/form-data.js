@@ -1,6 +1,7 @@
-export function normalizeSpaces(text) {
-    return String(text ?? '').trim().replace(/\s+/g, ' ');
-}
+import { getFields, isFormField } from './form-fields.js';
+import { parseOptionalNumber, readText } from './form-values.js';
+import { isCategory, isPlatform } from './guards.js';
+import { normalizeSpaces } from './validators.js';
 export function getTodayIsoDate() {
     const now = new Date();
     const year = now.getFullYear();
@@ -8,66 +9,96 @@ export function getTodayIsoDate() {
     const day = String(now.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 }
-export function formDataToItem(formData, existingItem = null) {
-    const rawPrice = String(formData.get('price') ?? '').trim();
-    const rawId = String(formData.get('id') ?? '').trim();
-    const selectedPlatforms = formData.getAll('platforms').map(String);
-    const primaryPlatform = String(formData.get('platform') ?? '');
-    const title = normalizeSpaces(formData.get('title'));
+export function createGameId() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+    }
+    return `game-${Date.now()}`;
+}
+export function formDataToItem(data, existingItem = null) {
+    const category = readText(data, 'category');
+    if (!isCategory(category)) {
+        return { ok: false, field: 'category' };
+    }
+    const platform = readText(data, 'platform');
+    if (!isPlatform(platform)) {
+        return { ok: false, field: 'platform' };
+    }
+    const platforms = [];
+    for (const entry of data.getAll('platforms')) {
+        if (typeof entry !== 'string' || !isPlatform(entry)) {
+            return { ok: false, field: 'platforms' };
+        }
+        platforms.push(entry);
+    }
+    if (platforms.length === 0) {
+        return { ok: false, field: 'platforms' };
+    }
+    const playtimeHours = parseOptionalNumber(readText(data, 'playtimeHours'));
+    if (playtimeHours === null) {
+        return { ok: false, field: 'playtimeHours' };
+    }
+    const rawPrice = readText(data, 'price').trim();
+    const price = parseOptionalNumber(rawPrice);
+    if (rawPrice !== '' && price === null) {
+        return { ok: false, field: 'price' };
+    }
+    const title = normalizeSpaces(readText(data, 'title'));
     return {
-        id: rawId ||
-            existingItem?.id ||
-            (typeof crypto !== 'undefined' && crypto.randomUUID
-                ? crypto.randomUUID()
-                : `game-${Date.now()}`),
-        title,
-        gameCode: normalizeSpaces(formData.get('gameCode')).toUpperCase(),
-        category: String(formData.get('category') ?? ''),
-        platform: primaryPlatform,
-        platforms: selectedPlatforms.length > 0 ? selectedPlatforms : [primaryPlatform],
-        playtimeHours: Number(formData.get('playtimeHours')),
-        price: rawPrice === '' ? null : Number(rawPrice),
-        releaseDate: String(formData.get('releaseDate') ?? ''),
-        coverImage: existingItem?.coverImage ?? './assets/img/poe2-800.jpg',
-        imageAlt: existingItem?.imageAlt ?? `Обкладинка гри ${title}`,
-        developer: normalizeSpaces(formData.get('developer')) || 'Незалежна студія',
-        description: normalizeSpaces(formData.get('description')),
-        isCompleted: formData.has('isCompleted'),
-        isAvailable: formData.has('isAvailable'),
-        requirements: existingItem?.requirements ?? [],
+        ok: true,
+        item: {
+            title,
+            gameCode: normalizeSpaces(readText(data, 'gameCode')).toUpperCase(),
+            category,
+            platform,
+            platforms,
+            playtimeHours,
+            price,
+            releaseDate: readText(data, 'releaseDate'),
+            coverImage: existingItem?.coverImage ?? './assets/img/poe2-800.jpg',
+            imageAlt: existingItem?.imageAlt ?? `Обкладинка гри ${title}`,
+            developer: normalizeSpaces(readText(data, 'developer')) || 'Незалежна студія',
+            description: normalizeSpaces(readText(data, 'description')),
+            isCompleted: data.has('isCompleted'),
+            isAvailable: data.has('isAvailable'),
+            requirements: existingItem?.requirements ?? [],
+        },
     };
 }
+function setFieldValue(form, name, value) {
+    const control = form.elements.namedItem(name);
+    if (control instanceof RadioNodeList) {
+        control.value = value;
+    }
+    else if (control instanceof Element && isFormField(control)) {
+        control.value = value;
+    }
+}
+function setCheckboxValue(form, name, checked) {
+    const control = form.elements.namedItem(name);
+    if (control instanceof HTMLInputElement && control.type === 'checkbox') {
+        control.checked = checked;
+    }
+}
 export function fillForm(form, item) {
-    const simpleFields = [
-        'id',
-        'title',
-        'gameCode',
-        'category',
-        'platform',
-        'playtimeHours',
-        'price',
-        'releaseDate',
-        'developer',
-        'description',
-    ];
-    for (const name of simpleFields) {
-        const field = form.elements.namedItem(name);
-        if (field && 'value' in field) {
-            field.value = item[name] === null || item[name] === undefined ? '' : String(item[name]);
+    setFieldValue(form, 'id', item.id);
+    setFieldValue(form, 'title', item.title);
+    setFieldValue(form, 'gameCode', item.gameCode);
+    setFieldValue(form, 'category', item.category);
+    setFieldValue(form, 'platform', item.platform);
+    setFieldValue(form, 'playtimeHours', item.playtimeHours === null ? '' : String(item.playtimeHours));
+    setFieldValue(form, 'price', item.price === null ? '' : String(item.price));
+    setFieldValue(form, 'releaseDate', item.releaseDate);
+    setFieldValue(form, 'developer', item.developer);
+    setFieldValue(form, 'description', item.description);
+    setCheckboxValue(form, 'isCompleted', item.isCompleted);
+    setCheckboxValue(form, 'isAvailable', item.isAvailable);
+    for (const field of getFields(form)) {
+        if (field instanceof HTMLInputElement &&
+            field.type === 'checkbox' &&
+            field.name === 'platforms') {
+            field.checked = item.platforms.some((platform) => platform === field.value);
         }
-    }
-    const completedField = form.elements.namedItem('isCompleted');
-    if (completedField) {
-        completedField.checked = Boolean(item.isCompleted);
-    }
-    const availableField = form.elements.namedItem('isAvailable');
-    if (availableField) {
-        availableField.checked = Boolean(item.isAvailable);
-    }
-    const itemPlatforms = item.platforms ?? (item.platform ? [item.platform] : []);
-    const platformBoxes = form.querySelectorAll('input[type="checkbox"][name="platforms"]');
-    for (const box of platformBoxes) {
-        box.checked = itemPlatforms.includes(box.value);
     }
 }
 //# sourceMappingURL=form-data.js.map
