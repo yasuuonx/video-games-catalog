@@ -1,70 +1,74 @@
 import { normalize } from './collection.js';
+export function normalizeSpaces(text) {
+    return text.trim().replace(/\s+/g, ' ');
+}
 export function validateTrimmedLength(min, max) {
-    return function checkTrimmedLength(value) {
-        const trimmed = String(value ?? '').trim();
-        if (trimmed.length < min) {
-            return `Введіть щонайменше ${min} символів без урахування пробілів на краях`;
+    return (value) => {
+        const cleaned = normalizeSpaces(value);
+        if (cleaned.length < min) {
+            return `Введіть щонайменше ${min} символів (без урахування зайвих пробілів)`;
         }
-        if (max !== undefined && trimmed.length > max) {
-            return `Введіть не більше ${max} символів без урахування пробілів на краях`;
+        if (max !== undefined && cleaned.length > max) {
+            return `Введіть не більше ${max} символів (без урахування зайвих пробілів)`;
         }
         return '';
     };
 }
-export function validateTitleUnique(value, context) {
+export const validateTitleUnique = (value, context) => {
     const needle = normalize(value);
     if (needle === '') {
         return '';
     }
-    const items = context.items ?? [];
-    const duplicate = items.some((item) => item.id !== context.currentId && normalize(item.title) === needle);
-    return duplicate ? 'Гра з такою назвою вже існує в каталозі' : '';
-}
-export function validateNotInFuture(value, context) {
-    if (!value || !context.today) {
+    const duplicate = context.items.some((item) => item.id !== context.currentId && normalize(item.title) === needle);
+    return duplicate ? 'Гра з такою назвою вже є в каталозі' : '';
+};
+export const validateNotInFuture = (value, context) => {
+    if (value === '') {
         return '';
     }
-    return value > context.today
-        ? `Дата виходу не може бути пізніше сьогоднішньої (${context.today})`
-        : '';
-}
-export function validatePlatformsGroup(selectedPlatforms) {
-    return Array.isArray(selectedPlatforms) && selectedPlatforms.length > 0
+    return value > context.today ? 'Дата не може бути в майбутньому' : '';
+};
+export const validateReleaseDate = (value, context) => {
+    if (value === '') {
+        return '';
+    }
+    const currentYear = Number(context.today.slice(0, 4));
+    const maxAllowedYear = currentYear + 1;
+    const enteredYear = Number(value.slice(0, 4));
+    if (enteredYear > maxAllowedYear) {
+        return `Рік виходу не може бути пізніше ${maxAllowedYear} року`;
+    }
+    if (context.isCompleted && value > context.today) {
+        return 'Пройдена гра не може мати дату виходу в майбутньому';
+    }
+    return '';
+};
+export function validatePlatformsRequired(selectedPlatforms) {
+    return selectedPlatforms.length > 0
         ? ''
-        : 'Оберіть щонайменше одну платформу зі списку';
+        : 'Оберіть щонайменше одну платформу гри';
 }
-export function validatePrimaryPlatform(value, context) {
-    const selected = context.values?.platforms ?? [];
-    if (!value || selected.length === 0) {
+export const validatePlayedPlatform = (value, context) => {
+    const cleaned = normalize(value);
+    if (cleaned === '') {
         return '';
     }
-    return selected.includes(value)
+    if (context.allowedPlatformLabels.length === 0) {
+        return '';
+    }
+    const isAllowed = context.allowedPlatformLabels.some((label) => normalize(label) === cleaned);
+    return isAllowed
         ? ''
-        : 'Основна платформа має входити до позначених доступних платформ гри';
-}
-export function validatePlayedPlatform(value, context) {
-    const needle = normalize(value);
-    if (needle === '') {
-        return '';
-    }
-    const allowedLabels = context.allowedPlatformLabels ?? [];
-    if (allowedLabels.length === 0) {
-        return '';
-    }
-    const matches = allowedLabels.some((label) => normalize(label) === needle);
-    return matches
-        ? ''
-        : `Оберіть платформу серед підтримуваних для цієї гри: ${allowedLabels.join(', ')}`;
-}
-export const ADMIN_RULES = {
+        : `Оберіть платформу зі списку доступних для цієї гри: ${context.allowedPlatformLabels.join(', ')}`;
+};
+export const ADMIN_FIELD_RULES = {
     title: [validateTrimmedLength(2, 100), validateTitleUnique],
-    platform: [validatePrimaryPlatform],
-    releaseDate: [validateNotInFuture],
+    releaseDate: [validateReleaseDate],
     description: [validateTrimmedLength(10, 500)],
 };
-export const FEEDBACK_RULES = {
+export const FEEDBACK_FIELD_RULES = {
     reviewerName: [validateTrimmedLength(2, 60)],
-    playedPlatform: [validatePlayedPlatform],
+    playedPlatform: [validateTrimmedLength(2, 60), validatePlayedPlatform],
     comment: [validateTrimmedLength(10, 500)],
 };
 //# sourceMappingURL=validators.js.map
