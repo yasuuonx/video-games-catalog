@@ -1,4 +1,8 @@
-import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
+import {
+  handleCatalogClick,
+  isResetFiltersClick,
+  updateFavoritesCounter,
+} from './actions.js';
 import { renderCatalog } from './catalog.js';
 import { COMPARATORS, applyFilters } from './collection.js';
 import { CATEGORY_LABELS, GAMES, PLATFORM_LABELS } from './data.js';
@@ -91,15 +95,12 @@ filterForm.addEventListener('reset', () => {
   updatePage();
 });
 
-const handleCardActions = createCatalogClickHandler(gamesList, favoritesCounter);
-
 gamesList.addEventListener('click', (event) => {
-  const resetBtn = event.target.closest('[data-action="reset-filters"]');
-  if (resetBtn !== null && gamesList.contains(resetBtn)) {
+  if (isResetFiltersClick(event, gamesList)) {
     filterForm.reset();
     return;
   }
-  handleCardActions(event);
+  handleCatalogClick(event, gamesList, favoritesCounter);
 });
 
 updatePage();

@@ -1,46 +1,81 @@
+import { applyStatus, getCompletedButtonText, getStatusInfo, } from './card.js';
+import { requireElement } from './dom.js';
 import { formatFavoritesCount } from './format.js';
+export const CARD_ACTIONS = [
+    'favorite',
+    'toggle-description',
+    'mark-completed',
+];
+export function isCardAction(value) {
+    return CARD_ACTIONS.some((action) => action === value);
+}
 export function toggleFavorite(button) {
-    const isPressed = button.getAttribute('aria-pressed') === 'true';
-    const nextState = !isPressed;
+    const nextState = button.getAttribute('aria-pressed') !== 'true';
     button.setAttribute('aria-pressed', String(nextState));
     button.textContent = nextState ? 'У вибраному' : 'У вибране';
 }
 export function toggleDescription(button, card) {
     const descriptionId = button.getAttribute('aria-controls');
-    if (!descriptionId) {
+    if (descriptionId === null || descriptionId === '') {
         return;
     }
-    const description = card.querySelector(`#${CSS.escape(descriptionId)}`);
-    if (description === null) {
-        return;
-    }
-    const isExpanded = button.getAttribute('aria-expanded') === 'true';
-    const nextState = !isExpanded;
+    const description = requireElement(`#${CSS.escape(descriptionId)}`, HTMLParagraphElement, card);
+    const nextState = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', String(nextState));
     description.hidden = !nextState;
     button.textContent = nextState ? 'Сховати опис' : 'Показати опис';
 }
-export function updateFavoritesCounter(listElement, counterElement) {
-    const count = listElement.querySelectorAll('[data-action="favorite"][aria-pressed="true"]').length;
-    counterElement.textContent = formatFavoritesCount(count);
+export function toggleCompleted(button, card) {
+    const nextState = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(nextState));
+    button.textContent = getCompletedButtonText(nextState);
+    card.dataset.completed = String(nextState);
+    const statusBadge = requireElement('[data-field="status"]', HTMLSpanElement, card);
+    const isAvailable = card.dataset.available === 'true';
+    applyStatus(statusBadge, getStatusInfo(isAvailable, nextState));
 }
-export function createCatalogClickHandler(listElement, counterElement) {
-    return function handleCatalogClick(event) {
-        const button = event.target.closest('[data-action]');
-        if (button === null || !event.currentTarget.contains(button)) {
-            return;
-        }
-        const card = button.closest('.card');
-        if (card === null) {
-            return;
-        }
-        if (button.dataset.action === 'favorite') {
+export function updateFavoritesCounter(list, counter) {
+    const count = list.querySelectorAll('[data-action="favorite"][aria-pressed="true"]').length;
+    counter.textContent = formatFavoritesCount(count);
+}
+function runAction(action, button, card) {
+    switch (action) {
+        case 'favorite':
             toggleFavorite(button);
-            updateFavoritesCounter(listElement, counterElement);
-        }
-        else if (button.dataset.action === 'toggle-description') {
+            break;
+        case 'toggle-description':
             toggleDescription(button, card);
+            break;
+        case 'mark-completed':
+            toggleCompleted(button, card);
+            break;
+        default: {
+            const unreachable = action;
+            throw new Error(`Невідома дія ${String(unreachable)}`);
         }
-    };
+    }
+}
+export function handleCatalogClick(event, list, counter) {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
+    const button = event.target.closest('[data-action]');
+    if (!(button instanceof HTMLButtonElement) || !list.contains(button)) {
+        return;
+    }
+    const card = button.closest('.card');
+    const action = button.dataset.action;
+    if (!(card instanceof HTMLElement) || !isCardAction(action)) {
+        return;
+    }
+    runAction(action, button, card);
+    updateFavoritesCounter(list, counter);
+}
+export function isResetFiltersClick(event, list) {
+    if (!(event.target instanceof Element)) {
+        return false;
+    }
+    const button = event.target.closest('[data-action="reset-filters"]');
+    return button instanceof HTMLButtonElement && list.contains(button);
 }
 //# sourceMappingURL=actions.js.map
