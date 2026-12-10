@@ -1,5 +1,6 @@
+import { lookupItem } from './collection.js';
 import { GAMES } from './data.js';
-import { findGameById, renderDetails, renderNotFound } from './details.js';
+import { renderDetails, renderNotFound } from './details.js';
 import { requireElement } from './dom.js';
 
 const detailsRoot = requireElement('#details-root');
@@ -7,17 +8,16 @@ const breadcrumbCurrent = requireElement('#breadcrumb-current');
 const reviewSection = requireElement('#review');
 
 const params = new URLSearchParams(window.location.search);
-const requestedId = params.get('id');
-const game = findGameById(GAMES, requestedId);
+const lookup = lookupItem(GAMES, params.get('id'));
 
-if (game === null) {
-  renderNotFound(requestedId, detailsRoot);
+if (lookup.status === 'not-found') {
+  renderNotFound(lookup.id, detailsRoot);
   reviewSection.hidden = true;
   document.title = 'Позицію не знайдено - Video Games Catalog';
   breadcrumbCurrent.textContent = 'Позицію не знайдено';
 } else {
-  renderDetails(game, detailsRoot);
+  renderDetails(lookup.item, detailsRoot);
   reviewSection.hidden = false;
-  document.title = `${game.title} - Video Games Catalog`;
-  breadcrumbCurrent.textContent = game.title;
+  document.title = `${lookup.item.title} - Video Games Catalog`;
+  breadcrumbCurrent.textContent = lookup.item.title;
 }

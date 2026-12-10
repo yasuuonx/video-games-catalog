@@ -1,15 +1,15 @@
 export function debounce(callback, delayMs = 250) {
-    let timerId = null;
+    let timerId;
     function debounced(...args) {
         clearTimeout(timerId);
         timerId = setTimeout(() => {
-            timerId = null;
+            timerId = undefined;
             callback(...args);
         }, delayMs);
     }
     debounced.cancel = () => {
         clearTimeout(timerId);
-        timerId = null;
+        timerId = undefined;
     };
     return debounced;
 }
