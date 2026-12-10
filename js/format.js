@@ -20,11 +20,18 @@ export const HOUR_FORMS = {
     other: 'години',
 };
 export function pluralize(count, forms) {
-    const category = pluralRules.select(count);
-    return forms[category] ?? forms.other;
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
 export function formatPrice(price) {
-    if (price === null || price === undefined) {
+    if (price === null) {
         return 'Ціну не вказано';
     }
     if (price === 0) {
@@ -36,6 +43,9 @@ export function formatDate(isoDate) {
     return dateFormatter.format(new Date(isoDate));
 }
 export function formatHours(hours) {
+    if (hours === null) {
+        return 'Без обмежень';
+    }
     return `${hours} ${pluralize(hours, HOUR_FORMS)}`;
 }
 export function formatFavoritesCount(count) {
@@ -45,5 +55,45 @@ export function buildDetailsUrl(id, baseHref = 'http://localhost/') {
     const url = new URL('details.html', baseHref);
     url.searchParams.set('id', id);
     return url.toString();
+}
+export function categoryLabel(category) {
+    switch (category) {
+        case 'arpg':
+            return 'Action RPG';
+        case 'rpg':
+            return 'RPG';
+        case 'strategy':
+            return 'Стратегія';
+        case 'shooter':
+            return 'Шутер';
+        case 'moba':
+            return 'MOBA';
+        case 'simulator':
+            return 'Симулятор';
+        default: {
+            const exhaustive = category;
+            return exhaustive;
+        }
+    }
+}
+export function platformLabel(platform) {
+    switch (platform) {
+        case 'pc-windows':
+            return 'Windows (PC)';
+        case 'pc-linux':
+            return 'Linux / SteamOS';
+        case 'pc-macos':
+            return 'macOS';
+        case 'ps5':
+            return 'PlayStation 5';
+        case 'xbox-series':
+            return 'Xbox Series X/S';
+        case 'nintendo-switch':
+            return 'Nintendo Switch';
+        default: {
+            const exhaustive = platform;
+            return exhaustive;
+        }
+    }
 }
 //# sourceMappingURL=format.js.map
