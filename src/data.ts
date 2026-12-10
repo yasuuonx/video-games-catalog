@@ -1,22 +1,25 @@
-export const CATEGORY_LABELS = {
-  arpg: 'Action RPG',
-  rpg: 'RPG',
-  strategy: 'Стратегія',
-  shooter: 'Шутер',
-  moba: 'MOBA',
-  simulator: 'Симулятор',
+import { categoryLabel, platformLabel } from './format.js';
+import type { Category, Platform, VideoGame } from './types/game.js';
+
+export const CATEGORY_LABELS: Readonly<Record<Category, string>> = {
+  arpg: categoryLabel('arpg'),
+  rpg: categoryLabel('rpg'),
+  strategy: categoryLabel('strategy'),
+  shooter: categoryLabel('shooter'),
+  moba: categoryLabel('moba'),
+  simulator: categoryLabel('simulator'),
 };
 
-export const PLATFORM_LABELS = {
-  'pc-windows': 'Windows (PC)',
-  'pc-linux': 'Linux / SteamOS',
-  'pc-macos': 'macOS',
-  ps5: 'PlayStation 5',
-  'xbox-series': 'Xbox Series X/S',
-  'nintendo-switch': 'Nintendo Switch',
+export const PLATFORM_LABELS: Readonly<Record<Platform, string>> = {
+  'pc-windows': platformLabel('pc-windows'),
+  'pc-linux': platformLabel('pc-linux'),
+  'pc-macos': platformLabel('pc-macos'),
+  ps5: platformLabel('ps5'),
+  'xbox-series': platformLabel('xbox-series'),
+  'nintendo-switch': platformLabel('nintendo-switch'),
 };
 
-export const GAMES = [
+export const GAMES: readonly VideoGame[] = [
   {
     id: 'game-poe2',
     title: 'Path of Exile 2',
@@ -73,7 +76,7 @@ export const GAMES = [
     gameCode: 'STR-003',
     category: 'strategy',
     platform: 'pc-windows',
-    platforms: ['pc-windows', 'pc-linux', 'pc-macos', 'nintendo-switch'],
+    platforms: ['pc-windows', 'pc-macos', 'pc-linux', 'nintendo-switch'],
     playtimeHours: 45,
     price: 1199,
     releaseDate: '2016-10-21',
@@ -148,7 +151,7 @@ export const GAMES = [
     category: 'moba',
     platform: 'pc-windows',
     platforms: ['pc-windows', 'pc-linux', 'pc-macos'],
-    playtimeHours: 300,
+    playtimeHours: null,
     price: 0,
     releaseDate: '2013-07-09',
     coverImage: './assets/img/dota2-800.jpg',
@@ -196,7 +199,7 @@ export const GAMES = [
     gameCode: 'RPG-008',
     category: 'rpg',
     platform: 'ps5',
-    platforms: ['pc-windows', 'ps5', 'xbox-series'],
+    platforms: ['ps5', 'pc-windows', 'xbox-series'],
     playtimeHours: 90,
     price: 1599,
     releaseDate: '2025-02-04',
@@ -221,7 +224,7 @@ export const GAMES = [
     gameCode: 'RPG-009',
     category: 'rpg',
     platform: 'pc-windows',
-    platforms: ['pc-windows', 'nintendo-switch'],
+    platforms: ['pc-windows'],
     playtimeHours: 75,
     price: 299,
     releaseDate: '2003-08-22',
@@ -246,7 +249,7 @@ export const GAMES = [
     gameCode: 'STR-010',
     category: 'strategy',
     platform: 'pc-windows',
-    platforms: ['pc-windows', 'pc-macos'],
+    platforms: ['pc-windows'],
     playtimeHours: 45,
     price: 0,
     releaseDate: '2018-10-23',
@@ -271,7 +274,7 @@ export const GAMES = [
     gameCode: 'RPG-011',
     category: 'rpg',
     platform: 'pc-linux',
-    platforms: ['pc-windows', 'pc-linux', 'pc-macos', 'ps5', 'nintendo-switch'],
+    platforms: ['pc-linux', 'pc-windows', 'pc-macos', 'ps5', 'nintendo-switch'],
     playtimeHours: 35,
     price: 479,
     releaseDate: '2019-10-15',
@@ -296,7 +299,7 @@ export const GAMES = [
     gameCode: 'ARPG-012',
     category: 'arpg',
     platform: 'ps5',
-    platforms: ['pc-windows', 'ps5', 'xbox-series'],
+    platforms: ['ps5', 'pc-windows', 'xbox-series'],
     playtimeHours: 120,
     price: 1799,
     releaseDate: '2022-02-25',
@@ -346,7 +349,7 @@ export const GAMES = [
     gameCode: 'ARPG-014',
     category: 'arpg',
     platform: 'xbox-series',
-    platforms: ['pc-windows', 'xbox-series'],
+    platforms: ['xbox-series', 'pc-windows'],
     playtimeHours: 55,
     price: 649,
     releaseDate: '2024-04-12',
@@ -396,7 +399,7 @@ export const GAMES = [
     gameCode: 'FPS-016',
     category: 'shooter',
     platform: 'nintendo-switch',
-    platforms: ['pc-windows', 'nintendo-switch'],
+    platforms: ['nintendo-switch', 'pc-windows'],
     playtimeHours: 30,
     price: 399,
     releaseDate: '2023-11-10',
