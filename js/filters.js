@@ -1,9 +1,5 @@
-export const DEFAULT_STATE = {
-    query: '',
-    category: 'all',
-    sort: 'title-asc',
-    completedOnly: false,
-};
+import { DEFAULT_STATE } from './types/filter-state.js';
+export { DEFAULT_STATE };
 export function readFilterState(form) {
     const data = new FormData(form);
     return {

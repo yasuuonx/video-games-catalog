@@ -1,0 +1,1 @@
+{"version":3,"file":"game.js","sourceRoot":"","sources":["../../src/types/game.ts"],"names":[],"mappings":"AAAA,MAAM,CAAC,MAAM,UAAU,GAAG;IACxB,MAAM;IACN,KAAK;IACL,UAAU;IACV,SAAS;IACT,MAAM;IACN,WAAW;CACH,CAAC;AAIX,MAAM,CAAC,MAAM,SAAS,GAAG;IACvB,YAAY;IACZ,UAAU;IACV,UAAU;IACV,KAAK;IACL,aAAa;IACb,iBAAiB;CACT,CAAC"}
