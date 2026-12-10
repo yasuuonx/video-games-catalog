@@ -1,5 +1,6 @@
+import { lookupItem } from './collection.js';
 import { GAMES, PLATFORM_LABELS } from './data.js';
-import { findGameById } from './details.js';
+import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
 import { normalizeSpaces } from './form-data.js';
 import { attachFormValidation } from './form-validation.js';
@@ -7,8 +8,8 @@ import { FEEDBACK_RULES } from './validators.js';
 const reviewForm = requireElement('#review-form', HTMLFormElement);
 const summaryEl = requireElement('#review-form-errors', HTMLDivElement);
 const statusEl = requireElement('#review-status', HTMLParagraphElement);
-const params = new URLSearchParams(window.location.search);
-const currentGame = findGameById(GAMES, params.get('id'));
+const lookup = lookupItem(GAMES, readItemId(window.location.search));
+const currentGame = lookup.status === 'found' ? lookup.item : null;
 const allowedPlatformLabels = currentGame
     ? (currentGame.platforms ?? [currentGame.platform]).map((code) => PLATFORM_LABELS[code] ?? code)
     : [];

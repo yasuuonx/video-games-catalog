@@ -1,6 +1,7 @@
 import { createCard } from './card.js';
+import { lookupItem } from './collection.js';
 import { GAMES } from './data.js';
-import { findGameById } from './details.js';
+import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
 import { fillForm, formDataToItem, getTodayIsoDate } from './form-data.js';
 import { attachFormValidation } from './form-validation.js';
@@ -16,9 +17,9 @@ const previewSection = requireElement('#preview-section', HTMLElement);
 const previewCardList = requireElement('#preview-card-list', HTMLUListElement);
 const previewJson = requireElement('#preview-json', HTMLPreElement);
 const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
-const params = new URLSearchParams(window.location.search);
-const requestedId = params.get('id');
-const currentGame = findGameById(GAMES, requestedId);
+const requestedId = readItemId(window.location.search);
+const lookup = lookupItem(GAMES, requestedId);
+const currentGame = lookup.status === 'found' ? lookup.item : null;
 if (currentGame === null) {
     editSection.hidden = true;
     previewSection.hidden = true;

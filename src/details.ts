@@ -1,14 +1,20 @@
+import type { LookupResult } from './collection.js';
 import { CATEGORY_LABELS, PLATFORM_LABELS } from './data.js';
 import { formatDate, formatHours, formatPrice } from './format.js';
+import type { Requirement, VideoGame } from './types/game.js';
 
-export function findGameById(items, id) {
-  if (!id) {
-    return null;
-  }
-  return items.find((item) => item.id === id) ?? null;
+const TOC_LINKS = [
+  ['#characteristics', 'Основні характеристики'],
+  ['#overview', 'Огляд гри'],
+  ['#requirements', 'Системні вимоги'],
+  ['#review', 'Відгук'],
+] as const;
+
+export function readItemId(search: string): string | null {
+  return new URLSearchParams(search).get('id');
 }
 
-function createCharacteristicRow(label, contentNode) {
+function createCharacteristicRow(label: string, contentNode: Node): HTMLDivElement {
   const row = document.createElement('div');
   row.className = 'details-list__row';
 
@@ -24,7 +30,9 @@ function createCharacteristicRow(label, contentNode) {
   return row;
 }
 
-function createRequirementsTable(requirements) {
+function createRequirementsTable(
+  requirements: readonly Requirement[],
+): HTMLDivElement {
   const wrap = document.createElement('div');
   wrap.className = 'table-wrap';
 
@@ -72,7 +80,7 @@ function createRequirementsTable(requirements) {
   return wrap;
 }
 
-export function renderDetails(item, container) {
+export function renderDetails(item: VideoGame, container: HTMLElement): void {
   const heading = document.createElement('h1');
   heading.className = 'details-grid__full';
   heading.textContent = item.title;
@@ -85,12 +93,7 @@ export function renderDetails(item, container) {
   tocTitle.textContent = 'На цій сторінці:';
   const tocList = document.createElement('ul');
   tocList.className = 'page-toc__list';
-  for (const [href, text] of [
-    ['#characteristics', 'Основні характеристики'],
-    ['#overview', 'Огляд гри'],
-    ['#requirements', 'Системні вимоги'],
-    ['#review', 'Відгук'],
-  ]) {
+  for (const [href, text] of TOC_LINKS) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = href;
@@ -127,12 +130,12 @@ export function renderDetails(item, container) {
   const catBadge = document.createElement('span');
   catBadge.className = 'badge';
   catBadge.dataset.category = item.category;
-  catBadge.textContent = CATEGORY_LABELS[item.category] ?? item.category;
+  catBadge.textContent = CATEGORY_LABELS[item.category];
 
   const platBadge = document.createElement('span');
   platBadge.className = 'badge badge--platform';
   platBadge.dataset.platform = item.platform;
-  platBadge.textContent = PLATFORM_LABELS[item.platform] ?? item.platform;
+  platBadge.textContent = PLATFORM_LABELS[item.platform];
 
   const dateEl = document.createElement('time');
   dateEl.dateTime = item.releaseDate;
@@ -140,12 +143,12 @@ export function renderDetails(item, container) {
 
   const priceEl = document.createElement('data');
   priceEl.className = 'card__metric';
-  priceEl.value = String(item.price);
+  priceEl.value = item.price === null ? '' : String(item.price);
   priceEl.textContent = formatPrice(item.price);
 
   const hoursEl = document.createElement('data');
   hoursEl.className = 'card__metric';
-  hoursEl.value = String(item.playtimeHours);
+  hoursEl.value = item.playtimeHours === null ? '' : String(item.playtimeHours);
   hoursEl.textContent = formatHours(item.playtimeHours);
 
   const statusBadge = document.createElement('span');
@@ -162,14 +165,17 @@ export function renderDetails(item, container) {
   }
 
   dl.append(
-    createCharacteristicRow('Код у каталозі', document.createTextNode(item.gameCode)),
+    createCharacteristicRow(
+      'Код у каталозі',
+      document.createTextNode(item.gameCode),
+    ),
     createCharacteristicRow('Жанр (категорія)', catBadge),
     createCharacteristicRow('Платформа', platBadge),
     createCharacteristicRow('Дата виходу', dateEl),
     createCharacteristicRow('Ціна', priceEl),
     createCharacteristicRow('Час проходження', hoursEl),
     createCharacteristicRow('Статус', statusBadge),
-    createCharacteristicRow('Розробник', document.createTextNode(item.developer))
+    createCharacteristicRow('Розробник', document.createTextNode(item.developer)),
   );
   charSection.append(charHeading, dl);
 
@@ -199,11 +205,14 @@ export function renderDetails(item, container) {
     figure,
     charSection,
     overviewSection,
-    reqSection
+    reqSection,
   );
 }
 
-export function renderNotFound(requestedId, container) {
+export function renderNotFound(
+  requestedId: string | null,
+  container: HTMLElement,
+): void {
   const box = document.createElement('section');
   box.className = 'not-found details-grid__full';
 
@@ -224,4 +233,30 @@ export function renderNotFound(requestedId, container) {
 
   box.append(heading, text, backParagraph);
   container.replaceChildren(box);
+}
+
+export function renderDetailsResult(
+  result: LookupResult,
+  container: HTMLElement,
+  breadcrumb: HTMLElement,
+  reviewSection: HTMLElement,
+): void {
+  switch (result.status) {
+    case 'found':
+      renderDetails(result.item, container);
+      reviewSection.hidden = false;
+      document.title = `${result.item.title} - Video Games Catalog`;
+      breadcrumb.textContent = result.item.title;
+      break;
+    case 'not-found':
+      renderNotFound(result.id, container);
+      reviewSection.hidden = true;
+      document.title = 'Позицію не знайдено - Video Games Catalog';
+      breadcrumb.textContent = 'Позицію не знайдено';
+      break;
+    default: {
+      const unreachable: never = result;
+      throw new Error(`Невідомий статус пошуку ${String(unreachable)}`);
+    }
+  }
 }
