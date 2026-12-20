@@ -100,4 +100,33 @@ export function parseJsonOne(json, isItem) {
     }
     return data;
 }
+export function isPageResponse(value) {
+    if (!isRecord(value)) {
+        return false;
+    }
+    return (typeof value.first === 'number' &&
+        Number.isFinite(value.first) &&
+        isNullableNumber(value.prev) &&
+        isNullableNumber(value.next) &&
+        typeof value.last === 'number' &&
+        Number.isFinite(value.last) &&
+        typeof value.pages === 'number' &&
+        Number.isFinite(value.pages) &&
+        typeof value.items === 'number' &&
+        Number.isFinite(value.items) &&
+        Array.isArray(value.data));
+}
+export function parsePageResponse(json, isItem) {
+    const data = safeJsonParse(json);
+    if (!isPageResponse(data)) {
+        return null;
+    }
+    const page = data.prev !== null ? data.prev + 1 : data.first;
+    return {
+        data: data.data.filter(isItem),
+        page,
+        pages: data.pages,
+        total: data.items,
+    };
+}
 //# sourceMappingURL=parse.js.map

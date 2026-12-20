@@ -1,13 +1,8 @@
+import { buildCatalogParams } from './catalog-query.js';
 import { normalize } from './collection.js';
 import { HttpError, isAbortError, NetworkError, NotFoundError, ParseError, } from './errors.js';
-import { isRecord, isReview, isVideoGame, parseJsonList, parseJsonOne, } from './parse.js';
+import { isReview, isVideoGame, parseJsonList, parseJsonOne, parsePageResponse, } from './parse.js';
 import { PER_PAGE } from './types/catalog-query.js';
-const SORT_FIELDS = {
-    'title-asc': 'title',
-    'hours-asc': 'playtimeHours',
-    'hours-desc': '-playtimeHours',
-    'date-desc': '-releaseDate',
-};
 export function buildUrl(baseUrl, path, params = {}) {
     const url = new URL(path, baseUrl);
     for (const [name, value] of Object.entries(params)) {
@@ -60,30 +55,6 @@ export async function requestText(fetchFn, url, init) {
         throw new NetworkError({ cause: error });
     }
 }
-function parseBasicPage(text) {
-    let parsed;
-    try {
-        parsed = JSON.parse(text);
-    }
-    catch (error) {
-        throw new ParseError({ cause: error });
-    }
-    if (!isRecord(parsed) ||
-        typeof parsed.first !== 'number' ||
-        typeof parsed.pages !== 'number' ||
-        typeof parsed.items !== 'number' ||
-        !Array.isArray(parsed.data)) {
-        throw new ParseError();
-    }
-    const page = typeof parsed.prev === 'number' ? parsed.prev + 1 : parsed.first;
-    const rawItems = parsed.data;
-    return {
-        data: rawItems.filter(isVideoGame),
-        page,
-        pages: parsed.pages,
-        total: parsed.items,
-    };
-}
 export function createHttpService(baseUrl, fetchFn = fetch) {
     async function getList(path, params, isItem, signal) {
         const url = buildUrl(baseUrl, path, params);
@@ -95,31 +66,13 @@ export function createHttpService(baseUrl, fetchFn = fetch) {
             return getList('games', {}, isVideoGame, signal);
         },
         async getPage(query, signal) {
-            const params = {
-                _sort: SORT_FIELDS[query.sort],
-                _page: String(query.page),
-                _per_page: String(PER_PAGE),
-            };
-            const where = {};
-            if (query.category !== 'all') {
-                where.category = { eq: query.category };
-            }
-            if (query.completedOnly) {
-                where.isCompleted = { eq: true };
-            }
-            const needle = normalize(query.query);
-            if (needle !== '') {
-                where.or = [
-                    { title: { contains: needle } },
-                    { description: { contains: needle } },
-                ];
-            }
-            if (Object.keys(where).length > 0) {
-                params._where = JSON.stringify(where);
-            }
-            const url = buildUrl(baseUrl, 'games', params);
+            const url = buildUrl(baseUrl, 'games', buildCatalogParams(query, PER_PAGE));
             const text = await requestText(fetchFn, url, createRequestInit('GET', undefined, signal));
-            return parseBasicPage(text);
+            const page = parsePageResponse(text, isVideoGame);
+            if (page === null) {
+                throw new ParseError();
+            }
+            return page;
         },
         async getItem(id, signal) {
             const url = buildUrl(baseUrl, `games/${encodeURIComponent(id)}`);

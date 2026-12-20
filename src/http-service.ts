@@ -1,3 +1,4 @@
+import { buildCatalogParams } from './catalog-query.js';
 import { normalize } from './collection.js';
 import {
   HttpError,
@@ -8,27 +9,19 @@ import {
 } from './errors.js';
 import type { GameService } from './game-service.js';
 import {
-  isRecord,
   isReview,
   isVideoGame,
   parseJsonList,
   parseJsonOne,
+  parsePageResponse,
 } from './parse.js';
 import { PER_PAGE, type CatalogQuery, type Page } from './types/catalog-query.js';
-import type { SortKey } from './types/filter-state.js';
 import type { Category, NewVideoGame, Platform, VideoGame } from './types/game.js';
 import type { GamePatch } from './types/game-patch.js';
 import type { Review } from './types/review.js';
 
 export type FetchFn = typeof fetch;
 export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
-
-const SORT_FIELDS = {
-  'title-asc': 'title',
-  'hours-asc': 'playtimeHours',
-  'hours-desc': '-playtimeHours',
-  'date-desc': '-releaseDate',
-} satisfies Record<SortKey, string>;
 
 export function buildUrl(
   baseUrl: string,
@@ -98,32 +91,6 @@ export async function requestText(
   }
 }
 
-function parseBasicPage(text: string): Page<VideoGame> {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text);
-  } catch (error: unknown) {
-    throw new ParseError({ cause: error });
-  }
-  if (
-    !isRecord(parsed) ||
-    typeof parsed.first !== 'number' ||
-    typeof parsed.pages !== 'number' ||
-    typeof parsed.items !== 'number' ||
-    !Array.isArray(parsed.data)
-  ) {
-    throw new ParseError();
-  }
-  const page = typeof parsed.prev === 'number' ? parsed.prev + 1 : parsed.first;
-  const rawItems: readonly unknown[] = parsed.data;
-  return {
-    data: rawItems.filter(isVideoGame),
-    page,
-    pages: parsed.pages,
-    total: parsed.items,
-  };
-}
-
 export function createHttpService(
   baseUrl: string,
   fetchFn: FetchFn = fetch,
@@ -152,35 +119,21 @@ export function createHttpService(
       query: CatalogQuery,
       signal?: AbortSignal,
     ): Promise<Page<VideoGame>> {
-      const params: Record<string, string> = {
-        _sort: SORT_FIELDS[query.sort],
-        _page: String(query.page),
-        _per_page: String(PER_PAGE),
-      };
-      const where: Record<string, unknown> = {};
-      if (query.category !== 'all') {
-        where.category = { eq: query.category };
-      }
-      if (query.completedOnly) {
-        where.isCompleted = { eq: true };
-      }
-      const needle = normalize(query.query);
-      if (needle !== '') {
-        where.or = [
-          { title: { contains: needle } },
-          { description: { contains: needle } },
-        ];
-      }
-      if (Object.keys(where).length > 0) {
-        params._where = JSON.stringify(where);
-      }
-      const url = buildUrl(baseUrl, 'games', params);
+      const url = buildUrl(
+        baseUrl,
+        'games',
+        buildCatalogParams(query, PER_PAGE),
+      );
       const text = await requestText(
         fetchFn,
         url,
         createRequestInit('GET', undefined, signal),
       );
-      return parseBasicPage(text);
+      const page = parsePageResponse(text, isVideoGame);
+      if (page === null) {
+        throw new ParseError();
+      }
+      return page;
     },
 
     async getItem(id: string, signal?: AbortSignal): Promise<VideoGame> {

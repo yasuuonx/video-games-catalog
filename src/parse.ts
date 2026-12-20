@@ -1,7 +1,18 @@
 import { ParseError } from './errors.js';
 import { isCategory, isPlatform } from './guards.js';
+import type { Page } from './types/catalog-query.js';
 import type { Platform, Requirement, VideoGame } from './types/game.js';
 import type { Review } from './types/review.js';
+
+export interface PageResponse {
+  first: number;
+  prev: number | null;
+  next: number | null;
+  last: number;
+  pages: number;
+  items: number;
+  data: readonly unknown[];
+}
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -129,4 +140,40 @@ export function parseJsonOne<T>(
     throw new ParseError();
   }
   return data;
+}
+
+export function isPageResponse(value: unknown): value is PageResponse {
+  if (!isRecord(value)) {
+    return false;
+  }
+  return (
+    typeof value.first === 'number' &&
+    Number.isFinite(value.first) &&
+    isNullableNumber(value.prev) &&
+    isNullableNumber(value.next) &&
+    typeof value.last === 'number' &&
+    Number.isFinite(value.last) &&
+    typeof value.pages === 'number' &&
+    Number.isFinite(value.pages) &&
+    typeof value.items === 'number' &&
+    Number.isFinite(value.items) &&
+    Array.isArray(value.data)
+  );
+}
+
+export function parsePageResponse<T>(
+  json: string,
+  isItem: (value: unknown) => value is T,
+): Page<T> | null {
+  const data = safeJsonParse(json);
+  if (!isPageResponse(data)) {
+    return null;
+  }
+  const page = data.prev !== null ? data.prev + 1 : data.first;
+  return {
+    data: data.data.filter(isItem),
+    page,
+    pages: data.pages,
+    total: data.items,
+  };
 }

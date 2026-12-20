@@ -7,6 +7,7 @@ import {
 import { delay } from './delay.js';
 import { NotFoundError, ParseError, ServiceError } from './errors.js';
 import type { GameService } from './game-service.js';
+import { paginate } from './paginate.js';
 import { isReview, isVideoGame, parseList, parseOne } from './parse.js';
 import { PER_PAGE, type CatalogQuery, type Page } from './types/catalog-query.js';
 import type { Category, NewVideoGame, Platform, VideoGame } from './types/game.js';
@@ -104,17 +105,13 @@ export function createMockService(
         sort: query.sort,
         completedOnly: query.completedOnly ?? false,
       });
-      const total = filtered.length;
-      const pages = Math.max(1, Math.ceil(total / PER_PAGE));
-      const safePage = Math.min(Math.max(1, Math.trunc(query.page)), pages);
-      const start = (safePage - 1) * PER_PAGE;
-      const slice = filtered.slice(start, start + PER_PAGE);
-      const json = await respond(slice, options, signal);
+      const paged = paginate(filtered, query.page, PER_PAGE);
+      const json = await respond(paged.data, options, signal);
       return {
         data: parseList(json, isVideoGame),
-        page: safePage,
-        pages,
-        total,
+        page: paged.page,
+        pages: paged.pages,
+        total: paged.total,
       };
     },
 
