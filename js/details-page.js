@@ -4,6 +4,7 @@ import { openDetails, readItemId, removeItem, } from './details.js';
 import { requireElement } from './dom.js';
 import { attachFeedbackForm } from './feedback.js';
 import { createLatestRequest } from './latest-request.js';
+import { showPageNotice } from './notice.js';
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
 const reviewSection = requireElement('#review', HTMLElement);
@@ -46,6 +47,7 @@ function requestDetails() {
     void openDetails(service, view, requestedId, nextSignal());
 }
 retryButton.addEventListener('click', () => {
+    showPageNotice(noticeBox, window.location.href);
     requestDetails();
 });
 deleteButton.addEventListener('click', () => {
@@ -60,5 +62,6 @@ deleteDialog.addEventListener('close', () => {
         void removeItem(service, view, loadedGame);
     }
 });
+showPageNotice(noticeBox, window.location.href);
 requestDetails();
 //# sourceMappingURL=details-page.js.map

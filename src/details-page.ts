@@ -9,6 +9,7 @@ import {
 import { requireElement } from './dom.js';
 import { attachFeedbackForm } from './feedback.js';
 import { createLatestRequest } from './latest-request.js';
+import { showPageNotice } from './notice.js';
 import type { VideoGame } from './types/game.js';
 
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
@@ -62,7 +63,8 @@ function requestDetails(): void {
 }
 
 retryButton.addEventListener('click', () => {
-  requestDetails();
+  showPageNotice(noticeBox, window.location.href);
+requestDetails();
 });
 
 deleteButton.addEventListener('click', () => {
@@ -79,4 +81,5 @@ deleteDialog.addEventListener('close', () => {
   }
 });
 
+showPageNotice(noticeBox, window.location.href);
 requestDetails();

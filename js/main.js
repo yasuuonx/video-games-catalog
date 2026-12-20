@@ -9,8 +9,10 @@ import { requireElement } from './dom.js';
 import { fillFilterForm, readQueryFromForm } from './filter-form.js';
 import { isQueryField } from './filters.js';
 import { createLatestRequest } from './latest-request.js';
+import { showPageNotice } from './notice.js';
 import { readLinkTarget } from './pagination-view.js';
 import { DEFAULT_QUERY } from './types/catalog-query.js';
+const catalogNotice = requireElement('#catalog-notice', HTMLParagraphElement);
 const catalogHeading = requireElement('#catalog-heading', HTMLHeadingElement);
 const gamesList = requireElement('#games-list', HTMLUListElement);
 const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
@@ -85,6 +87,7 @@ function requestCatalog(historyMode, focusHeading = false) {
         },
     });
 }
+showPageNotice(catalogNotice, window.location.href);
 fillFilterForm(filterForm, state);
 const debouncedQueryUpdate = debounce(() => {
     state = readQueryFromForm(filterForm);
@@ -133,6 +136,7 @@ paginationNav.addEventListener('click', (event) => {
 window.addEventListener('popstate', () => {
     debouncedQueryUpdate.cancel();
     state = readCatalogQuery(new URLSearchParams(window.location.search));
+    showPageNotice(catalogNotice, window.location.href);
     fillFilterForm(filterForm, state);
     requestCatalog('none');
 });
