@@ -4,6 +4,7 @@ import {
   isAbortError,
   NetworkError,
   NotFoundError,
+  ServiceError,
 } from './errors.js';
 import type { GameService } from './game-service.js';
 import {
@@ -12,7 +13,9 @@ import {
   parseJsonList,
   parseJsonOne,
 } from './parse.js';
-import type { Category, Platform, VideoGame } from './types/game.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
+import type { Category, NewVideoGame, Platform, VideoGame } from './types/game.js';
+import type { GamePatch } from './types/game-patch.js';
 import type { Review } from './types/review.js';
 
 export type FetchFn = typeof fetch;
@@ -140,6 +143,32 @@ export function createHttpService(
       signal?: AbortSignal,
     ): Promise<readonly Review[]> {
       return getList('reviews', { itemId }, isReview, signal);
+    },
+
+    async getPage(
+      _query: CatalogQuery,
+      _signal?: AbortSignal,
+    ): Promise<Page<VideoGame>> {
+      throw new ServiceError('Операцію ще не реалізовано');
+    },
+
+    async createItem(
+      _item: NewVideoGame,
+      _signal?: AbortSignal,
+    ): Promise<VideoGame> {
+      throw new ServiceError('Операцію ще не реалізовано');
+    },
+
+    async updateItem(
+      _id: string,
+      _patch: GamePatch,
+      _signal?: AbortSignal,
+    ): Promise<VideoGame> {
+      throw new ServiceError('Операцію ще не реалізовано');
+    },
+
+    async deleteItem(_id: string, _signal?: AbortSignal): Promise<void> {
+      throw new ServiceError('Операцію ще не реалізовано');
     },
   };
 }

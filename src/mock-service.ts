@@ -3,7 +3,9 @@ import { delay } from './delay.js';
 import { NotFoundError, ServiceError } from './errors.js';
 import type { GameService } from './game-service.js';
 import { isReview, isVideoGame, parseList, parseOne } from './parse.js';
-import type { Category, Platform, VideoGame } from './types/game.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
+import type { Category, NewVideoGame, Platform, VideoGame } from './types/game.js';
+import type { GamePatch } from './types/game-patch.js';
 import type { Review } from './types/review.js';
 
 export interface MockOptions {
@@ -129,6 +131,32 @@ export function createMockService(
       const matched = reviews.filter((review) => review.itemId === itemId);
       const json = await respond(matched, options, signal);
       return parseList(json, isReview);
+    },
+
+    async getPage(
+      _query: CatalogQuery,
+      _signal?: AbortSignal,
+    ): Promise<Page<VideoGame>> {
+      throw new ServiceError('Операцію ще не реалізовано');
+    },
+
+    async createItem(
+      _item: NewVideoGame,
+      _signal?: AbortSignal,
+    ): Promise<VideoGame> {
+      throw new ServiceError('Операцію ще не реалізовано');
+    },
+
+    async updateItem(
+      _id: string,
+      _patch: GamePatch,
+      _signal?: AbortSignal,
+    ): Promise<VideoGame> {
+      throw new ServiceError('Операцію ще не реалізовано');
+    },
+
+    async deleteItem(_id: string, _signal?: AbortSignal): Promise<void> {
+      throw new ServiceError('Операцію ще не реалізовано');
     },
   };
 }

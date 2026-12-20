@@ -82,6 +82,18 @@ export function createMockService(items, reviews, options = DEFAULT_MOCK_OPTIONS
             const json = await respond(matched, options, signal);
             return parseList(json, isReview);
         },
+        async getPage(_query, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
+        },
+        async createItem(_item, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
+        },
+        async updateItem(_id, _patch, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
+        },
+        async deleteItem(_id, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
+        },
     };
 }
 //# sourceMappingURL=mock-service.js.map

@@ -1,5 +1,5 @@
 import { normalize } from './collection.js';
-import { HttpError, isAbortError, NetworkError, NotFoundError, } from './errors.js';
+import { HttpError, isAbortError, NetworkError, NotFoundError, ServiceError, } from './errors.js';
 import { isReview, isVideoGame, parseJsonList, parseJsonOne, } from './parse.js';
 export function buildUrl(baseUrl, path, params = {}) {
     const url = new URL(path, baseUrl);
@@ -84,6 +84,18 @@ export function createHttpService(baseUrl, fetchFn = fetch) {
         },
         async getReviews(itemId, signal) {
             return getList('reviews', { itemId }, isReview, signal);
+        },
+        async getPage(_query, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
+        },
+        async createItem(_item, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
+        },
+        async updateItem(_id, _patch, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
+        },
+        async deleteItem(_id, _signal) {
+            throw new ServiceError('Операцію ще не реалізовано');
         },
     };
 }
