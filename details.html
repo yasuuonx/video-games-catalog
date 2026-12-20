@@ -37,6 +37,15 @@
       <h1 class="details-grid__full">Деталі гри</h1>
     </div>
 
+    <div id="details-error" class="details-state details-state--error details-grid__full" role="alert" hidden>
+      <h2 class="details-state__title">Не вдалося завантажити позицію</h2>
+      <p id="details-error-message"></p>
+      <p class="catalog-state__actions">
+        <button id="details-retry-btn" class="button button--primary" type="button">Спробувати ще раз</button>
+        <a class="button button--secondary" href="./index.html">Повернутися до каталогу</a>
+      </p>
+    </div>
+
     <noscript class="details-grid__full">
       <p class="noscript-notice">Для відображення сторінки деталей увімкніть JavaScript у налаштуваннях браузера.</p>
     </noscript>
