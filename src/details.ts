@@ -1,14 +1,35 @@
+import { createCard } from './card.js';
 import type { LookupResult } from './collection.js';
-import { CATEGORY_LABELS, PLATFORM_LABELS } from './data.js';
-import { formatDate, formatHours, formatPrice } from './format.js';
+import { loadDetails, type DetailsData } from './details-loader.js';
+import { isAbortError, NotFoundError, ServiceError } from './errors.js';
+import {
+  categoryLabel,
+  formatDate,
+  formatHours,
+  formatPrice,
+  platformLabel,
+} from './format.js';
+import type { GameService } from './game-service.js';
 import type { Requirement, VideoGame } from './types/game.js';
+import type { Review } from './types/review.js';
 
 const TOC_LINKS = [
   ['#characteristics', 'Основні характеристики'],
   ['#overview', 'Огляд гри'],
   ['#requirements', 'Системні вимоги'],
-  ['#review', 'Відгук'],
+  ['#player-reviews', 'Відгуки гравців'],
+  ['#related-games', 'Схожі ігри'],
+  ['#review', 'Залишити відгук'],
 ] as const;
+
+export interface DetailsView {
+  container: HTMLElement;
+  breadcrumb: HTMLElement;
+  reviewSection: HTMLElement;
+  template: HTMLTemplateElement;
+  baseHref: string;
+  onGameLoaded?: (item: VideoGame) => void;
+}
 
 export function readItemId(search: string): string | null {
   return new URLSearchParams(search).get('id');
@@ -80,7 +101,116 @@ function createRequirementsTable(
   return wrap;
 }
 
-export function renderDetails(item: VideoGame, container: HTMLElement): void {
+function createReviewsSection(reviews: readonly Review[] | null): HTMLElement {
+  const section = document.createElement('section');
+  section.id = 'player-reviews';
+  section.className = 'page-section details-grid__full';
+  section.setAttribute('aria-labelledby', 'player-reviews-heading');
+
+  const heading = document.createElement('h2');
+  heading.id = 'player-reviews-heading';
+  heading.textContent = 'Відгуки гравців';
+  section.append(heading);
+
+  if (reviews === null) {
+    const unavailable = document.createElement('p');
+    unavailable.className = 'details-state';
+    unavailable.textContent = 'Відгуки тимчасово недоступні';
+    section.append(unavailable);
+    return section;
+  }
+
+  if (reviews.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'details-state';
+    empty.textContent = 'Відгуків поки немає';
+    section.append(empty);
+    return section;
+  }
+
+  const list = document.createElement('ul');
+  list.className = 'reviews-list';
+
+  for (const review of reviews) {
+    const item = document.createElement('li');
+    item.className = 'review-card';
+
+    const header = document.createElement('div');
+    header.className = 'review-card__header';
+
+    const author = document.createElement('span');
+    author.className = 'review-card__author';
+    author.textContent = `${review.author}, оцінка ${review.rating} із 5`;
+
+    const meta = document.createElement('div');
+    meta.className = 'review-card__meta';
+
+    if (review.platform !== undefined) {
+      const badge = document.createElement('span');
+      badge.className = 'badge badge--platform';
+      badge.dataset.platform = review.platform;
+      badge.textContent = platformLabel(review.platform);
+      meta.append(badge);
+    }
+
+    const time = document.createElement('time');
+    time.className = 'review-card__date';
+    time.dateTime = review.date;
+    time.textContent = formatDate(review.date);
+    meta.append(time);
+
+    header.append(author, meta);
+
+    const comment = document.createElement('p');
+    comment.className = 'review-card__comment';
+    comment.textContent = review.comment;
+
+    item.append(header, comment);
+    list.append(item);
+  }
+
+  section.append(list);
+  return section;
+}
+
+function createRelatedSection(
+  related: readonly VideoGame[],
+  template: HTMLTemplateElement,
+  baseHref: string,
+): HTMLElement {
+  const section = document.createElement('section');
+  section.id = 'related-games';
+  section.className = 'page-section details-grid__full';
+  section.setAttribute('aria-labelledby', 'related-games-heading');
+
+  const heading = document.createElement('h2');
+  heading.id = 'related-games-heading';
+  heading.textContent = 'Схожі ігри';
+  section.append(heading);
+
+  if (related.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'details-state';
+    empty.textContent = 'Схожих ігор на цих платформах поки немає.';
+    section.append(empty);
+    return section;
+  }
+
+  const list = document.createElement('ul');
+  list.className = 'catalog-list';
+  for (const game of related) {
+    list.append(createCard(game, template, baseHref));
+  }
+
+  section.append(list);
+  return section;
+}
+
+export function renderDetails(
+  item: VideoGame,
+  container: HTMLElement,
+  extraSections: readonly HTMLElement[] = [],
+): void {
   const heading = document.createElement('h1');
   heading.className = 'details-grid__full';
   heading.textContent = item.title;
@@ -130,12 +260,12 @@ export function renderDetails(item: VideoGame, container: HTMLElement): void {
   const catBadge = document.createElement('span');
   catBadge.className = 'badge';
   catBadge.dataset.category = item.category;
-  catBadge.textContent = CATEGORY_LABELS[item.category];
+  catBadge.textContent = categoryLabel(item.category);
 
   const platBadge = document.createElement('span');
   platBadge.className = 'badge badge--platform';
   platBadge.dataset.platform = item.platform;
-  platBadge.textContent = PLATFORM_LABELS[item.platform];
+  platBadge.textContent = platformLabel(item.platform);
 
   const dateEl = document.createElement('time');
   dateEl.dateTime = item.releaseDate;
@@ -206,7 +336,24 @@ export function renderDetails(item: VideoGame, container: HTMLElement): void {
     charSection,
     overviewSection,
     reqSection,
+    ...extraSections,
   );
+}
+
+export function renderDetailsData(
+  data: DetailsData,
+  view: DetailsView,
+): void {
+  const reviewsSection = createReviewsSection(data.reviews);
+  const relatedSection = createRelatedSection(
+    data.related,
+    view.template,
+    view.baseHref,
+  );
+  renderDetails(data.item, view.container, [reviewsSection, relatedSection]);
+  view.reviewSection.hidden = false;
+  document.title = `${data.item.title} - Video Games Catalog`;
+  view.breadcrumb.textContent = data.item.title;
 }
 
 export function renderNotFound(
@@ -235,6 +382,51 @@ export function renderNotFound(
   container.replaceChildren(box);
 }
 
+export function renderDetailsLoading(view: DetailsView): void {
+  view.reviewSection.hidden = true;
+  view.breadcrumb.textContent = 'Завантаження…';
+
+  const box = document.createElement('section');
+  box.className = 'details-state details-grid__full';
+  box.setAttribute('role', 'status');
+
+  const heading = document.createElement('h1');
+  heading.className = 'details-state__title';
+  heading.textContent = 'Завантаження…';
+
+  const text = document.createElement('p');
+  text.textContent = 'Завантажуємо інформацію про гру, відгуки та схожі ігри…';
+
+  box.append(heading, text);
+  view.container.replaceChildren(box);
+}
+
+export function renderDetailsError(message: string, view: DetailsView): void {
+  view.reviewSection.hidden = true;
+  view.breadcrumb.textContent = 'Помилка';
+  document.title = 'Помилка завантаження - Video Games Catalog';
+
+  const box = document.createElement('section');
+  box.className = 'details-state details-state--error details-grid__full';
+
+  const heading = document.createElement('h1');
+  heading.className = 'details-state__title';
+  heading.textContent = 'Не вдалося завантажити позицію';
+
+  const text = document.createElement('p');
+  text.textContent = message;
+
+  const backParagraph = document.createElement('p');
+  const backLink = document.createElement('a');
+  backLink.className = 'button button--primary';
+  backLink.href = './index.html';
+  backLink.textContent = 'Повернутися до каталогу';
+  backParagraph.append(backLink);
+
+  box.append(heading, text, backParagraph);
+  view.container.replaceChildren(box);
+}
+
 export function renderDetailsResult(
   result: LookupResult,
   container: HTMLElement,
@@ -258,5 +450,64 @@ export function renderDetailsResult(
       const unreachable: never = result;
       throw new Error(`Невідомий статус пошуку ${String(unreachable)}`);
     }
+  }
+}
+
+export async function openDetails(
+  service: GameService,
+  view: DetailsView,
+  requestedId: string | null,
+  signal?: AbortSignal,
+): Promise<void> {
+  if (requestedId === null || requestedId.trim() === '') {
+    renderNotFound(null, view.container);
+    view.reviewSection.hidden = true;
+    document.title = 'Позицію не знайдено - Video Games Catalog';
+    view.breadcrumb.textContent = 'Позицію не знайдено';
+    return;
+  }
+
+  renderDetailsLoading(view);
+  const startedAt = performance.now();
+
+  try {
+    const data = await loadDetails(service, requestedId, signal);
+    const elapsed = performance.now() - startedAt;
+    console.log(`Завантаження сторінки деталей: ${Math.round(elapsed)} мс`);
+    renderDetailsData(data, view);
+    view.onGameLoaded?.(data.item);
+  } catch (error: unknown) {
+    const elapsed = performance.now() - startedAt;
+    console.log(`Завантаження сторінки деталей: ${Math.round(elapsed)} мс`);
+
+    if (isAbortError(error) && signal?.aborted) {
+      return;
+    }
+
+    if (error instanceof NotFoundError) {
+      renderNotFound(error.id, view.container);
+      view.reviewSection.hidden = true;
+      document.title = 'Позицію не знайдено - Video Games Catalog';
+      view.breadcrumb.textContent = 'Позицію не знайдено';
+      return;
+    }
+
+    if (error instanceof DOMException && error.name === 'TimeoutError') {
+      renderDetailsError(
+        'Час очікування відповіді сервісу вичерпано. Спробуйте оновити сторінку.',
+        view,
+      );
+    } else if (error instanceof ServiceError) {
+      renderDetailsError(
+        `${error.message}. Оновіть сторінку або поверніться до каталогу.`,
+        view,
+      );
+    } else {
+      renderDetailsError(
+        'Сталася непередбачена помилка під час завантаження. Оновіть сторінку або поверніться до каталогу.',
+        view,
+      );
+    }
+    console.error(error);
   }
 }

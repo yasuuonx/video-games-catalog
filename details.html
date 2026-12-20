@@ -8,7 +8,6 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
   <script type="module" src="./js/details-page.js"></script>
-  <script type="module" src="./js/feedback.js"></script>
 </head>
 <body class="page">
   <header id="top" class="site-header">
@@ -120,6 +119,43 @@
     </section>
 
     <p class="details-grid__full"><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
+
+    <template id="game-card-template">
+      <li class="catalog-list__item">
+        <article class="card">
+          <h3 class="card__title"><a class="card__title-link" href="./details.html">Назва гри</a></h3>
+          <img
+            class="card__image"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+            width="400"
+            height="533"
+            loading="lazy"
+          >
+          <div class="card__desc-box">
+            <p class="card__description" hidden></p>
+          </div>
+          <div class="card__footer">
+            <div class="card__meta">
+              <span class="badge" data-field="category"></span>
+              <span class="badge badge--platform" data-field="platform"></span>
+              <span class="badge" data-field="status"></span>
+            </div>
+            <div class="card__bottom">
+              <data class="card__metric" data-field="price" value="0"></data>
+              <data class="card__metric" data-field="hours" value="0"></data>
+              <time class="card__year" data-field="date" datetime="2026-01-01"></time>
+            </div>
+            <div class="card__actions">
+              <button class="button button--secondary card__action-btn" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+              <button class="button button--secondary card__action-btn" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+              <button class="button button--secondary card__action-btn" type="button" data-action="mark-completed" aria-pressed="false">У процесі</button>
+              <a class="card__details-link" href="./details.html">Детальніше</a>
+            </div>
+          </div>
+        </article>
+      </li>
+    </template>
   </main>
 
   <footer id="contacts" class="site-footer">

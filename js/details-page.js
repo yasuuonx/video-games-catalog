@@ -1,10 +1,28 @@
-import { lookupItem } from './collection.js';
 import { GAMES } from './data.js';
-import { readItemId, renderDetailsResult } from './details.js';
+import { openDetails, readItemId } from './details.js';
 import { requireElement } from './dom.js';
+import { attachFeedbackForm } from './feedback.js';
+import { createMockService, readMockOptions } from './mock-service.js';
+import { REVIEWS } from './reviews-data.js';
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
 const reviewSection = requireElement('#review', HTMLElement);
-const result = lookupItem(GAMES, readItemId(window.location.search));
-renderDetailsResult(result, detailsRoot, breadcrumbCurrent, reviewSection);
+const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
+const reviewForm = requireElement('#review-form', HTMLFormElement);
+const reviewSummary = requireElement('#review-form-errors', HTMLDivElement);
+const reviewStatus = requireElement('#review-status', HTMLParagraphElement);
+const service = createMockService(GAMES, REVIEWS, readMockOptions(window.location.search));
+let loadedGame = null;
+attachFeedbackForm(reviewForm, reviewSummary, reviewStatus, () => loadedGame);
+const view = {
+    container: detailsRoot,
+    breadcrumb: breadcrumbCurrent,
+    reviewSection,
+    template: cardTemplate,
+    baseHref: window.location.href,
+    onGameLoaded(item) {
+        loadedGame = item;
+    },
+};
+void openDetails(service, view, readItemId(window.location.search));
 //# sourceMappingURL=details-page.js.map
