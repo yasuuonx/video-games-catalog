@@ -1,6 +1,13 @@
 import { normalize } from './collection.js';
-import { HttpError, isAbortError, NetworkError, NotFoundError, ServiceError, } from './errors.js';
-import { isReview, isVideoGame, parseJsonList, parseJsonOne, } from './parse.js';
+import { HttpError, isAbortError, NetworkError, NotFoundError, ParseError, } from './errors.js';
+import { isRecord, isReview, isVideoGame, parseJsonList, parseJsonOne, } from './parse.js';
+import { PER_PAGE } from './types/catalog-query.js';
+const SORT_FIELDS = {
+    'title-asc': 'title',
+    'hours-asc': 'playtimeHours',
+    'hours-desc': '-playtimeHours',
+    'date-desc': '-releaseDate',
+};
 export function buildUrl(baseUrl, path, params = {}) {
     const url = new URL(path, baseUrl);
     for (const [name, value] of Object.entries(params)) {
@@ -21,13 +28,18 @@ export function buildSearchParams(query) {
     };
     return { _where: JSON.stringify(where) };
 }
-export async function requestText(fetchFn, url, signal) {
+export function createRequestInit(method, body, signal) {
+    const headers = { Accept: 'application/json' };
+    if (body === undefined) {
+        return { method, headers, signal };
+    }
+    headers['Content-Type'] = 'application/json';
+    return { method, headers, body: JSON.stringify(body), signal };
+}
+export async function requestText(fetchFn, url, init) {
     let response;
     try {
-        response = await fetchFn(url, {
-            headers: { Accept: 'application/json' },
-            signal,
-        });
+        response = await fetchFn(url, init);
     }
     catch (error) {
         if (isAbortError(error)) {
@@ -48,21 +60,72 @@ export async function requestText(fetchFn, url, signal) {
         throw new NetworkError({ cause: error });
     }
 }
+function parseBasicPage(text) {
+    let parsed;
+    try {
+        parsed = JSON.parse(text);
+    }
+    catch (error) {
+        throw new ParseError({ cause: error });
+    }
+    if (!isRecord(parsed) ||
+        typeof parsed.first !== 'number' ||
+        typeof parsed.pages !== 'number' ||
+        typeof parsed.items !== 'number' ||
+        !Array.isArray(parsed.data)) {
+        throw new ParseError();
+    }
+    const page = typeof parsed.prev === 'number' ? parsed.prev + 1 : parsed.first;
+    const rawItems = parsed.data;
+    return {
+        data: rawItems.filter(isVideoGame),
+        page,
+        pages: parsed.pages,
+        total: parsed.items,
+    };
+}
 export function createHttpService(baseUrl, fetchFn = fetch) {
     async function getList(path, params, isItem, signal) {
         const url = buildUrl(baseUrl, path, params);
-        const text = await requestText(fetchFn, url, signal);
+        const text = await requestText(fetchFn, url, createRequestInit('GET', undefined, signal));
         return parseJsonList(text, isItem);
     }
     return {
         async getItems(signal) {
             return getList('games', {}, isVideoGame, signal);
         },
+        async getPage(query, signal) {
+            const params = {
+                _sort: SORT_FIELDS[query.sort],
+                _page: String(query.page),
+                _per_page: String(PER_PAGE),
+            };
+            const where = {};
+            if (query.category !== 'all') {
+                where.category = { eq: query.category };
+            }
+            if (query.completedOnly) {
+                where.isCompleted = { eq: true };
+            }
+            const needle = normalize(query.query);
+            if (needle !== '') {
+                where.or = [
+                    { title: { contains: needle } },
+                    { description: { contains: needle } },
+                ];
+            }
+            if (Object.keys(where).length > 0) {
+                params._where = JSON.stringify(where);
+            }
+            const url = buildUrl(baseUrl, 'games', params);
+            const text = await requestText(fetchFn, url, createRequestInit('GET', undefined, signal));
+            return parseBasicPage(text);
+        },
         async getItem(id, signal) {
             const url = buildUrl(baseUrl, `games/${encodeURIComponent(id)}`);
             let text;
             try {
-                text = await requestText(fetchFn, url, signal);
+                text = await requestText(fetchFn, url, createRequestInit('GET', undefined, signal));
             }
             catch (error) {
                 if (error instanceof HttpError && error.status === 404) {
@@ -85,17 +148,36 @@ export function createHttpService(baseUrl, fetchFn = fetch) {
         async getReviews(itemId, signal) {
             return getList('reviews', { itemId }, isReview, signal);
         },
-        async getPage(_query, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
+        async createItem(item, signal) {
+            const url = buildUrl(baseUrl, 'games');
+            const text = await requestText(fetchFn, url, createRequestInit('POST', item, signal));
+            return parseJsonOne(text, isVideoGame);
         },
-        async createItem(_item, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
+        async updateItem(id, patch, signal) {
+            const url = buildUrl(baseUrl, `games/${encodeURIComponent(id)}`);
+            let text;
+            try {
+                text = await requestText(fetchFn, url, createRequestInit('PATCH', patch, signal));
+            }
+            catch (error) {
+                if (error instanceof HttpError && error.status === 404) {
+                    throw new NotFoundError(id);
+                }
+                throw error;
+            }
+            return parseJsonOne(text, isVideoGame);
         },
-        async updateItem(_id, _patch, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
-        },
-        async deleteItem(_id, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
+        async deleteItem(id, signal) {
+            const url = buildUrl(baseUrl, `games/${encodeURIComponent(id)}`);
+            try {
+                await requestText(fetchFn, url, createRequestInit('DELETE', undefined, signal));
+            }
+            catch (error) {
+                if (error instanceof HttpError && error.status === 404) {
+                    throw new NotFoundError(id);
+                }
+                throw error;
+            }
         },
     };
 }

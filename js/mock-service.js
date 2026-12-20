@@ -1,12 +1,14 @@
-import { filterByCategory, filterByQuery, findById } from './collection.js';
+import { applyFilters, filterByCategory, filterByQuery, findById, } from './collection.js';
 import { delay } from './delay.js';
-import { NotFoundError, ServiceError } from './errors.js';
+import { NotFoundError, ParseError, ServiceError } from './errors.js';
 import { isReview, isVideoGame, parseList, parseOne } from './parse.js';
+import { PER_PAGE } from './types/catalog-query.js';
 export const DEFAULT_MOCK_OPTIONS = {
     minDelayMs: 300,
     maxDelayMs: 1200,
     failureRate: 0,
     random: Math.random,
+    generateId: () => crypto.randomUUID(),
 };
 function parseFiniteNumber(raw) {
     if (raw === null) {
@@ -34,6 +36,7 @@ export function readMockOptions(search) {
             ? parsedFailureRate
             : DEFAULT_MOCK_OPTIONS.failureRate,
         random: DEFAULT_MOCK_OPTIONS.random,
+        generateId: DEFAULT_MOCK_OPTIONS.generateId,
     };
 }
 function pickDelay(options) {
@@ -48,13 +51,35 @@ async function respond(body, options, signal) {
     return JSON.stringify(body);
 }
 export function createMockService(items, reviews, options = DEFAULT_MOCK_OPTIONS) {
+    const store = items.map((item) => ({ ...item }));
+    const nextId = options.generateId ?? (() => crypto.randomUUID());
     return {
         async getItems(signal) {
-            const json = await respond(items, options, signal);
+            const json = await respond(store, options, signal);
             return parseList(json, isVideoGame);
         },
+        async getPage(query, signal) {
+            const filtered = applyFilters(store, {
+                query: query.query,
+                category: query.category,
+                sort: query.sort,
+                completedOnly: query.completedOnly ?? false,
+            });
+            const total = filtered.length;
+            const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+            const safePage = Math.min(Math.max(1, Math.trunc(query.page)), pages);
+            const start = (safePage - 1) * PER_PAGE;
+            const slice = filtered.slice(start, start + PER_PAGE);
+            const json = await respond(slice, options, signal);
+            return {
+                data: parseList(json, isVideoGame),
+                page: safePage,
+                pages,
+                total,
+            };
+        },
         async getItem(id, signal) {
-            const found = findById(items, id);
+            const found = findById(store, id);
             const json = await respond(found ?? null, options, signal);
             const parsed = parseOne(json, isVideoGame);
             if (parsed === null) {
@@ -63,17 +88,17 @@ export function createMockService(items, reviews, options = DEFAULT_MOCK_OPTIONS
             return parsed;
         },
         async getItemsByCategory(category, signal) {
-            const filtered = filterByCategory(items, category);
+            const filtered = filterByCategory(store, category);
             const json = await respond(filtered, options, signal);
             return parseList(json, isVideoGame);
         },
         async getItemsByPlatforms(platforms, signal) {
-            const filtered = items.filter((item) => item.platforms.some((platform) => platforms.some((target) => target === platform)));
+            const filtered = store.filter((item) => item.platforms.some((platform) => platforms.some((target) => target === platform)));
             const json = await respond(filtered, options, signal);
             return parseList(json, isVideoGame);
         },
         async searchItems(query, signal) {
-            const filtered = filterByQuery(items, query);
+            const filtered = filterByQuery(store, query);
             const json = await respond(filtered, options, signal);
             return parseList(json, isVideoGame);
         },
@@ -82,17 +107,47 @@ export function createMockService(items, reviews, options = DEFAULT_MOCK_OPTIONS
             const json = await respond(matched, options, signal);
             return parseList(json, isReview);
         },
-        async getPage(_query, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
+        async createItem(item, signal) {
+            const created = {
+                id: nextId(),
+                ...item,
+            };
+            const json = await respond(created, options, signal);
+            const parsed = parseOne(json, isVideoGame);
+            if (parsed === null) {
+                throw new ParseError();
+            }
+            store.push(parsed);
+            return parsed;
         },
-        async createItem(_item, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
+        async updateItem(id, patch, signal) {
+            const index = store.findIndex((item) => item.id === id);
+            const existing = index === -1 ? undefined : store[index];
+            if (existing === undefined) {
+                await respond(null, options, signal);
+                throw new NotFoundError(id);
+            }
+            const updated = {
+                ...existing,
+                ...patch,
+            };
+            const json = await respond(updated, options, signal);
+            const parsed = parseOne(json, isVideoGame);
+            if (parsed === null) {
+                throw new ParseError();
+            }
+            store[index] = parsed;
+            return parsed;
         },
-        async updateItem(_id, _patch, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
-        },
-        async deleteItem(_id, _signal) {
-            throw new ServiceError('Операцію ще не реалізовано');
+        async deleteItem(id, signal) {
+            const index = store.findIndex((item) => item.id === id);
+            const existing = index === -1 ? undefined : store[index];
+            if (existing === undefined) {
+                await respond(null, options, signal);
+                throw new NotFoundError(id);
+            }
+            await respond(existing, options, signal);
+            store.splice(index, 1);
         },
     };
 }
