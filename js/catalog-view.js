@@ -1,6 +1,7 @@
 import { updateFavoritesCounter } from './actions.js';
 import { createCard } from './card.js';
 import { GAME_FORMS, pluralize } from './format.js';
+import { renderPagination } from './pagination-view.js';
 import { renderStats } from './stats.js';
 export const SKELETON_COUNT = 6;
 function createSkeletonBox(modifier) {
@@ -21,27 +22,29 @@ export function createSkeletonCard() {
     listItem.append(card);
     return listItem;
 }
-function formatEmptyMessage(filter, categoryLabels) {
+function formatEmptyMessage(query, categoryLabels) {
     const conditions = [];
-    const trimmedQuery = filter.query.trim();
+    const trimmedQuery = query.query.trim();
     if (trimmedQuery !== '') {
         conditions.push(`за запитом «${trimmedQuery}»`);
     }
-    if (filter.category !== 'all') {
-        conditions.push(`у категорії «${categoryLabels[filter.category]}»`);
+    if (query.category !== 'all') {
+        conditions.push(`у категорії «${categoryLabels[query.category]}»`);
     }
-    if (filter.completedOnly) {
+    if (query.completedOnly) {
         conditions.push('зі статусом «Пройдено»');
     }
     return conditions.length > 0
         ? `Нічого не знайдено ${conditions.join(' ')}.`
         : 'У каталозі наразі немає жодної гри.';
 }
-export function renderCatalogState(view, state, filter) {
+export function renderCatalogState(view, state, query) {
     switch (state.status) {
         case 'loading': {
             view.emptyBox.hidden = true;
             view.errorBox.hidden = true;
+            view.pagination.hidden = true;
+            view.pagination.replaceChildren();
             view.list.hidden = false;
             view.list.setAttribute('aria-busy', 'true');
             view.status.textContent = 'Завантаження…';
@@ -50,14 +53,20 @@ export function renderCatalogState(view, state, filter) {
             break;
         }
         case 'success': {
+            const pageData = state.data;
             view.emptyBox.hidden = true;
             view.errorBox.hidden = true;
             view.list.hidden = false;
             view.list.removeAttribute('aria-busy');
-            const cards = state.data.map((item) => createCard(item, view.template, view.baseHref, filter.query));
+            const cards = pageData.data.map((item) => createCard(item, view.template, view.baseHref, query.query));
             view.list.replaceChildren(...cards);
-            renderStats(state.data, view.stats, view.categoryLabels, view.platformLabels);
-            view.status.textContent = `Знайдено ${state.data.length} ${pluralize(state.data.length, GAME_FORMS)}`;
+            renderStats(pageData.data, view.stats, view.categoryLabels, view.platformLabels);
+            const countText = `Знайдено ${pageData.total} ${pluralize(pageData.total, GAME_FORMS)}`;
+            view.status.textContent =
+                pageData.pages > 1
+                    ? `${countText} (сторінка ${pageData.page} із ${pageData.pages})`
+                    : countText;
+            renderPagination(view.pagination, pageData.page, pageData.pages, query, view.getSearch());
             updateFavoritesCounter(view.list, view.favoritesCounter);
             break;
         }
@@ -66,7 +75,9 @@ export function renderCatalogState(view, state, filter) {
             view.list.replaceChildren();
             view.list.hidden = true;
             view.errorBox.hidden = true;
-            const message = formatEmptyMessage(filter, view.categoryLabels);
+            view.pagination.replaceChildren();
+            view.pagination.hidden = true;
+            const message = formatEmptyMessage(query, view.categoryLabels);
             view.emptyMessage.textContent = message;
             view.emptyBox.hidden = false;
             view.status.textContent = message;
@@ -79,6 +90,8 @@ export function renderCatalogState(view, state, filter) {
             view.list.replaceChildren();
             view.list.hidden = true;
             view.emptyBox.hidden = true;
+            view.pagination.replaceChildren();
+            view.pagination.hidden = true;
             view.errorMessage.textContent = state.message;
             view.retryButton.hidden = !state.canRetry;
             view.errorBox.hidden = false;

@@ -2,13 +2,15 @@ import { updateFavoritesCounter } from './actions.js';
 import { createCard } from './card.js';
 import { GAME_FORMS, pluralize } from './format.js';
 import type { LoadState } from './load-state.js';
+import { renderPagination } from './pagination-view.js';
 import { renderStats } from './stats.js';
-import type { FilterState } from './types/filter-state.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { Category, Platform, VideoGame } from './types/game.js';
 
 export const SKELETON_COUNT = 6;
 
 export interface CatalogView {
+  heading: HTMLElement;
   list: HTMLUListElement;
   template: HTMLTemplateElement;
   status: HTMLElement;
@@ -19,7 +21,9 @@ export interface CatalogView {
   errorBox: HTMLElement;
   errorMessage: HTMLElement;
   retryButton: HTMLButtonElement;
+  pagination: HTMLElement;
   baseHref: string;
+  getSearch: () => string;
   categoryLabels: Readonly<Record<Category, string>>;
   platformLabels: Readonly<Record<Platform, string>>;
 }
@@ -57,18 +61,18 @@ export function createSkeletonCard(): HTMLLIElement {
 }
 
 function formatEmptyMessage(
-  filter: FilterState,
+  query: CatalogQuery,
   categoryLabels: Readonly<Record<Category, string>>,
 ): string {
   const conditions: string[] = [];
-  const trimmedQuery = filter.query.trim();
+  const trimmedQuery = query.query.trim();
   if (trimmedQuery !== '') {
     conditions.push(`за запитом «${trimmedQuery}»`);
   }
-  if (filter.category !== 'all') {
-    conditions.push(`у категорії «${categoryLabels[filter.category]}»`);
+  if (query.category !== 'all') {
+    conditions.push(`у категорії «${categoryLabels[query.category]}»`);
   }
-  if (filter.completedOnly) {
+  if (query.completedOnly) {
     conditions.push('зі статусом «Пройдено»');
   }
   return conditions.length > 0
@@ -78,13 +82,15 @@ function formatEmptyMessage(
 
 export function renderCatalogState(
   view: CatalogView,
-  state: LoadState<readonly VideoGame[]>,
-  filter: FilterState,
+  state: LoadState<Page<VideoGame>>,
+  query: CatalogQuery,
 ): void {
   switch (state.status) {
     case 'loading': {
       view.emptyBox.hidden = true;
       view.errorBox.hidden = true;
+      view.pagination.hidden = true;
+      view.pagination.replaceChildren();
       view.list.hidden = false;
       view.list.setAttribute('aria-busy', 'true');
       view.status.textContent = 'Завантаження…';
@@ -97,26 +103,38 @@ export function renderCatalogState(
     }
 
     case 'success': {
+      const pageData = state.data;
       view.emptyBox.hidden = true;
       view.errorBox.hidden = true;
       view.list.hidden = false;
       view.list.removeAttribute('aria-busy');
 
-      const cards = state.data.map((item) =>
-        createCard(item, view.template, view.baseHref, filter.query),
+      const cards = pageData.data.map((item) =>
+        createCard(item, view.template, view.baseHref, query.query),
       );
       view.list.replaceChildren(...cards);
 
       renderStats(
-        state.data,
+        pageData.data,
         view.stats,
         view.categoryLabels,
         view.platformLabels,
       );
-      view.status.textContent = `Знайдено ${state.data.length} ${pluralize(
-        state.data.length,
+      const countText = `Знайдено ${pageData.total} ${pluralize(
+        pageData.total,
         GAME_FORMS,
       )}`;
+      view.status.textContent =
+        pageData.pages > 1
+          ? `${countText} (сторінка ${pageData.page} із ${pageData.pages})`
+          : countText;
+      renderPagination(
+        view.pagination,
+        pageData.page,
+        pageData.pages,
+        query,
+        view.getSearch(),
+      );
       updateFavoritesCounter(view.list, view.favoritesCounter);
       break;
     }
@@ -126,8 +144,10 @@ export function renderCatalogState(
       view.list.replaceChildren();
       view.list.hidden = true;
       view.errorBox.hidden = true;
+      view.pagination.replaceChildren();
+      view.pagination.hidden = true;
 
-      const message = formatEmptyMessage(filter, view.categoryLabels);
+      const message = formatEmptyMessage(query, view.categoryLabels);
       view.emptyMessage.textContent = message;
       view.emptyBox.hidden = false;
       view.status.textContent = message;
@@ -142,6 +162,8 @@ export function renderCatalogState(
       view.list.replaceChildren();
       view.list.hidden = true;
       view.emptyBox.hidden = true;
+      view.pagination.replaceChildren();
+      view.pagination.hidden = true;
 
       view.errorMessage.textContent = state.message;
       view.retryButton.hidden = !state.canRetry;

@@ -1,21 +1,16 @@
 import { createCard } from './card.js';
 import { renderCatalogState, type CatalogView } from './catalog-view.js';
-import {
-  filterByCategory,
-  filterByCompleted,
-  getComparator,
-} from './collection.js';
 import { REQUEST_TIMEOUT_MS } from './config.js';
 import { isAbortError } from './errors.js';
 import type { GameService } from './game-service.js';
 import { withTimeout } from './latest-request.js';
-import { describeError, toListState } from './load-state.js';
+import { describeError } from './load-state.js';
 import {
   DEFAULT_RETRY_ATTEMPTS,
   DEFAULT_RETRY_BASE_DELAY_MS,
   retry,
 } from './retry.js';
-import type { FilterState } from './types/filter-state.js';
+import type { CatalogQuery } from './types/catalog-query.js';
 import type { VideoGame } from './types/game.js';
 
 export type { CatalogView };
@@ -25,6 +20,12 @@ export interface EmptyStateOptions {
   query?: string;
   categoryLabel?: string;
   completedOnly?: boolean;
+}
+
+export interface LoadCatalogOptions {
+  timeoutMs?: number;
+  focusHeading?: boolean;
+  onPageNormalized?: (normalizedPage: number) => void;
 }
 
 export function createEmptyState({
@@ -96,35 +97,48 @@ export function renderCatalog(
   return cards.length;
 }
 
-function applyLocalCatalogFilters(
-  items: readonly VideoGame[],
-  state: FilterState,
-): VideoGame[] {
-  const afterCategory = filterByCategory(items, state.category);
-  const afterCompleted = filterByCompleted(afterCategory, state.completedOnly);
-  return afterCompleted.toSorted(getComparator(state.sort));
-}
-
 export async function loadCatalog(
   service: GameService,
   view: CatalogView,
-  filter: FilterState,
+  query: CatalogQuery,
   signal: AbortSignal,
-  timeoutMs = REQUEST_TIMEOUT_MS,
+  options: LoadCatalogOptions = {},
 ): Promise<void> {
-  renderCatalogState(view, { status: 'loading' }, filter);
+  const timeoutMs = options.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  renderCatalogState(view, { status: 'loading' }, query);
 
   try {
-    const items = await retry(
-      () => service.searchItems(filter.query, withTimeout(signal, timeoutMs)),
+    const pageResult = await retry(
+      () => service.getPage(query, withTimeout(signal, timeoutMs)),
       {
         attempts: DEFAULT_RETRY_ATTEMPTS,
         baseDelayMs: DEFAULT_RETRY_BASE_DELAY_MS,
         signal,
       },
     );
-    const filteredGames = applyLocalCatalogFilters(items, filter);
-    renderCatalogState(view, toListState(filteredGames), filter);
+
+    const normalizedQuery: CatalogQuery =
+      pageResult.total > 0 && pageResult.page !== query.page
+        ? { ...query, page: pageResult.page }
+        : query;
+
+    if (normalizedQuery.page !== query.page) {
+      options.onPageNormalized?.(normalizedQuery.page);
+    }
+
+    if (pageResult.data.length === 0) {
+      renderCatalogState(view, { status: 'empty' }, normalizedQuery);
+    } else {
+      renderCatalogState(
+        view,
+        { status: 'success', data: pageResult },
+        normalizedQuery,
+      );
+    }
+
+    if (options.focusHeading) {
+      view.heading.focus();
+    }
   } catch (error: unknown) {
     if (isAbortError(error) && signal.aborted) {
       return;
@@ -133,7 +147,7 @@ export async function loadCatalog(
     renderCatalogState(
       view,
       { status: 'error', message: info.message, canRetry: info.canRetry },
-      filter,
+      query,
     );
     console.error(error);
   }

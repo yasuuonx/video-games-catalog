@@ -29,6 +29,8 @@
   <main id="main-content" class="page-main">
     <h1>Каталог відеоігор</h1>
 
+    <p id="catalog-notice" class="form-status" role="status" hidden></p>
+
     <section id="filters" class="page-section" aria-labelledby="filters-heading">
       <h2 id="filters-heading">Фільтрація та сортування</h2>
       <form id="filter-form" class="form filter-form" action="#catalog" method="get">
@@ -101,7 +103,7 @@
     </section>
 
     <section id="catalog" class="page-section" aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading">Колекція ігор</h2>
+      <h2 id="catalog-heading" tabindex="-1">Колекція ігор</h2>
       <p id="results-count" class="catalog-status" role="status"></p>
       <ul id="games-list" class="catalog-list"></ul>
       <div id="catalog-empty" class="catalog-state" hidden>
@@ -116,6 +118,7 @@
           <button id="catalog-retry-btn" class="button button--primary" type="button">Спробувати ще раз</button>
         </p>
       </div>
+      <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden></nav>
       <noscript>
         <p class="noscript-notice">Для відображення каталогу відеоігор увімкніть JavaScript у налаштуваннях браузера.</p>
       </noscript>

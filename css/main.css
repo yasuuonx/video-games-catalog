@@ -1616,4 +1616,92 @@
       animation: none;
     }
   }
+
+  .pagination {
+    margin-block-start: var(--space-l);
+  }
+
+  .pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    list-style: none;
+    margin-block: 0;
+    padding-inline-start: 0;
+  }
+
+  .pagination__link,
+  .pagination__current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    padding-inline: var(--space-s);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pagination__link {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .pagination__link:hover,
+  .pagination__link:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .pagination__current {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block-start: var(--space-m);
+  }
+
+  .button--danger {
+    background-color: var(--color-error);
+    color: var(--color-accent-text);
+    border-color: var(--color-error);
+  }
+
+  .confirm-dialog {
+    max-inline-size: 32rem;
+    inline-size: min(92vw, 32rem);
+    padding: var(--space-l);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .confirm-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+  }
+
+  .confirm-dialog__title {
+    margin-block-start: 0;
+    margin-block-end: var(--space-s);
+  }
+
+  .confirm-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+    margin-block-end: 0;
+  }
 }

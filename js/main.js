@@ -1,12 +1,17 @@
 import { handleCatalogClick, isResetFiltersClick } from './actions.js';
+import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import { loadCatalog } from './catalog.js';
 import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
 import { CATEGORY_LABELS, PLATFORM_LABELS } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { DEFAULT_STATE, applyStateToForm, isQueryField, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
+import { fillFilterForm, readQueryFromForm } from './filter-form.js';
+import { isQueryField } from './filters.js';
 import { createLatestRequest } from './latest-request.js';
+import { readLinkTarget } from './pagination-view.js';
+import { DEFAULT_QUERY } from './types/catalog-query.js';
+const catalogHeading = requireElement('#catalog-heading', HTMLHeadingElement);
 const gamesList = requireElement('#games-list', HTMLUListElement);
 const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
 const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
@@ -19,8 +24,10 @@ const resetButton = requireElement('#catalog-reset-btn', HTMLButtonElement);
 const errorBox = requireElement('#catalog-error', HTMLDivElement);
 const errorMessage = requireElement('#catalog-error-message', HTMLParagraphElement);
 const retryButton = requireElement('#catalog-retry-btn', HTMLButtonElement);
+const paginationNav = requireElement('#pagination', HTMLElement);
 const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 const view = {
+    heading: catalogHeading,
     list: gamesList,
     template: cardTemplate,
     status: resultsCount,
@@ -31,22 +38,58 @@ const view = {
     errorBox,
     errorMessage,
     retryButton,
+    pagination: paginationNav,
     baseHref: window.location.href,
+    getSearch: () => window.location.search,
     categoryLabels: CATEGORY_LABELS,
     platformLabels: PLATFORM_LABELS,
 };
 const nextSignal = createLatestRequest();
-let state = readStateFromUrl(window.location.search);
-applyStateToForm(filterForm, state);
-function requestCatalog() {
-    syncStateToUrl(state);
-    void loadCatalog(service, view, state, nextSignal());
+let state = readCatalogQuery(new URLSearchParams(window.location.search));
+function buildCatalogUrl(query) {
+    const url = new URL(window.location.href);
+    const preserved = [];
+    for (const key of ['source', 'delay', 'failureRate']) {
+        const value = url.searchParams.get(key);
+        if (value !== null) {
+            preserved.push([key, value]);
+        }
+    }
+    const nextParams = new URLSearchParams(writeCatalogQuery(query));
+    for (const [key, value] of preserved) {
+        nextParams.set(key, value);
+    }
+    const serialized = nextParams.toString();
+    url.search = serialized === '' ? '' : `?${serialized}`;
+    return url;
 }
-function refreshFromForm() {
-    state = readFilterState(new FormData(filterForm));
-    requestCatalog();
+function syncHistory(query, mode) {
+    if (mode === 'none') {
+        return;
+    }
+    const url = buildCatalogUrl(query);
+    if (mode === 'push') {
+        window.history.pushState(null, '', url);
+    }
+    else {
+        window.history.replaceState(null, '', url);
+    }
 }
-const debouncedQueryUpdate = debounce(refreshFromForm, 250);
+function requestCatalog(historyMode, focusHeading = false) {
+    syncHistory(state, historyMode);
+    void loadCatalog(service, view, state, nextSignal(), {
+        focusHeading,
+        onPageNormalized(normalizedPage) {
+            state = { ...state, page: normalizedPage };
+            syncHistory(state, 'replace');
+        },
+    });
+}
+fillFilterForm(filterForm, state);
+const debouncedQueryUpdate = debounce(() => {
+    state = readQueryFromForm(filterForm);
+    requestCatalog('replace');
+}, 250);
 filterForm.addEventListener('input', (event) => {
     if (isQueryField(event.target)) {
         debouncedQueryUpdate();
@@ -57,23 +100,41 @@ filterForm.addEventListener('change', (event) => {
         return;
     }
     debouncedQueryUpdate.cancel();
-    refreshFromForm();
+    state = readQueryFromForm(filterForm);
+    requestCatalog('push');
 });
 filterForm.addEventListener('submit', (event) => {
     event.preventDefault();
     debouncedQueryUpdate.cancel();
-    refreshFromForm();
+    state = readQueryFromForm(filterForm);
+    requestCatalog('push');
 });
 filterForm.addEventListener('reset', () => {
     debouncedQueryUpdate.cancel();
-    state = { ...DEFAULT_STATE };
-    requestCatalog();
+    state = { ...DEFAULT_QUERY };
+    requestCatalog('push');
 });
 resetButton.addEventListener('click', () => {
     filterForm.reset();
 });
 retryButton.addEventListener('click', () => {
-    requestCatalog();
+    requestCatalog('none');
+});
+paginationNav.addEventListener('click', (event) => {
+    const targetPage = readLinkTarget(event, paginationNav);
+    if (targetPage === null) {
+        return;
+    }
+    event.preventDefault();
+    debouncedQueryUpdate.cancel();
+    state = { ...state, page: targetPage };
+    requestCatalog('push', true);
+});
+window.addEventListener('popstate', () => {
+    debouncedQueryUpdate.cancel();
+    state = readCatalogQuery(new URLSearchParams(window.location.search));
+    fillFilterForm(filterForm, state);
+    requestCatalog('none');
 });
 gamesList.addEventListener('click', (event) => {
     if (isResetFiltersClick(event, gamesList)) {
@@ -82,5 +143,5 @@ gamesList.addEventListener('click', (event) => {
     }
     handleCatalogClick(event, gamesList, favoritesCounter);
 });
-requestCatalog();
+requestCatalog('replace');
 //# sourceMappingURL=main.js.map

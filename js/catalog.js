@@ -1,10 +1,9 @@
 import { createCard } from './card.js';
 import { renderCatalogState } from './catalog-view.js';
-import { filterByCategory, filterByCompleted, getComparator, } from './collection.js';
 import { REQUEST_TIMEOUT_MS } from './config.js';
 import { isAbortError } from './errors.js';
 import { withTimeout } from './latest-request.js';
-import { describeError, toListState } from './load-state.js';
+import { describeError } from './load-state.js';
 import { DEFAULT_RETRY_ATTEMPTS, DEFAULT_RETRY_BASE_DELAY_MS, retry, } from './retry.js';
 export function createEmptyState({ hasData = false, query = '', categoryLabel = '', completedOnly = false, } = {}) {
     const item = document.createElement('li');
@@ -52,28 +51,37 @@ export function renderCatalog(items, container, template, baseHref, options = {}
     container.replaceChildren(...cards);
     return cards.length;
 }
-function applyLocalCatalogFilters(items, state) {
-    const afterCategory = filterByCategory(items, state.category);
-    const afterCompleted = filterByCompleted(afterCategory, state.completedOnly);
-    return afterCompleted.toSorted(getComparator(state.sort));
-}
-export async function loadCatalog(service, view, filter, signal, timeoutMs = REQUEST_TIMEOUT_MS) {
-    renderCatalogState(view, { status: 'loading' }, filter);
+export async function loadCatalog(service, view, query, signal, options = {}) {
+    const timeoutMs = options.timeoutMs ?? REQUEST_TIMEOUT_MS;
+    renderCatalogState(view, { status: 'loading' }, query);
     try {
-        const items = await retry(() => service.searchItems(filter.query, withTimeout(signal, timeoutMs)), {
+        const pageResult = await retry(() => service.getPage(query, withTimeout(signal, timeoutMs)), {
             attempts: DEFAULT_RETRY_ATTEMPTS,
             baseDelayMs: DEFAULT_RETRY_BASE_DELAY_MS,
             signal,
         });
-        const filteredGames = applyLocalCatalogFilters(items, filter);
-        renderCatalogState(view, toListState(filteredGames), filter);
+        const normalizedQuery = pageResult.total > 0 && pageResult.page !== query.page
+            ? { ...query, page: pageResult.page }
+            : query;
+        if (normalizedQuery.page !== query.page) {
+            options.onPageNormalized?.(normalizedQuery.page);
+        }
+        if (pageResult.data.length === 0) {
+            renderCatalogState(view, { status: 'empty' }, normalizedQuery);
+        }
+        else {
+            renderCatalogState(view, { status: 'success', data: pageResult }, normalizedQuery);
+        }
+        if (options.focusHeading) {
+            view.heading.focus();
+        }
     }
     catch (error) {
         if (isAbortError(error) && signal.aborted) {
             return;
         }
         const info = describeError(error);
-        renderCatalogState(view, { status: 'error', message: info.message, canRetry: info.canRetry }, filter);
+        renderCatalogState(view, { status: 'error', message: info.message, canRetry: info.canRetry }, query);
         console.error(error);
     }
 }
