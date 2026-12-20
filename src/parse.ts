@@ -1,3 +1,4 @@
+import { ParseError } from './errors.js';
 import { isCategory, isPlatform } from './guards.js';
 import type { Platform, Requirement, VideoGame } from './types/game.js';
 import type { Review } from './types/review.js';
@@ -96,4 +97,36 @@ export function parseOne<T>(
 ): T | null {
   const data = safeJsonParse(json);
   return isItem(data) ? data : null;
+}
+
+function parseJsonOrThrow(json: string): unknown {
+  try {
+    const parsed: unknown = JSON.parse(json);
+    return parsed;
+  } catch (error: unknown) {
+    throw new ParseError({ cause: error });
+  }
+}
+
+export function parseJsonList<T>(
+  json: string,
+  isItem: (value: unknown) => value is T,
+): T[] {
+  const data = parseJsonOrThrow(json);
+  if (!Array.isArray(data)) {
+    throw new ParseError();
+  }
+  const values: readonly unknown[] = data;
+  return values.filter(isItem);
+}
+
+export function parseJsonOne<T>(
+  json: string,
+  isItem: (value: unknown) => value is T,
+): T {
+  const data = parseJsonOrThrow(json);
+  if (!isItem(data)) {
+    throw new ParseError();
+  }
+  return data;
 }

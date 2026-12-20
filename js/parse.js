@@ -1,3 +1,4 @@
+import { ParseError } from './errors.js';
 import { isCategory, isPlatform } from './guards.js';
 export function isRecord(value) {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -74,5 +75,29 @@ export function parseList(json, isItem) {
 export function parseOne(json, isItem) {
     const data = safeJsonParse(json);
     return isItem(data) ? data : null;
+}
+function parseJsonOrThrow(json) {
+    try {
+        const parsed = JSON.parse(json);
+        return parsed;
+    }
+    catch (error) {
+        throw new ParseError({ cause: error });
+    }
+}
+export function parseJsonList(json, isItem) {
+    const data = parseJsonOrThrow(json);
+    if (!Array.isArray(data)) {
+        throw new ParseError();
+    }
+    const values = data;
+    return values.filter(isItem);
+}
+export function parseJsonOne(json, isItem) {
+    const data = parseJsonOrThrow(json);
+    if (!isItem(data)) {
+        throw new ParseError();
+    }
+    return data;
 }
 //# sourceMappingURL=parse.js.map
