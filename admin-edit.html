@@ -7,7 +7,7 @@
   <meta name="description" content="Динамічна форма редагування запису гри у навчальній панелі адміністрування.">
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./css/main.css">
-  <script type="module" src="./js/admin-edit-page.js"></script>
+  <script type="module" src="./js/edit-page.js"></script>
 </head>
 <body class="page">
   <header id="top" class="site-header">
@@ -35,13 +35,26 @@
 
     <h1 id="edit-page-title">Редагування гри</h1>
 
+    <p id="edit-loading" class="details-state" role="status">Завантаження…</p>
+
+    <div id="edit-load-error" class="details-state details-state--error" role="alert" hidden>
+      <p id="edit-load-error-text"></p>
+      <p class="catalog-state__actions">
+        <button id="edit-retry-btn" class="button button--primary" type="button">Спробувати ще раз</button>
+        <a class="button button--secondary" href="./index.html">Повернутися до каталогу</a>
+      </p>
+    </div>
+
     <section id="edit-not-found" class="not-found" hidden>
       <h2>Запис відсутній</h2>
       <p id="edit-not-found-text"></p>
-      <p><a class="button button--primary" href="./admin.html">Повернутися до адміністрування</a></p>
+      <p>
+        <a class="button button--primary" href="./index.html">Повернутися до каталогу</a>
+        <a class="button button--secondary" href="./admin.html">Адміністрування</a>
+      </p>
     </section>
 
-    <section id="edit-game" class="page-section" aria-labelledby="edit-game-heading">
+    <section id="edit-game" class="page-section" aria-labelledby="edit-game-heading" hidden>
       <h2 id="edit-game-heading">Параметри запису</h2>
 
       <div id="edit-form-errors" class="error-summary" tabindex="-1" hidden></div>
@@ -174,6 +187,8 @@
           <button class="button button--primary" type="submit">Зберегти зміни</button>
           <button class="button button--secondary" type="reset">Скасувати зміни</button>
         </p>
+
+        <p id="edit-form-status" class="form-status" role="status" hidden></p>
       </form>
     </section>
 
