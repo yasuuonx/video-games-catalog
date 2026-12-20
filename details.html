@@ -33,8 +33,15 @@
       </ol>
     </nav>
 
+    <p id="details-notice" class="form-status details-grid__full" role="status" hidden></p>
+
     <div id="details-root" class="details-grid details-grid__full">
       <h1 class="details-grid__full">Деталі гри</h1>
+    </div>
+
+    <div id="details-actions" class="details-actions details-grid__full" hidden>
+      <a id="edit-game-link" class="button button--secondary" href="./admin-edit.html">Редагувати позицію</a>
+      <button id="delete-game-btn" class="button button--danger" type="button">Видалити позицію</button>
     </div>
 
     <div id="details-error" class="details-state details-state--error details-grid__full" role="alert" hidden>
@@ -128,6 +135,17 @@
     </section>
 
     <p class="details-grid__full"><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
+
+    <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-title">
+      <form method="dialog">
+        <h2 id="delete-title" class="confirm-dialog__title">Видалити позицію?</h2>
+        <p id="delete-dialog-text">Цю дію не можна скасувати.</p>
+        <p class="confirm-dialog__actions">
+          <button class="button button--secondary" value="cancel">Скасувати</button>
+          <button class="button button--danger" value="confirm">Видалити</button>
+        </p>
+      </form>
+    </dialog>
 
     <template id="game-card-template">
       <li class="catalog-list__item">

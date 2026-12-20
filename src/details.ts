@@ -16,6 +16,7 @@ import {
   DEFAULT_RETRY_BASE_DELAY_MS,
   retry,
 } from './retry.js';
+import type { VideoGame } from './types/game.js';
 
 export { renderDetails, renderNotFound, type DetailsView };
 
@@ -110,5 +111,39 @@ export async function openDetails(
       canRetry: info.canRetry,
     });
     console.error(error);
+  }
+}
+
+export async function removeItem(
+  service: GameService,
+  view: DetailsView,
+  item: VideoGame,
+): Promise<void> {
+  view.deleteButton.disabled = true;
+  view.noticeBox.textContent = 'Видалення…';
+  view.noticeBox.hidden = false;
+
+  try {
+    await service.deleteItem(item.id, AbortSignal.timeout(REQUEST_TIMEOUT_MS));
+    const url = new URL('./index.html', view.baseHref);
+    url.searchParams.set('notice', 'deleted');
+    const currentSource = new URL(view.baseHref).searchParams.get('source');
+    if (currentSource !== null) {
+      url.searchParams.set('source', currentSource);
+    }
+    window.location.assign(url.toString());
+  } catch (error: unknown) {
+    if (error instanceof NotFoundError) {
+      view.noticeBox.textContent = '';
+      view.noticeBox.hidden = true;
+      renderDetailsState(view, { status: 'not-found', id: error.id });
+      return;
+    }
+    const info = describeError(error);
+    view.noticeBox.textContent = info.message;
+    view.noticeBox.hidden = false;
+    console.error(error);
+  } finally {
+    view.deleteButton.disabled = false;
   }
 }

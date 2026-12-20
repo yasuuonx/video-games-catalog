@@ -70,4 +70,34 @@ export async function openDetails(service, view, requestedId, signal, timeoutMs 
         console.error(error);
     }
 }
+export async function removeItem(service, view, item) {
+    view.deleteButton.disabled = true;
+    view.noticeBox.textContent = 'Видалення…';
+    view.noticeBox.hidden = false;
+    try {
+        await service.deleteItem(item.id, AbortSignal.timeout(REQUEST_TIMEOUT_MS));
+        const url = new URL('./index.html', view.baseHref);
+        url.searchParams.set('notice', 'deleted');
+        const currentSource = new URL(view.baseHref).searchParams.get('source');
+        if (currentSource !== null) {
+            url.searchParams.set('source', currentSource);
+        }
+        window.location.assign(url.toString());
+    }
+    catch (error) {
+        if (error instanceof NotFoundError) {
+            view.noticeBox.textContent = '';
+            view.noticeBox.hidden = true;
+            renderDetailsState(view, { status: 'not-found', id: error.id });
+            return;
+        }
+        const info = describeError(error);
+        view.noticeBox.textContent = info.message;
+        view.noticeBox.hidden = false;
+        console.error(error);
+    }
+    finally {
+        view.deleteButton.disabled = false;
+    }
+}
 //# sourceMappingURL=details.js.map

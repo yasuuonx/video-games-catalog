@@ -1,6 +1,11 @@
 import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
-import { openDetails, readItemId, type DetailsView } from './details.js';
+import {
+  openDetails,
+  readItemId,
+  removeItem,
+  type DetailsView,
+} from './details.js';
 import { requireElement } from './dom.js';
 import { attachFeedbackForm } from './feedback.js';
 import { createLatestRequest } from './latest-request.js';
@@ -9,6 +14,12 @@ import type { VideoGame } from './types/game.js';
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
 const reviewSection = requireElement('#review', HTMLElement);
+const actionsBox = requireElement('#details-actions', HTMLDivElement);
+const editLink = requireElement('#edit-game-link', HTMLAnchorElement);
+const deleteButton = requireElement('#delete-game-btn', HTMLButtonElement);
+const deleteDialog = requireElement('#delete-dialog', HTMLDialogElement);
+const deleteDialogText = requireElement('#delete-dialog-text', HTMLParagraphElement);
+const noticeBox = requireElement('#details-notice', HTMLParagraphElement);
 const errorBox = requireElement('#details-error', HTMLDivElement);
 const errorMessage = requireElement('#details-error-message', HTMLParagraphElement);
 const retryButton = requireElement('#details-retry-btn', HTMLButtonElement);
@@ -32,6 +43,10 @@ const view: DetailsView = {
   container: detailsRoot,
   breadcrumb: breadcrumbCurrent,
   reviewSection,
+  actionsBox,
+  editLink,
+  deleteButton,
+  noticeBox,
   errorBox,
   errorMessage,
   retryButton,
@@ -48,6 +63,20 @@ function requestDetails(): void {
 
 retryButton.addEventListener('click', () => {
   requestDetails();
+});
+
+deleteButton.addEventListener('click', () => {
+  if (loadedGame === null) {
+    return;
+  }
+  deleteDialogText.textContent = `Ви дійсно хочете видалити гру «${loadedGame.title}»? Цю дію не можна скасувати.`;
+  deleteDialog.showModal();
+});
+
+deleteDialog.addEventListener('close', () => {
+  if (deleteDialog.returnValue === 'confirm' && loadedGame !== null) {
+    void removeItem(service, view, loadedGame);
+  }
 });
 
 requestDetails();

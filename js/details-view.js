@@ -258,6 +258,7 @@ export function renderDetailsState(view, state) {
     switch (state.status) {
         case 'loading': {
             view.errorBox.hidden = true;
+            view.actionsBox.hidden = true;
             view.container.hidden = false;
             view.reviewSection.hidden = true;
             view.breadcrumb.textContent = 'Завантаження…';
@@ -282,6 +283,14 @@ export function renderDetailsState(view, state) {
                 reviewsSection,
                 relatedSection,
             ]);
+            const editUrl = new URL('./admin-edit.html', view.baseHref);
+            editUrl.searchParams.set('id', state.data.item.id);
+            const currentSource = new URL(view.baseHref).searchParams.get('source');
+            if (currentSource !== null) {
+                editUrl.searchParams.set('source', currentSource);
+            }
+            view.editLink.href = editUrl.toString();
+            view.actionsBox.hidden = false;
             view.reviewSection.hidden = false;
             document.title = `${state.data.item.title} - Video Games Catalog`;
             view.breadcrumb.textContent = state.data.item.title;
@@ -290,6 +299,7 @@ export function renderDetailsState(view, state) {
         }
         case 'not-found': {
             view.errorBox.hidden = true;
+            view.actionsBox.hidden = true;
             view.container.hidden = false;
             renderNotFound(state.id, view.container);
             view.reviewSection.hidden = true;
@@ -300,6 +310,7 @@ export function renderDetailsState(view, state) {
         case 'error': {
             view.container.replaceChildren();
             view.container.hidden = true;
+            view.actionsBox.hidden = true;
             view.reviewSection.hidden = true;
             view.errorMessage.textContent = state.message;
             view.retryButton.hidden = !state.canRetry;
