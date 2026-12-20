@@ -1,37 +1,39 @@
-import { handleCatalogClick, isResetFiltersClick, updateFavoritesCounter, } from './actions.js';
-import { renderCatalog } from './catalog.js';
-import { applyFilters } from './collection.js';
+import { handleCatalogClick, isResetFiltersClick } from './actions.js';
+import { loadCatalog } from './catalog.js';
 import { CATEGORY_LABELS, GAMES, PLATFORM_LABELS } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { DEFAULT_STATE, applyStateToForm, isQueryField, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
-import { GAME_FORMS, pluralize } from './format.js';
-import { renderStats } from './stats.js';
+import { createLatestRequest } from './latest-request.js';
+import { createMockService, readMockOptions } from './mock-service.js';
+import { REVIEWS } from './reviews-data.js';
 const gamesList = requireElement('#games-list', HTMLUListElement);
 const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
 const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
 const filterForm = requireElement('#filter-form', HTMLFormElement);
 const resultsCount = requireElement('#results-count', HTMLParagraphElement);
 const statsContainer = requireElement('#catalog-stats', HTMLDListElement);
+const service = createMockService(GAMES, REVIEWS, readMockOptions(window.location.search));
+const view = {
+    list: gamesList,
+    template: cardTemplate,
+    status: resultsCount,
+    stats: statsContainer,
+    favoritesCounter,
+    baseHref: window.location.href,
+    categoryLabels: CATEGORY_LABELS,
+    platformLabels: PLATFORM_LABELS,
+};
+const nextSignal = createLatestRequest();
 let state = readStateFromUrl(window.location.search);
 applyStateToForm(filterForm, state);
-function updatePage() {
-    const filteredGames = applyFilters(GAMES, state);
-    const categoryLabel = state.category === 'all' ? '' : CATEGORY_LABELS[state.category];
-    const renderedCount = renderCatalog(filteredGames, gamesList, cardTemplate, window.location.href, {
-        hasData: GAMES.length > 0,
-        query: state.query,
-        categoryLabel,
-        completedOnly: state.completedOnly,
-    });
-    renderStats(filteredGames, statsContainer, CATEGORY_LABELS, PLATFORM_LABELS);
-    resultsCount.textContent = `Знайдено ${renderedCount} ${pluralize(renderedCount, GAME_FORMS)} із ${GAMES.length}`;
-    updateFavoritesCounter(gamesList, favoritesCounter);
+function requestCatalog() {
     syncStateToUrl(state);
+    void loadCatalog(service, view, state, nextSignal());
 }
 function refreshFromForm() {
     state = readFilterState(new FormData(filterForm));
-    updatePage();
+    requestCatalog();
 }
 const debouncedQueryUpdate = debounce(refreshFromForm, 250);
 filterForm.addEventListener('input', (event) => {
@@ -54,7 +56,7 @@ filterForm.addEventListener('submit', (event) => {
 filterForm.addEventListener('reset', () => {
     debouncedQueryUpdate.cancel();
     state = { ...DEFAULT_STATE };
-    updatePage();
+    requestCatalog();
 });
 gamesList.addEventListener('click', (event) => {
     if (isResetFiltersClick(event, gamesList)) {
@@ -63,5 +65,5 @@ gamesList.addEventListener('click', (event) => {
     }
     handleCatalogClick(event, gamesList, favoritesCounter);
 });
-updatePage();
+requestCatalog();
 //# sourceMappingURL=main.js.map

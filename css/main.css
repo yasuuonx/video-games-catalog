@@ -1452,4 +1452,90 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+
+  .catalog-list[aria-busy="true"] {
+    opacity: 0.85;
+  }
+
+  .catalog-list__state {
+    grid-column: 1 / -1;
+    padding: var(--space-l);
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .catalog-list__error {
+    color: var(--color-error);
+    border-color: var(--color-error);
+  }
+
+  .details-state {
+    padding: var(--space-l);
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .details-state--error {
+    border-color: var(--color-error);
+  }
+
+  .details-state__title {
+    margin-block-start: 0;
+    margin-block-end: var(--space-s);
+  }
+
+  .details-state--error .details-state__title {
+    color: var(--color-error);
+  }
+
+  .reviews-list {
+    display: grid;
+    gap: var(--space-m);
+    list-style: none;
+    margin-block: 0;
+    padding-inline-start: 0;
+  }
+
+  .review-card {
+    padding: var(--space-m);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .review-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-block-end: var(--space-xs);
+  }
+
+  .review-card__author {
+    font-weight: 700;
+  }
+
+  .review-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .review-card__comment {
+    margin-block: var(--space-s);
+  }
+
+  .review-card__date {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
 }

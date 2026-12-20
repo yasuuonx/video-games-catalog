@@ -46,6 +46,8 @@ export function isQueryField(target) {
 }
 export function syncStateToUrl(state) {
     const url = new URL(window.location.href);
+    const debugDelay = url.searchParams.get('delay');
+    const debugFailureRate = url.searchParams.get('failureRate');
     url.search = '';
     const query = state.query.trim();
     if (query !== '') {
@@ -59,6 +61,12 @@ export function syncStateToUrl(state) {
     }
     if (state.completedOnly) {
         url.searchParams.set('completedOnly', 'true');
+    }
+    if (debugDelay !== null) {
+        url.searchParams.set('delay', debugDelay);
+    }
+    if (debugFailureRate !== null) {
+        url.searchParams.set('failureRate', debugFailureRate);
     }
     window.history.replaceState(null, '', url);
 }

@@ -55,6 +55,8 @@ export function isQueryField(target: EventTarget | null): boolean {
 
 export function syncStateToUrl(state: FilterState): void {
   const url = new URL(window.location.href);
+  const debugDelay = url.searchParams.get('delay');
+  const debugFailureRate = url.searchParams.get('failureRate');
   url.search = '';
 
   const query = state.query.trim();
@@ -69,6 +71,12 @@ export function syncStateToUrl(state: FilterState): void {
   }
   if (state.completedOnly) {
     url.searchParams.set('completedOnly', 'true');
+  }
+  if (debugDelay !== null) {
+    url.searchParams.set('delay', debugDelay);
+  }
+  if (debugFailureRate !== null) {
+    url.searchParams.set('failureRate', debugFailureRate);
   }
 
   window.history.replaceState(null, '', url);
