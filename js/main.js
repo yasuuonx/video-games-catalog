@@ -1,12 +1,12 @@
 import { handleCatalogClick, isResetFiltersClick } from './actions.js';
 import { loadCatalog } from './catalog.js';
-import { CATEGORY_LABELS, GAMES, PLATFORM_LABELS } from './data.js';
+import { readDataSource } from './config.js';
+import { createService } from './create-service.js';
+import { CATEGORY_LABELS, PLATFORM_LABELS } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { DEFAULT_STATE, applyStateToForm, isQueryField, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
-import { REVIEWS } from './reviews-data.js';
 const gamesList = requireElement('#games-list', HTMLUListElement);
 const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
 const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
@@ -19,7 +19,7 @@ const resetButton = requireElement('#catalog-reset-btn', HTMLButtonElement);
 const errorBox = requireElement('#catalog-error', HTMLDivElement);
 const errorMessage = requireElement('#catalog-error-message', HTMLParagraphElement);
 const retryButton = requireElement('#catalog-retry-btn', HTMLButtonElement);
-const service = createMockService(GAMES, REVIEWS, readMockOptions(window.location.search));
+const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 const view = {
     list: gamesList,
     template: cardTemplate,

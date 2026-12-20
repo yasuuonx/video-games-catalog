@@ -1,10 +1,9 @@
-import { GAMES } from './data.js';
+import { readDataSource } from './config.js';
+import { createService } from './create-service.js';
 import { openDetails, readItemId, type DetailsView } from './details.js';
 import { requireElement } from './dom.js';
 import { attachFeedbackForm } from './feedback.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
-import { REVIEWS } from './reviews-data.js';
 import type { VideoGame } from './types/game.js';
 
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
@@ -18,10 +17,9 @@ const reviewForm = requireElement('#review-form', HTMLFormElement);
 const reviewSummary = requireElement('#review-form-errors', HTMLDivElement);
 const reviewStatus = requireElement('#review-status', HTMLParagraphElement);
 
-const service = createMockService(
-  GAMES,
-  REVIEWS,
-  readMockOptions(window.location.search),
+const service = createService(
+  readDataSource(new URL(window.location.href)),
+  window.location.search,
 );
 
 let loadedGame: VideoGame | null = null;
