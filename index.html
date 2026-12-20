@@ -104,6 +104,18 @@
       <h2 id="catalog-heading">Колекція ігор</h2>
       <p id="results-count" class="catalog-status" role="status"></p>
       <ul id="games-list" class="catalog-list"></ul>
+      <div id="catalog-empty" class="catalog-state" hidden>
+        <p id="catalog-empty-message" class="catalog-state__text"></p>
+        <p class="catalog-state__actions">
+          <button id="catalog-reset-btn" class="button button--primary" type="button">Скинути фільтри</button>
+        </p>
+      </div>
+      <div id="catalog-error" class="catalog-state catalog-state--error" role="alert" hidden>
+        <p id="catalog-error-message" class="catalog-state__text"></p>
+        <p class="catalog-state__actions">
+          <button id="catalog-retry-btn" class="button button--primary" type="button">Спробувати ще раз</button>
+        </p>
+      </div>
       <noscript>
         <p class="noscript-notice">Для відображення каталогу відеоігор увімкніть JavaScript у налаштуваннях браузера.</p>
       </noscript>

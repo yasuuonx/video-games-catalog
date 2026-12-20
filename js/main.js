@@ -13,6 +13,12 @@ const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphEleme
 const filterForm = requireElement('#filter-form', HTMLFormElement);
 const resultsCount = requireElement('#results-count', HTMLParagraphElement);
 const statsContainer = requireElement('#catalog-stats', HTMLDListElement);
+const emptyBox = requireElement('#catalog-empty', HTMLDivElement);
+const emptyMessage = requireElement('#catalog-empty-message', HTMLParagraphElement);
+const resetButton = requireElement('#catalog-reset-btn', HTMLButtonElement);
+const errorBox = requireElement('#catalog-error', HTMLDivElement);
+const errorMessage = requireElement('#catalog-error-message', HTMLParagraphElement);
+const retryButton = requireElement('#catalog-retry-btn', HTMLButtonElement);
 const service = createMockService(GAMES, REVIEWS, readMockOptions(window.location.search));
 const view = {
     list: gamesList,
@@ -20,6 +26,11 @@ const view = {
     status: resultsCount,
     stats: statsContainer,
     favoritesCounter,
+    emptyBox,
+    emptyMessage,
+    errorBox,
+    errorMessage,
+    retryButton,
     baseHref: window.location.href,
     categoryLabels: CATEGORY_LABELS,
     platformLabels: PLATFORM_LABELS,
@@ -56,6 +67,12 @@ filterForm.addEventListener('submit', (event) => {
 filterForm.addEventListener('reset', () => {
     debouncedQueryUpdate.cancel();
     state = { ...DEFAULT_STATE };
+    requestCatalog();
+});
+resetButton.addEventListener('click', () => {
+    filterForm.reset();
+});
+retryButton.addEventListener('click', () => {
     requestCatalog();
 });
 gamesList.addEventListener('click', (event) => {
