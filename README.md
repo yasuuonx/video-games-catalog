@@ -1,13 +1,14 @@
-# Video Games Catalog - Лабораторна робота № 15
+# Video Games Catalog - Лабораторна робота № 16
 
 **Дисципліна:** Клієнтські технології вебпрограмування  
-**Тема:** Повний CRUD із сервером: створення, редагування й видалення, серверні пошук, фільтрація та пагінація  
+**Тема:** Адаптивна переробка каталогу: mobile first, медіазапити, контейнерні запити й адаптивні зображення  
 **Виконавець:** Демченко Станіслав, група ІН 42/1  
 **Репозиторій:** https://github.com/yasuuonx/video-games-catalog  
 
-## Результат реалізації повного CRUD та серверної пагінації (ЛР № 15)
-- Додано файл початкових даних `api/db.seed.json` (16 ігор і 8 відгуків), вилучено робочий `api/db.json` з відстеження Git через `.gitignore` та додано сценарій відновлення даних `npm run api:reset`.
-- Розширено інтерфейс `GameService` (`src/game-service.ts`), клієнт REST API (`src/http-service.ts`) та імітацію в пам'яті (`src/mock-service.ts`) методами `getPage`, `createItem` (`POST` без `id`), `updateItem` (`PATCH` лише змінених полів) і `deleteItem` (`DELETE` без тіла).
-- Перенесено пошук (`title`, `description`), фільтр за жанром (`category`) в один `_where`, сортування (`_sort`) і пагінацію (`_page`, `_per_page=6`) на сервер (`src/catalog-query.ts`, `src/paginate.ts`, `src/parse.ts`).
-- Реалізовано доступну пагінацію (`src/pagination-view.ts`: `<nav>`, справжні посилання, `aria-current="page"`, фокус на заголовок каталогу) та синхронізацію стану каталогу з History API (`pushState`, `replaceState`, `popstate`).
-- Реалізовано сторінки створення (`src/create-page.ts`), редагування з обчисленням різниці (`src/item-diff.ts`, `src/edit-page.ts`), видалення з підтвердженням у нативному `<dialog>` (`details.html`, `src/details.ts`, `src/details-page.ts`) та безпечний показ повідомлень `notice` (`src/notice.ts`).
+## Результат адаптивної переробки (ЛР № 16)
+- Переведено каркас каталогу, сторінки деталей, форм і таблиці системних вимог на підхід **mobile first** із двома задокументованими точками перелому за вмістом (`40rem` і `64rem`) у синтаксисі діапазонів `(width >= ...)`, без `!important`.
+- Додано навігацію на основі нативного HTML `popover` (`popovertarget="site-nav"`, `aria-current="page"`) без JavaScript на всіх сторінках сайту.
+- Оголошено елементи списків карток контейнерами (`container: card / inline-size`) із компактним варіантом картки у бічній колонці «Схожі ігри» через `@container card (width < 15rem)` та заголовком картки на базі `clamp(... + cqi ...)`.
+- Переведено заголовки та великі відступи на плинні значення `clamp()` із `rem + vw` (WCAG 1.4.4), а кольорові токени — на `light-dark()` із `color-scheme: light dark`.
+- Згенеровано 128 WebP-зображень у `images/` (4 ширини 4:3 для карток + широке 16:9 і квадратне 1:1 кадрування для `<picture>`), додано модуль `src/images.ts`, оновлено `createCard` (`srcset`, `sizes`, `loading="lazy"`) та сторінку деталей (`<picture>` із `fetchpriority="high"`).
+- Додано медіаознаки `@media (pointer: coarse)` (`min-block-size: 2.75rem`) і `@media (hover: hover)` для всіх ефектів наведення.

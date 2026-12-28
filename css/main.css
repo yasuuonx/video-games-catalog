@@ -133,8 +133,10 @@
     text-underline-offset: 0.2em;
   }
 
-  a:hover {
-    color: var(--color-accent-hover);
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent-hover);
+    }
   }
 
   :focus-visible {
@@ -208,9 +210,11 @@
     border: 1px solid transparent;
   }
 
-  .site-nav__link:hover {
-    background-color: var(--color-surface-alt);
-    color: var(--color-accent);
+  @media (hover: hover) {
+    .site-nav__link:hover {
+      background-color: var(--color-surface-alt);
+      color: var(--color-accent);
+    }
   }
 
   .site-nav__link[aria-current="page"] {
@@ -315,8 +319,10 @@
     text-decoration: none;
   }
 
-  .card__title-link:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .card__title-link:hover {
+      text-decoration: underline;
+    }
   }
 
   .card__image {
@@ -608,9 +614,11 @@
     border-color: var(--color-accent);
   }
 
-  .button--primary:hover {
-    background-color: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
+  @media (hover: hover) {
+    .button--primary:hover {
+      background-color: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+    }
   }
 
   .button--secondary {
@@ -619,9 +627,11 @@
     border-color: var(--color-border);
   }
 
-  .button--secondary:hover {
-    background-color: var(--color-bg);
-    border-color: var(--color-accent);
+  @media (hover: hover) {
+    .button--secondary:hover {
+      background-color: var(--color-bg);
+      border-color: var(--color-accent);
+    }
   }
 }
 /* ==================================================
@@ -865,9 +875,11 @@
     cursor: pointer;
   }
 
-  .chip:hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface-alt);
+  @media (hover: hover) {
+    .chip:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-surface-alt);
+    }
   }
 
   .chip__input {
@@ -1761,10 +1773,16 @@
     color: var(--color-text);
   }
 
-  .pagination__link:hover,
   .pagination__link:focus-visible {
     border-color: var(--color-accent);
     color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    .pagination__link:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
   }
 
   .pagination__current {
@@ -2035,6 +2053,37 @@
 
     .data-table--requirements .data-table__cell::before {
       content: none;
+    }
+  }
+
+  /* 16.2. Спосіб введення: розмір цілей натискання (WCAG 2.5.8 та pointer: coarse) */
+  .button,
+  .chip,
+  .site-nav__link,
+  .card__action-btn,
+  .card__details-link,
+  .pagination__link {
+    min-block-size: 1.5rem;
+    min-inline-size: 1.5rem;
+  }
+
+  @media (pointer: coarse) {
+    .button,
+    .chip,
+    .site-nav__link,
+    .site-header__menu-button,
+    .card__action-btn,
+    .card__details-link,
+    .pagination__link,
+    .pagination__current {
+      min-block-size: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .site-nav[popover] .site-nav__link {
+      display: flex;
+      align-items: center;
     }
   }
 }
