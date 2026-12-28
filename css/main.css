@@ -49,41 +49,41 @@
   :root {
     color-scheme: light dark;
 
-    /* Кольорова палітра світлої теми */
-    --color-bg: #F1F5F9;
-    --color-surface: #FFFFFF;
-    --color-surface-alt: #E2E8F0;
-    --color-text: #0F172A;
-    --color-text-muted: #475569;
-    --color-accent: #047857;
-    --color-accent-hover: #065F46;
-    --color-accent-text: #FFFFFF;
-    --color-border: #64748B;
-    --color-focus: #047857;
-    --color-error: #B91C1C;
-    --color-success: #047857;
-    --color-badge-bg: #D1FAE5;
-    --color-badge-text: #065F46;
-    --color-platform-bg: #E0F2FE;
-    --color-platform-text: #075985;
+    /* Кольорова палітра світлої та темної тем через light-dark() */
+    --color-bg: light-dark(#F1F5F9, #0B1120);
+    --color-surface: light-dark(#FFFFFF, #111827);
+    --color-surface-alt: light-dark(#E2E8F0, #1E293B);
+    --color-text: light-dark(#0F172A, #F1F5F9);
+    --color-text-muted: light-dark(#475569, #94A3B8);
+    --color-accent: light-dark(#047857, #10B981);
+    --color-accent-hover: light-dark(#065F46, #34D399);
+    --color-accent-text: light-dark(#FFFFFF, #022C22);
+    --color-border: light-dark(#64748B, #64748B);
+    --color-focus: light-dark(#047857, #34D399);
+    --color-error: light-dark(#B91C1C, #F87171);
+    --color-success: light-dark(#047857, #34D399);
+    --color-badge-bg: light-dark(#D1FAE5, #064E3B);
+    --color-badge-text: light-dark(#065F46, #A7F3D0);
+    --color-platform-bg: light-dark(#E0F2FE, #0C4A6E);
+    --color-platform-text: light-dark(#075985, #BAE6FD);
 
     /* Шрифти */
     --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
     --font-heading: "Segoe UI", system-ui, Roboto, sans-serif;
     --font-mono: ui-monospace, Consolas, "Courier New", monospace;
 
-    /* Шкала відступів */
+    /* Плинна шкала відступів */
     --space-xs: 0.25rem;
     --space-s: 0.5rem;
     --space-m: 1rem;
-    --space-l: 1.5rem;
-    --space-xl: 2.5rem;
+    --space-l: clamp(1rem, 0.65rem + 1.4vw, 1.75rem);
+    --space-xl: clamp(1.5rem, 1rem + 2vw, 2.75rem);
 
     /* Радіуси та тіні */
     --radius-s: 6px;
     --radius-card: 12px;
     --radius-pill: 999px;
-    --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.08);
+    --shadow-card: 0 2px 10px light-dark(rgba(15, 23, 42, 0.08), rgba(0, 0, 0, 0.45));
   }
 }
 /* ==================================================
@@ -107,18 +107,18 @@
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.5rem);
     margin-block-end: var(--space-m);
   }
 
   h2 {
-    font-size: 1.5rem;
+    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
     margin-block-start: var(--space-l);
     margin-block-end: var(--space-s);
   }
 
   h3 {
-    font-size: 1.25rem;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
     margin-block-end: var(--space-s);
   }
 
@@ -625,34 +625,7 @@
   }
 }
 /* ==================================================
-   6. Темна тема (перевизначення токенів у base)
-   ================================================== */
-@layer base {
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #0B1120;
-      --color-surface: #111827;
-      --color-surface-alt: #1E293B;
-      --color-text: #F1F5F9;
-      --color-text-muted: #94A3B8;
-      --color-accent: #10B981;
-      --color-accent-hover: #34D399;
-      --color-accent-text: #022C22;
-      --color-border: #64748B;
-      --color-focus: #34D399;
-      --color-error: #F87171;
-      --color-success: #34D399;
-      --color-badge-bg: #064E3B;
-      --color-badge-text: #A7F3D0;
-      --color-platform-bg: #0C4A6E;
-      --color-platform-text: #BAE6FD;
-      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.45);
-    }
-  }
-}
-
-/* ==================================================
-   7. Утиліти (utilities)
+   6. Утиліти (utilities)
    ================================================== */
 @layer utilities {
   .text-measure {
