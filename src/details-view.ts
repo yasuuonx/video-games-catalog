@@ -167,6 +167,10 @@ function createReviewsSection(reviews: readonly Review[] | null): HTMLElement {
       badge.className = 'badge badge--platform';
       badge.dataset.platform = review.platform;
       badge.textContent = platformLabel(review.platform);
+      badge.setAttribute(
+        'aria-label',
+        `Платформа: ${platformLabel(review.platform)}`,
+      );
       meta.append(badge);
     }
 
@@ -309,6 +313,10 @@ export function renderDetails(
   platBadge.className = 'badge badge--platform';
   platBadge.dataset.platform = item.platform;
   platBadge.textContent = platformLabel(item.platform);
+  platBadge.setAttribute(
+    'aria-label',
+    `Платформа: ${platformLabel(item.platform)}`,
+  );
 
   const dateEl = document.createElement('time');
   dateEl.dateTime = item.releaseDate;

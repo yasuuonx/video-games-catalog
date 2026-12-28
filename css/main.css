@@ -895,6 +895,14 @@
     background-color: var(--color-accent);
     border-color: var(--color-accent);
     color: var(--color-accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .chip:has(.chip__input:checked)::before {
+    content: "✓ ";
+    font-weight: 700;
   }
 
   .chip:has(.chip__input:focus-visible) {
@@ -1416,6 +1424,14 @@
     background-color: var(--color-accent);
     color: var(--color-accent-text);
     border-color: var(--color-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .card__action-btn[aria-pressed="true"]::before {
+    content: "✓ ";
   }
 
   .card__action-btn[aria-expanded="true"] {
@@ -2085,5 +2101,29 @@
       display: flex;
       align-items: center;
     }
+  }
+
+  /* 17.1. Доступність: skip-link та не-кольорові індикатори помилок */
+  .skip-link {
+    position: absolute;
+    inset-block-start: -100%;
+    inset-inline-start: var(--space-m);
+    z-index: 1000;
+    padding-block: var(--space-s);
+    padding-inline: var(--space-m);
+    background-color: var(--color-accent);
+    color: var(--color-accent-text);
+    font-weight: 700;
+    border-radius: var(--radius-s);
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible {
+    inset-block-start: var(--space-s);
+  }
+
+  .form__error:not(:empty)::before {
+    content: "⚠ ";
+    font-weight: 700;
   }
 }

@@ -101,6 +101,7 @@ function createReviewsSection(reviews) {
             badge.className = 'badge badge--platform';
             badge.dataset.platform = review.platform;
             badge.textContent = platformLabel(review.platform);
+            badge.setAttribute('aria-label', `Платформа: ${platformLabel(review.platform)}`);
             meta.append(badge);
         }
         const time = document.createElement('time');
@@ -208,6 +209,7 @@ export function renderDetails(item, container, extraSections = []) {
     platBadge.className = 'badge badge--platform';
     platBadge.dataset.platform = item.platform;
     platBadge.textContent = platformLabel(item.platform);
+    platBadge.setAttribute('aria-label', `Платформа: ${platformLabel(item.platform)}`);
     const dateEl = document.createElement('time');
     dateEl.dateTime = item.releaseDate;
     dateEl.textContent = formatDate(item.releaseDate);

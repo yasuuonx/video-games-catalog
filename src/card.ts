@@ -98,6 +98,10 @@ export function createCard(
   );
   platformBadge.dataset.platform = item.platform;
   platformBadge.textContent = PLATFORM_LABELS[item.platform];
+  platformBadge.setAttribute(
+    'aria-label',
+    `Платформа: ${PLATFORM_LABELS[item.platform]}`,
+  );
 
   const statusBadge = requireElement('[data-field="status"]', HTMLSpanElement, card);
   applyStatus(statusBadge, getStatusInfo(item.isAvailable, item.isCompleted));
@@ -116,6 +120,7 @@ export function createCard(
 
   const detailsLink = requireElement('.card__details-link', HTMLAnchorElement, card);
   detailsLink.href = detailsUrl;
+  detailsLink.setAttribute('aria-label', `Детальніше про ${item.title}`);
 
   const favoriteBtn = requireElement(
     '[data-action="favorite"]',
