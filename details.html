@@ -12,51 +12,13 @@
   <meta property="og:image" content="https://yasuuonx.github.io/video-games-catalog/images/og-cover.webp">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yasuuonx.github.io/video-games-catalog/details.html">
-  <script>
-    try {
-      var t = localStorage.getItem('video-games-catalog:theme:v1');
-      if (t === 'light' || t === 'dark') {
-        document.documentElement.dataset.theme = t;
-      }
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="./css/main.css">
-  <script type="module" src="./js/details-page.js"></script>
+  <!-- include: theme-script.html -->
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/details-page.ts"></script>
 </head>
 <body class="page">
   <a class="skip-link" href="#main-content">Перейти до змісту</a>
-  <header id="top" class="site-header">
-    <p class="site-brand"><strong>Video Games Catalog</strong> - персональний каталог відеоігор</p>
-    <button class="button button--secondary site-header__menu-button" type="button" popovertarget="site-nav">Меню</button>
-    <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
-      <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="./admin.html">Адміністрування</a></li>
-      </ul>
-    </nav>
-    <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 ігор</p>
-    <fieldset id="theme-switcher" class="theme-switcher">
-      <legend class="theme-switcher__legend">Тема оформлення</legend>
-      <label class="theme-switcher__option">
-        <input class="theme-switcher__input" type="radio" name="theme" value="system" checked>
-        Як у системі
-      </label>
-      <label class="theme-switcher__option">
-        <input class="theme-switcher__input" type="radio" name="theme" value="light">
-        Світла
-      </label>
-      <label class="theme-switcher__option">
-        <input class="theme-switcher__input" type="radio" name="theme" value="dark">
-        Темна
-      </label>
-    </fieldset>
-    <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
-      <label class="site-header__search-label" for="header-search">Пошук гри:</label>
-      <input class="form__field site-header__search-input" id="header-search" name="query" type="search" placeholder="Наприклад, Skyrim">
-      <button class="button button--primary site-header__search-button" type="submit">Знайти</button>
-    </form>
-  </header>
+  <!-- include: site-header.html -->
 
   <main id="main-content" class="page-main details-layout">
     <nav class="breadcrumbs details-grid__full" aria-label="Хлібні крихти">
@@ -227,17 +189,6 @@
     </template>
   </main>
 
-  <footer id="contacts" class="site-footer">
-    <nav class="footer-nav" aria-label="Службова навігація">
-      <ul class="footer-nav__list">
-        <li><a class="footer-nav__link" href="./admin.html">Адміністрування</a></li>
-      </ul>
-    </nav>
-    <address class="site-footer__address">
-      Автор: Демченко Станіслав, група ІН 42/1 -
-      <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a>
-    </address>
-    <p class="site-footer__copy"><small>&copy; <time datetime="2026">2026</time> - Video Games Catalog, Клієнтські технології вебпрограмування.</small></p>
-  </footer>
+  <!-- include: site-footer.html -->
 </body>
 </html>

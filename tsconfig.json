@@ -4,14 +4,13 @@
     "lib": ["es2025", "dom", "dom.iterable"],
     "module": "esnext",
     "moduleResolution": "bundler",
-    "rootDir": "src",
-    "outDir": "js",
+    "types": ["vite/client"],
+    "noEmit": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true,
-    "sourceMap": true,
-    "noEmitOnError": true
+    "verbatimModuleSyntax": true
   },
-  "include": ["src"]
+  "include": ["src", "tests"],
+  "exclude": ["tests/node"]
 }

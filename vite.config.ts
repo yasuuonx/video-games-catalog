@@ -1,0 +1,22 @@
+import { resolve } from 'node:path';
+import { defineConfig } from 'vitest/config';
+import { htmlPartials } from './html-partials.js';
+
+export default defineConfig({
+  base: './',
+  plugins: [htmlPartials(resolve(import.meta.dirname, 'partials'))],
+  build: {
+    rolldownOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        details: resolve(import.meta.dirname, 'details.html'),
+        admin: resolve(import.meta.dirname, 'admin.html'),
+        adminEdit: resolve(import.meta.dirname, 'admin-edit.html'),
+        about: resolve(import.meta.dirname, 'about.html'),
+      },
+    },
+  },
+  test: {
+    environment: 'jsdom',
+  },
+});

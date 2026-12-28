@@ -1,0 +1,8 @@
+<script>
+  try {
+    var t = localStorage.getItem('video-games-catalog:theme:v1');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.dataset.theme = t;
+    }
+  } catch {}
+</script>
