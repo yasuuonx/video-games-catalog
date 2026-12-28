@@ -58,7 +58,9 @@ export function renderCatalogState(view, state, query) {
             view.errorBox.hidden = true;
             view.list.hidden = false;
             view.list.removeAttribute('aria-busy');
-            const cards = pageData.data.map((item, index) => createCard(item, view.template, view.baseHref, query.query, index, index < 2));
+            const favorites = view.getFavorites?.() ?? new Set();
+            const statuses = view.getStatuses?.() ?? {};
+            const cards = pageData.data.map((item, index) => createCard(item, view.template, view.baseHref, query.query, index, index < 2, favorites.has(item.id), statuses[item.id]));
             view.list.replaceChildren(...cards);
             renderStats(pageData.data, view.stats, view.categoryLabels, view.platformLabels);
             const countText = `Знайдено ${pageData.total} ${pluralize(pageData.total, GAME_FORMS)}`;
@@ -67,7 +69,7 @@ export function renderCatalogState(view, state, query) {
                     ? `${countText} (сторінка ${pageData.page} із ${pageData.pages})`
                     : countText;
             renderPagination(view.pagination, pageData.page, pageData.pages, query, view.getSearch());
-            updateFavoritesCounter(view.list, view.favoritesCounter);
+            updateFavoritesCounter(view.list, view.favoritesCounter, view.getFavorites?.());
             break;
         }
         case 'empty': {
@@ -82,7 +84,7 @@ export function renderCatalogState(view, state, query) {
             view.emptyBox.hidden = false;
             view.status.textContent = message;
             renderStats([], view.stats, view.categoryLabels, view.platformLabels);
-            updateFavoritesCounter(view.list, view.favoritesCounter);
+            updateFavoritesCounter(view.list, view.favoritesCounter, view.getFavorites?.());
             break;
         }
         case 'error': {
@@ -97,7 +99,7 @@ export function renderCatalogState(view, state, query) {
             view.errorBox.hidden = false;
             view.status.textContent = '';
             view.stats.replaceChildren();
-            updateFavoritesCounter(view.list, view.favoritesCounter);
+            updateFavoritesCounter(view.list, view.favoritesCounter, view.getFavorites?.());
             break;
         }
         default: {

@@ -49,6 +49,13 @@
     </div>
 
     <div id="details-actions" class="details-actions details-grid__full" hidden>
+      <button id="details-favorite-btn" class="button button--secondary" type="button" aria-pressed="false">У вибране</button>
+      <label class="details-actions__status-label" for="details-status-select">Особистий статус:</label>
+      <select id="details-status-select" class="form__field details-actions__status-select" name="userStatus">
+        <option value="playing">Граю</option>
+        <option value="completed">Пройдено</option>
+        <option value="postponed">Відкладено</option>
+      </select>
       <a id="edit-game-link" class="button button--secondary" href="./admin-edit.html">Редагувати позицію</a>
       <button id="delete-game-btn" class="button button--danger" type="button">Видалити позицію</button>
     </div>

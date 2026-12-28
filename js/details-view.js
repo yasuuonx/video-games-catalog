@@ -1,4 +1,4 @@
-import { createCard } from './card.js';
+import { applyStatus, createCard, getStatusInfo, resolveGameStatus, } from './card.js';
 import { categoryLabel, formatDate, formatHours, formatPrice, platformLabel, } from './format.js';
 import { buildVariantImagePath, buildVariantSrcset, DETAILS_SQUARE_SIZES, DETAILS_WIDE_SIZES, SQUARE_IMAGE_WIDTHS, WIDE_IMAGE_WIDTHS, } from './images.js';
 import { setTransitionName } from './motion.js';
@@ -121,7 +121,7 @@ function createReviewsSection(reviews) {
     section.append(list);
     return section;
 }
-function createRelatedSection(related, template, baseHref) {
+function createRelatedSection(related, template, baseHref, favorites, statuses) {
     const section = document.createElement('section');
     section.id = 'related-games';
     section.className = 'page-section details-grid__full';
@@ -140,12 +140,12 @@ function createRelatedSection(related, template, baseHref) {
     const list = document.createElement('ul');
     list.className = 'catalog-list';
     for (const [index, game] of related.entries()) {
-        list.append(createCard(game, template, baseHref, '', index, false));
+        list.append(createCard(game, template, baseHref, '', index, false, favorites.has(game.id), statuses[game.id]));
     }
     section.append(list);
     return section;
 }
-export function renderDetails(item, container, extraSections = []) {
+export function renderDetails(item, container, extraSections = [], savedStatus) {
     const heading = document.createElement('h1');
     heading.className = 'details-grid__full';
     heading.textContent = item.title;
@@ -226,18 +226,8 @@ export function renderDetails(item, container, extraSections = []) {
     hoursEl.textContent = formatHours(item.playtimeHours);
     const statusBadge = document.createElement('span');
     statusBadge.className = 'badge';
-    if (!item.isAvailable) {
-        statusBadge.dataset.status = 'unavailable';
-        statusBadge.textContent = 'Недоступно';
-    }
-    else if (item.isCompleted) {
-        statusBadge.dataset.status = 'completed';
-        statusBadge.textContent = 'Пройдено';
-    }
-    else {
-        statusBadge.dataset.status = 'in-progress';
-        statusBadge.textContent = 'У процесі';
-    }
+    statusBadge.dataset.detailsStatus = 'true';
+    applyStatus(statusBadge, getStatusInfo(item.isAvailable, resolveGameStatus(item, savedStatus)));
     dl.append(createCharacteristicRow('Код у каталозі', document.createTextNode(item.gameCode)), createCharacteristicRow('Жанр (категорія)', catBadge), createCharacteristicRow('Платформа', platBadge), createCharacteristicRow('Дата виходу', dateEl), createCharacteristicRow('Ціна', priceEl), createCharacteristicRow('Час проходження', hoursEl), createCharacteristicRow('Статус', statusBadge), createCharacteristicRow('Розробник', document.createTextNode(item.developer)));
     charSection.append(charHeading, dl);
     const overviewSection = document.createElement('section');
@@ -303,9 +293,11 @@ export function renderDetailsState(view, state) {
         case 'success': {
             view.errorBox.hidden = true;
             view.container.hidden = false;
+            const favorites = view.getFavorites?.() ?? new Set();
+            const statuses = view.getStatuses?.() ?? {};
             const reviewsSection = createReviewsSection(state.data.reviews);
-            const relatedSection = createRelatedSection(state.data.related, view.template, view.baseHref);
-            renderDetails(state.data.item, view.container, [reviewsSection]);
+            const relatedSection = createRelatedSection(state.data.related, view.template, view.baseHref, favorites, statuses);
+            renderDetails(state.data.item, view.container, [reviewsSection], statuses[state.data.item.id]);
             view.relatedContainer.replaceChildren(relatedSection);
             view.relatedContainer.hidden = false;
             const editUrl = new URL('./admin-edit.html', view.baseHref);

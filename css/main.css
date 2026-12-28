@@ -2314,6 +2314,40 @@
     font-weight: 700;
   }
 
+  .badge[data-status="playing"]::before {
+    content: "▶ ";
+    font-weight: 700;
+  }
+
+  .badge[data-status="postponed"] {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text);
+    border: 1px dashed var(--color-border-strong);
+  }
+
+  .badge[data-status="postponed"]::before {
+    content: "⏸ ";
+    font-weight: 700;
+  }
+
+  .card:has([data-status="playing"]) {
+    border-inline-start: 6px solid var(--color-border);
+  }
+
+  .card:has([data-status="postponed"]) {
+    border-inline-start: 6px dashed var(--color-text-muted);
+  }
+
+  .details-actions__status-label {
+    font-weight: 600;
+    align-self: center;
+  }
+
+  .details-actions__status-select {
+    inline-size: auto;
+    min-inline-size: 9rem;
+  }
+
   .card__action-btn[aria-expanded="true"] {
     font-weight: 700;
   }

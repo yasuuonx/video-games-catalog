@@ -4,32 +4,38 @@ import { buildDetailsUrl, formatDate, formatHours, formatPrice, } from './format
 import { createHighlightedText } from './highlight.js';
 import { buildImagePath, buildSrcset, CARD_SIZES, IMAGE_WIDTHS, } from './images.js';
 import { setTransitionName } from './motion.js';
-export function getStatusInfo(isAvailable, isCompleted) {
+import { GAME_STATUS_LABELS } from './storage.js';
+export function resolveGameStatus(item, savedStatus) {
+    if (savedStatus !== undefined) {
+        return savedStatus;
+    }
+    return item.isCompleted ? 'completed' : 'playing';
+}
+export function getStatusInfo(isAvailable, status) {
     if (!isAvailable) {
         return { code: 'unavailable', label: 'Недоступно' };
     }
-    if (isCompleted) {
-        return { code: 'completed', label: 'Пройдено' };
-    }
-    return { code: 'in-progress', label: 'У процесі' };
+    return { code: status, label: GAME_STATUS_LABELS[status] };
 }
-export function getCompletedButtonText(isCompleted) {
-    return isCompleted ? 'Пройдено' : 'У процесі';
+export function getStatusButtonText(status) {
+    return `Статус: ${GAME_STATUS_LABELS[status]}`;
 }
 export function applyStatus(badge, status) {
     badge.dataset.status = status.code;
     badge.textContent = status.label;
 }
-export function createCard(item, template, baseHref, query = '', index = 0, priority = false) {
+export function createCard(item, template, baseHref, query = '', index = 0, priority = false, isFavorite = false, savedStatus) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
     listItem.style.setProperty('--index', String(Math.min(index, 8)));
     const card = requireElement('.card', HTMLElement, listItem);
     const detailsUrl = buildDetailsUrl(item.id, baseHref);
     const descriptionId = `description-${item.id}`;
+    const effectiveStatus = resolveGameStatus(item, savedStatus);
     card.dataset.id = item.id;
     card.dataset.available = String(item.isAvailable);
-    card.dataset.completed = String(item.isCompleted);
+    card.dataset.completed = String(effectiveStatus === 'completed');
+    card.dataset.userStatus = effectiveStatus;
     const titleLink = requireElement('.card__title-link', HTMLAnchorElement, card);
     titleLink.href = detailsUrl;
     titleLink.replaceChildren(...createHighlightedText(item.title, query));
@@ -61,7 +67,7 @@ export function createCard(item, template, baseHref, query = '', index = 0, prio
     platformBadge.textContent = PLATFORM_LABELS[item.platform];
     platformBadge.setAttribute('aria-label', `Платформа: ${PLATFORM_LABELS[item.platform]}`);
     const statusBadge = requireElement('[data-field="status"]', HTMLSpanElement, card);
-    applyStatus(statusBadge, getStatusInfo(item.isAvailable, item.isCompleted));
+    applyStatus(statusBadge, getStatusInfo(item.isAvailable, effectiveStatus));
     const priceEl = requireElement('[data-field="price"]', HTMLDataElement, card);
     priceEl.value = item.price === null ? '' : String(item.price);
     priceEl.textContent = formatPrice(item.price);
@@ -75,15 +81,17 @@ export function createCard(item, template, baseHref, query = '', index = 0, prio
     detailsLink.href = detailsUrl;
     detailsLink.setAttribute('aria-label', `Детальніше про ${item.title}`);
     const favoriteBtn = requireElement('[data-action="favorite"]', HTMLButtonElement, card);
-    favoriteBtn.setAttribute('aria-pressed', 'false');
-    favoriteBtn.textContent = 'У вибране';
+    favoriteBtn.setAttribute('aria-pressed', String(isFavorite));
+    favoriteBtn.textContent = isFavorite ? 'У вибраному' : 'У вибране';
     const descBtn = requireElement('[data-action="toggle-description"]', HTMLButtonElement, card);
     descBtn.setAttribute('aria-expanded', 'false');
     descBtn.setAttribute('aria-controls', descriptionId);
     descBtn.textContent = 'Показати опис';
     const completedBtn = requireElement('[data-action="mark-completed"]', HTMLButtonElement, card);
-    completedBtn.setAttribute('aria-pressed', String(item.isCompleted));
-    completedBtn.textContent = getCompletedButtonText(item.isCompleted);
+    completedBtn.dataset.gameStatus = effectiveStatus;
+    completedBtn.setAttribute('aria-pressed', String(effectiveStatus === 'completed'));
+    completedBtn.setAttribute('aria-label', `Статус гри ${item.title}: ${GAME_STATUS_LABELS[effectiveStatus]}. Натисніть, щоб змінити`);
+    completedBtn.textContent = getStatusButtonText(effectiveStatus);
     return listItem;
 }
 //# sourceMappingURL=card.js.map

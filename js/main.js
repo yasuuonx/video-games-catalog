@@ -1,4 +1,4 @@
-import { handleCatalogClick, isResetFiltersClick } from './actions.js';
+import { handleCatalogClick, isResetFiltersClick, syncCardsFromStorage, updateFavoritesCounter, } from './actions.js';
 import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import { loadCatalog } from './catalog.js';
 import { readDataSource } from './config.js';
@@ -11,6 +11,7 @@ import { isQueryField } from './filters.js';
 import { createLatestRequest } from './latest-request.js';
 import { showPageNotice } from './notice.js';
 import { readLinkTarget } from './pagination-view.js';
+import { FAVORITES_KEY, GAME_STATUSES_KEY, loadFavorites, loadGameStatuses, } from './storage.js';
 import { DEFAULT_QUERY } from './types/catalog-query.js';
 const catalogNotice = requireElement('#catalog-notice', HTMLParagraphElement);
 const catalogHeading = requireElement('#catalog-heading', HTMLHeadingElement);
@@ -28,6 +29,26 @@ const errorMessage = requireElement('#catalog-error-message', HTMLParagraphEleme
 const retryButton = requireElement('#catalog-retry-btn', HTMLButtonElement);
 const paginationNav = requireElement('#pagination', HTMLElement);
 const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
+let favorites = loadFavorites(window.localStorage);
+let gameStatuses = loadGameStatuses(window.localStorage);
+function showStorageWarning() {
+    catalogNotice.textContent =
+        'Не вдалося зберегти налаштування у сховищі браузера. Зміни діятимуть до перезавантаження сторінки.';
+    catalogNotice.hidden = false;
+}
+const userStateStore = {
+    storage: window.localStorage,
+    getFavorites: () => favorites,
+    setFavorites(next) {
+        favorites = next;
+    },
+    getStatuses: () => gameStatuses,
+    setStatuses(next) {
+        gameStatuses = next;
+    },
+    onStorageError: showStorageWarning,
+};
+updateFavoritesCounter(gamesList, favoritesCounter, favorites);
 const view = {
     heading: catalogHeading,
     list: gamesList,
@@ -43,6 +64,8 @@ const view = {
     pagination: paginationNav,
     baseHref: window.location.href,
     getSearch: () => window.location.search,
+    getFavorites: () => favorites,
+    getStatuses: () => gameStatuses,
     categoryLabels: CATEGORY_LABELS,
     platformLabels: PLATFORM_LABELS,
 };
@@ -145,7 +168,18 @@ gamesList.addEventListener('click', (event) => {
         filterForm.reset();
         return;
     }
-    handleCatalogClick(event, gamesList, favoritesCounter);
+    handleCatalogClick(event, gamesList, favoritesCounter, userStateStore);
+});
+window.addEventListener('storage', (event) => {
+    if (event.key !== null &&
+        event.key !== FAVORITES_KEY &&
+        event.key !== GAME_STATUSES_KEY) {
+        return;
+    }
+    favorites = loadFavorites(window.localStorage);
+    gameStatuses = loadGameStatuses(window.localStorage);
+    updateFavoritesCounter(gamesList, favoritesCounter, favorites);
+    syncCardsFromStorage(gamesList, favorites, gameStatuses);
 });
 requestCatalog('replace');
 //# sourceMappingURL=main.js.map

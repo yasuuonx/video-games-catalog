@@ -4,6 +4,7 @@ import { GAME_FORMS, pluralize } from './format.js';
 import type { LoadState } from './load-state.js';
 import { renderPagination } from './pagination-view.js';
 import { renderStats } from './stats.js';
+import type { GameUserStatus } from './storage.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { Category, Platform, VideoGame } from './types/game.js';
 
@@ -24,6 +25,8 @@ export interface CatalogView {
   pagination: HTMLElement;
   baseHref: string;
   getSearch: () => string;
+  getFavorites?: () => ReadonlySet<string>;
+  getStatuses?: () => Readonly<Record<string, GameUserStatus>>;
   categoryLabels: Readonly<Record<Category, string>>;
   platformLabels: Readonly<Record<Platform, string>>;
 }
@@ -109,6 +112,8 @@ export function renderCatalogState(
       view.list.hidden = false;
       view.list.removeAttribute('aria-busy');
 
+      const favorites = view.getFavorites?.() ?? new Set<string>();
+      const statuses = view.getStatuses?.() ?? {};
       const cards = pageData.data.map((item, index) =>
         createCard(
           item,
@@ -117,6 +122,8 @@ export function renderCatalogState(
           query.query,
           index,
           index < 2,
+          favorites.has(item.id),
+          statuses[item.id],
         ),
       );
       view.list.replaceChildren(...cards);
@@ -142,7 +149,11 @@ export function renderCatalogState(
         query,
         view.getSearch(),
       );
-      updateFavoritesCounter(view.list, view.favoritesCounter);
+      updateFavoritesCounter(
+        view.list,
+        view.favoritesCounter,
+        view.getFavorites?.(),
+      );
       break;
     }
 
@@ -160,7 +171,11 @@ export function renderCatalogState(
       view.status.textContent = message;
 
       renderStats([], view.stats, view.categoryLabels, view.platformLabels);
-      updateFavoritesCounter(view.list, view.favoritesCounter);
+      updateFavoritesCounter(
+        view.list,
+        view.favoritesCounter,
+        view.getFavorites?.(),
+      );
       break;
     }
 
@@ -178,7 +193,11 @@ export function renderCatalogState(
       view.status.textContent = '';
 
       view.stats.replaceChildren();
-      updateFavoritesCounter(view.list, view.favoritesCounter);
+      updateFavoritesCounter(
+        view.list,
+        view.favoritesCounter,
+        view.getFavorites?.(),
+      );
       break;
     }
 

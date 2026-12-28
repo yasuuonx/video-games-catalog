@@ -14,30 +14,38 @@ import {
   IMAGE_WIDTHS,
 } from './images.js';
 import { setTransitionName } from './motion.js';
+import { GAME_STATUS_LABELS, type GameUserStatus } from './storage.js';
 import type { VideoGame } from './types/game.js';
 
-export type StatusCode = 'unavailable' | 'completed' | 'in-progress';
+export type StatusCode = 'unavailable' | GameUserStatus;
 
 export interface StatusInfo {
   code: StatusCode;
   label: string;
 }
 
+export function resolveGameStatus(
+  item: Pick<VideoGame, 'isCompleted'>,
+  savedStatus?: GameUserStatus,
+): GameUserStatus {
+  if (savedStatus !== undefined) {
+    return savedStatus;
+  }
+  return item.isCompleted ? 'completed' : 'playing';
+}
+
 export function getStatusInfo(
   isAvailable: boolean,
-  isCompleted: boolean,
+  status: GameUserStatus,
 ): StatusInfo {
   if (!isAvailable) {
     return { code: 'unavailable', label: 'Недоступно' };
   }
-  if (isCompleted) {
-    return { code: 'completed', label: 'Пройдено' };
-  }
-  return { code: 'in-progress', label: 'У процесі' };
+  return { code: status, label: GAME_STATUS_LABELS[status] };
 }
 
-export function getCompletedButtonText(isCompleted: boolean): string {
-  return isCompleted ? 'Пройдено' : 'У процесі';
+export function getStatusButtonText(status: GameUserStatus): string {
+  return `Статус: ${GAME_STATUS_LABELS[status]}`;
 }
 
 export function applyStatus(badge: HTMLElement, status: StatusInfo): void {
@@ -52,6 +60,8 @@ export function createCard(
   query = '',
   index = 0,
   priority = false,
+  isFavorite = false,
+  savedStatus?: GameUserStatus,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
@@ -60,10 +70,12 @@ export function createCard(
 
   const detailsUrl = buildDetailsUrl(item.id, baseHref);
   const descriptionId = `description-${item.id}`;
+  const effectiveStatus = resolveGameStatus(item, savedStatus);
 
   card.dataset.id = item.id;
   card.dataset.available = String(item.isAvailable);
-  card.dataset.completed = String(item.isCompleted);
+  card.dataset.completed = String(effectiveStatus === 'completed');
+  card.dataset.userStatus = effectiveStatus;
 
   const titleLink = requireElement('.card__title-link', HTMLAnchorElement, card);
   titleLink.href = detailsUrl;
@@ -115,7 +127,7 @@ export function createCard(
   );
 
   const statusBadge = requireElement('[data-field="status"]', HTMLSpanElement, card);
-  applyStatus(statusBadge, getStatusInfo(item.isAvailable, item.isCompleted));
+  applyStatus(statusBadge, getStatusInfo(item.isAvailable, effectiveStatus));
 
   const priceEl = requireElement('[data-field="price"]', HTMLDataElement, card);
   priceEl.value = item.price === null ? '' : String(item.price);
@@ -138,8 +150,8 @@ export function createCard(
     HTMLButtonElement,
     card,
   );
-  favoriteBtn.setAttribute('aria-pressed', 'false');
-  favoriteBtn.textContent = 'У вибране';
+  favoriteBtn.setAttribute('aria-pressed', String(isFavorite));
+  favoriteBtn.textContent = isFavorite ? 'У вибраному' : 'У вибране';
 
   const descBtn = requireElement(
     '[data-action="toggle-description"]',
@@ -155,8 +167,16 @@ export function createCard(
     HTMLButtonElement,
     card,
   );
-  completedBtn.setAttribute('aria-pressed', String(item.isCompleted));
-  completedBtn.textContent = getCompletedButtonText(item.isCompleted);
+  completedBtn.dataset.gameStatus = effectiveStatus;
+  completedBtn.setAttribute(
+    'aria-pressed',
+    String(effectiveStatus === 'completed'),
+  );
+  completedBtn.setAttribute(
+    'aria-label',
+    `Статус гри ${item.title}: ${GAME_STATUS_LABELS[effectiveStatus]}. Натисніть, щоб змінити`,
+  );
+  completedBtn.textContent = getStatusButtonText(effectiveStatus);
 
   return listItem;
 }
