@@ -1,6 +1,7 @@
 import { createCard } from './card.js';
 import { categoryLabel, formatDate, formatHours, formatPrice, platformLabel, } from './format.js';
 import { buildVariantImagePath, buildVariantSrcset, DETAILS_SQUARE_SIZES, DETAILS_WIDE_SIZES, SQUARE_IMAGE_WIDTHS, WIDE_IMAGE_WIDTHS, } from './images.js';
+import { setTransitionName } from './motion.js';
 import { updateGameJsonLd, updatePageMeta } from './seo.js';
 const TOC_LINKS = [
     ['#characteristics', 'Основні характеристики'],
@@ -188,6 +189,7 @@ export function renderDetails(item, container, extraSections = []) {
     img.width = 480;
     img.height = 480;
     img.setAttribute('fetchpriority', 'high');
+    setTransitionName(img, item.id);
     picture.append(wideSource, squareSource, img);
     const figcaption = document.createElement('figcaption');
     figcaption.className = 'game-hero__caption';

@@ -3,6 +3,7 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl, formatDate, formatHours, formatPrice, } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { buildImagePath, buildSrcset, CARD_SIZES, IMAGE_WIDTHS, } from './images.js';
+import { setTransitionName } from './motion.js';
 export function getStatusInfo(isAvailable, isCompleted) {
     if (!isAvailable) {
         return { code: 'unavailable', label: 'Недоступно' };
@@ -47,6 +48,7 @@ export function createCard(item, template, baseHref, query = '', index = 0, prio
     }
     image.src = buildImagePath(item.id, 640);
     image.alt = item.imageAlt;
+    setTransitionName(image, item.id);
     const description = requireElement('.card__description', HTMLParagraphElement, card);
     description.id = descriptionId;
     description.textContent = item.description;

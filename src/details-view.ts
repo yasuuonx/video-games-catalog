@@ -15,6 +15,7 @@ import {
   SQUARE_IMAGE_WIDTHS,
   WIDE_IMAGE_WIDTHS,
 } from './images.js';
+import { setTransitionName } from './motion.js';
 import { updateGameJsonLd, updatePageMeta } from './seo.js';
 import type { Requirement, VideoGame } from './types/game.js';
 import type { Review } from './types/review.js';
@@ -286,6 +287,7 @@ export function renderDetails(
   img.width = 480;
   img.height = 480;
   img.setAttribute('fetchpriority', 'high');
+  setTransitionName(img, item.id);
 
   picture.append(wideSource, squareSource, img);
 

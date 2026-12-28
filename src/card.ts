@@ -13,6 +13,7 @@ import {
   CARD_SIZES,
   IMAGE_WIDTHS,
 } from './images.js';
+import { setTransitionName } from './motion.js';
 import type { VideoGame } from './types/game.js';
 
 export type StatusCode = 'unavailable' | 'completed' | 'in-progress';
@@ -82,6 +83,7 @@ export function createCard(
   }
   image.src = buildImagePath(item.id, 640);
   image.alt = item.imageAlt;
+  setTransitionName(image, item.id);
 
   const description = requireElement(
     '.card__description',

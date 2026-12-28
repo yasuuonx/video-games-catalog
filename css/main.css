@@ -1,5 +1,9 @@
 @layer reset, base, components, utilities;
 
+@view-transition {
+  navigation: auto;
+}
+
 /* ==================================================
    Точки перелому за вмістом (mobile first, rem):
    - Базові стилі (< 40rem): одностовпцевий макет, навігація через popover,
