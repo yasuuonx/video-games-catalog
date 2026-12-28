@@ -287,7 +287,7 @@ export function renderDetailsState(view, state) {
             view.reviewSection.hidden = true;
             view.breadcrumb.textContent = 'Завантаження…';
             const box = document.createElement('section');
-            box.className = 'details-state details-grid__full';
+            box.className = 'details-state details-state--loading details-grid__full';
             box.setAttribute('role', 'status');
             const heading = document.createElement('h1');
             heading.className = 'details-state__title';

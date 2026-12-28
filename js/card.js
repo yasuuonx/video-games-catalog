@@ -19,7 +19,7 @@ export function applyStatus(badge, status) {
     badge.dataset.status = status.code;
     badge.textContent = status.label;
 }
-export function createCard(item, template, baseHref, query = '') {
+export function createCard(item, template, baseHref, query = '', priority = false) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
     const card = requireElement('.card', HTMLElement, listItem);
@@ -36,7 +36,14 @@ export function createCard(item, template, baseHref, query = '') {
     image.sizes = CARD_SIZES;
     image.width = 640;
     image.height = 480;
-    image.loading = 'lazy';
+    if (priority) {
+        image.loading = 'eager';
+        image.setAttribute('fetchpriority', 'high');
+    }
+    else {
+        image.loading = 'lazy';
+        image.removeAttribute('fetchpriority');
+    }
     image.src = buildImagePath(item.id, 640);
     image.alt = item.imageAlt;
     const description = requireElement('.card__description', HTMLParagraphElement, card);

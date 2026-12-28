@@ -49,6 +49,7 @@ export function createCard(
   template: HTMLTemplateElement,
   baseHref: string,
   query = '',
+  priority = false,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
@@ -70,7 +71,13 @@ export function createCard(
   image.sizes = CARD_SIZES;
   image.width = 640;
   image.height = 480;
-  image.loading = 'lazy';
+  if (priority) {
+    image.loading = 'eager';
+    image.setAttribute('fetchpriority', 'high');
+  } else {
+    image.loading = 'lazy';
+    image.removeAttribute('fetchpriority');
+  }
   image.src = buildImagePath(item.id, 640);
   image.alt = item.imageAlt;
 
