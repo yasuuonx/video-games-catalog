@@ -11,7 +11,7 @@ export function readPartial(directory: string, name: string): string {
 export function markCurrentPage(html: string, page: string): string {
   const escaped = page.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const navLinkPattern = new RegExp(
-    `(<a\\b[^>]*class="site-nav__link"[^>]*\\bhref="${escaped}")(?![^>]*\\baria-current=)`,
+    `(<a\\b[^>]*class="site-nav__link"[^>]*\\bhref="(?:[^"]*/)?${escaped}")(?![^>]*\\baria-current=)`,
   );
   return html.replace(navLinkPattern, '$1 aria-current="page"');
 }
