@@ -5,9 +5,13 @@ import { createService } from './create-service.js';
 import { openDetails, readItemId, removeItem, } from './details.js';
 import { requireElement } from './dom.js';
 import { attachFeedbackForm } from './feedback.js';
+import { formatFavoritesCount } from './format.js';
 import { createLatestRequest } from './latest-request.js';
 import { showPageNotice } from './notice.js';
 import { FAVORITES_KEY, GAME_STATUSES_KEY, isGameStatus, loadFavorites, loadGameStatuses, saveFavorites, saveGameStatuses, setGameStatus, toggleFavorite, } from './storage.js';
+import { initFavoritesBadge, initThemeSwitcher } from './theme.js';
+const themeSwitcher = requireElement('#theme-switcher', HTMLFieldSetElement);
+const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
 const relatedContainer = requireElement('#details-related', HTMLElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
@@ -33,6 +37,8 @@ let favorites = loadFavorites(window.localStorage);
 let gameStatuses = loadGameStatuses(window.localStorage);
 const nextSignal = createLatestRequest();
 const requestedId = readItemId(window.location.search);
+initThemeSwitcher(themeSwitcher, window.localStorage, showStorageWarning);
+initFavoritesBadge(favoritesCounter, window.localStorage);
 function showStorageWarning() {
     noticeBox.textContent =
         'Не вдалося зберегти налаштування у сховищі браузера. Зміни діятимуть до перезавантаження сторінки.';
@@ -93,6 +99,7 @@ favoriteButton.addEventListener('click', () => {
     }
     favorites = toggleFavorite(favorites, loadedGame.id);
     syncDetailsControls();
+    favoritesCounter.textContent = formatFavoritesCount(favorites.size);
     if (!saveFavorites(window.localStorage, favorites)) {
         showStorageWarning();
     }

@@ -9,7 +9,10 @@ import { attachFormValidation, clearErrorSummary, getRules, renderErrorSummary, 
 import { diffItem, isEmptyPatch } from './item-diff.js';
 import { describeError } from './load-state.js';
 import { DEFAULT_RETRY_ATTEMPTS, DEFAULT_RETRY_BASE_DELAY_MS, retry, } from './retry.js';
+import { initFavoritesBadge, initThemeSwitcher } from './theme.js';
 import { validatePlatformsRequired } from './validators.js';
+const themeSwitcher = requireElement('#theme-switcher', HTMLFieldSetElement);
+const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
 const editSection = requireElement('#edit-game', HTMLElement);
 const editHeading = requireElement('#edit-page-title', HTMLHeadingElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
@@ -170,6 +173,10 @@ attachFormValidation(editForm, summaryEl, {
 });
 loadRetryButton.addEventListener('click', () => {
     void loadGameForEdit();
+    initThemeSwitcher(themeSwitcher);
+    initFavoritesBadge(favoritesCounter);
 });
 void loadGameForEdit();
+initThemeSwitcher(themeSwitcher);
+initFavoritesBadge(favoritesCounter);
 //# sourceMappingURL=edit-page.js.map

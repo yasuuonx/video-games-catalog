@@ -24,8 +24,10 @@ import {
   loadGameStatuses,
   type GameUserStatus,
 } from './storage.js';
+import { initThemeSwitcher } from './theme.js';
 import { DEFAULT_QUERY, type CatalogQuery } from './types/catalog-query.js';
 
+const themeSwitcher = requireElement('#theme-switcher', HTMLFieldSetElement);
 const catalogNotice = requireElement('#catalog-notice', HTMLParagraphElement);
 const catalogHeading = requireElement('#catalog-heading', HTMLHeadingElement);
 const gamesList = requireElement('#games-list', HTMLUListElement);
@@ -72,6 +74,7 @@ const userStateStore: UserStateStore = {
 };
 
 updateFavoritesCounter(gamesList, favoritesCounter, favorites);
+initThemeSwitcher(themeSwitcher, window.localStorage, showStorageWarning);
 
 const view: CatalogView = {
   heading: catalogHeading,
@@ -229,6 +232,7 @@ window.addEventListener('storage', (event) => {
   favorites = loadFavorites(window.localStorage);
   gameStatuses = loadGameStatuses(window.localStorage);
   updateFavoritesCounter(gamesList, favoritesCounter, favorites);
+initThemeSwitcher(themeSwitcher, window.localStorage, showStorageWarning);
   syncCardsFromStorage(gamesList, favorites, gameStatuses);
 });
 

@@ -101,6 +101,14 @@
     --stagger-step: 40ms;
   }
 
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :root {
       --duration-fast: 0ms;
@@ -2346,6 +2354,71 @@
   .details-actions__status-select {
     inline-size: auto;
     min-inline-size: 9rem;
+  }
+
+  /* 19.1. Перемикач теми у шапці */
+  .theme-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0.2rem var(--space-s);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    min-inline-size: 0;
+  }
+
+  .theme-switcher__legend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .theme-switcher__option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-block: 0.2rem;
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-switcher__option:has(:checked) {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text);
+    border-color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .theme-switcher__option:has(:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .theme-switcher__input {
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+
+  @media (pointer: coarse) {
+    .theme-switcher__option {
+      min-block-size: 2.75rem;
+    }
   }
 
   .card__action-btn[aria-expanded="true"] {

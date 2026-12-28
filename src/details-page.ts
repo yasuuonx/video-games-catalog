@@ -15,6 +15,7 @@ import {
 } from './details.js';
 import { requireElement } from './dom.js';
 import { attachFeedbackForm } from './feedback.js';
+import { formatFavoritesCount } from './format.js';
 import { createLatestRequest } from './latest-request.js';
 import { showPageNotice } from './notice.js';
 import {
@@ -29,8 +30,14 @@ import {
   toggleFavorite,
   type GameUserStatus,
 } from './storage.js';
+import { initFavoritesBadge, initThemeSwitcher } from './theme.js';
 import type { VideoGame } from './types/game.js';
 
+const themeSwitcher = requireElement('#theme-switcher', HTMLFieldSetElement);
+const favoritesCounter = requireElement(
+  '#favorites-counter',
+  HTMLParagraphElement,
+);
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
 const relatedContainer = requireElement('#details-related', HTMLElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
@@ -73,6 +80,9 @@ let gameStatuses: Record<string, GameUserStatus> = loadGameStatuses(
 
 const nextSignal = createLatestRequest();
 const requestedId = readItemId(window.location.search);
+
+initThemeSwitcher(themeSwitcher, window.localStorage, showStorageWarning);
+initFavoritesBadge(favoritesCounter, window.localStorage);
 
 function showStorageWarning(): void {
   noticeBox.textContent =
@@ -143,6 +153,7 @@ favoriteButton.addEventListener('click', () => {
   }
   favorites = toggleFavorite(favorites, loadedGame.id);
   syncDetailsControls();
+  favoritesCounter.textContent = formatFavoritesCount(favorites.size);
   if (!saveFavorites(window.localStorage, favorites)) {
     showStorageWarning();
   }

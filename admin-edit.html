@@ -7,6 +7,14 @@
   <meta name="description" content="Динамічна форма редагування запису гри у навчальній панелі адміністрування.">
   <link rel="canonical" href="https://yasuuonx.github.io/video-games-catalog/admin-edit.html">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var t = localStorage.getItem('video-games-catalog:theme:v1');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.dataset.theme = t;
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="./css/main.css">
   <script type="module" src="./js/edit-page.js"></script>
 </head>
@@ -22,6 +30,22 @@
         <li class="site-nav__item"><a class="site-nav__link" href="./admin.html">Адміністрування</a></li>
       </ul>
     </nav>
+    <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 ігор</p>
+    <fieldset id="theme-switcher" class="theme-switcher">
+      <legend class="theme-switcher__legend">Тема оформлення</legend>
+      <label class="theme-switcher__option">
+        <input class="theme-switcher__input" type="radio" name="theme" value="system" checked>
+        Як у системі
+      </label>
+      <label class="theme-switcher__option">
+        <input class="theme-switcher__input" type="radio" name="theme" value="light">
+        Світла
+      </label>
+      <label class="theme-switcher__option">
+        <input class="theme-switcher__input" type="radio" name="theme" value="dark">
+        Темна
+      </label>
+    </fieldset>
     <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
       <label class="site-header__search-label" for="header-search">Пошук гри:</label>
       <input class="form__field site-header__search-input" id="header-search" name="query" type="search" placeholder="Наприклад, Skyrim">

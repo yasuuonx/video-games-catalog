@@ -24,10 +24,16 @@ import {
   DEFAULT_RETRY_BASE_DELAY_MS,
   retry,
 } from './retry.js';
+import { initFavoritesBadge, initThemeSwitcher } from './theme.js';
 import type { VideoGame } from './types/game.js';
 import type { ValidationContext } from './types/validation.js';
 import { validatePlatformsRequired } from './validators.js';
 
+const themeSwitcher = requireElement('#theme-switcher', HTMLFieldSetElement);
+const favoritesCounter = requireElement(
+  '#favorites-counter',
+  HTMLParagraphElement,
+);
 const editSection = requireElement('#edit-game', HTMLElement);
 const editHeading = requireElement('#edit-page-title', HTMLHeadingElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
@@ -231,6 +237,10 @@ attachFormValidation<ValidationContext>(editForm, summaryEl, {
 
 loadRetryButton.addEventListener('click', () => {
   void loadGameForEdit();
+initThemeSwitcher(themeSwitcher);
+initFavoritesBadge(favoritesCounter);
 });
 
 void loadGameForEdit();
+initThemeSwitcher(themeSwitcher);
+initFavoritesBadge(favoritesCounter);

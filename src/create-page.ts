@@ -21,10 +21,16 @@ import {
   DEFAULT_RETRY_BASE_DELAY_MS,
   retry,
 } from './retry.js';
+import { initFavoritesBadge, initThemeSwitcher } from './theme.js';
 import type { VideoGame } from './types/game.js';
 import type { ValidationContext } from './types/validation.js';
 import { validatePlatformsRequired } from './validators.js';
 
+const themeSwitcher = requireElement('#theme-switcher', HTMLFieldSetElement);
+const favoritesCounter = requireElement(
+  '#favorites-counter',
+  HTMLParagraphElement,
+);
 const addForm = requireElement('#add-game-form', HTMLFormElement);
 const summaryEl = requireElement('#add-form-errors', HTMLDivElement);
 const statusEl = requireElement('#add-form-status', HTMLParagraphElement);
@@ -138,3 +144,5 @@ attachFormValidation<ValidationContext>(addForm, summaryEl, {
 });
 
 void loadExistingItems();
+initThemeSwitcher(themeSwitcher);
+initFavoritesBadge(favoritesCounter);
