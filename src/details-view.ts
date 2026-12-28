@@ -21,6 +21,7 @@ import {
   WIDE_IMAGE_WIDTHS,
 } from './images.js';
 import { setTransitionName } from './motion.js';
+import { toSafeStoreUrl, toSafeUrl } from './safe-url.js';
 import { updateGameJsonLd, updatePageMeta } from './seo.js';
 import type { GameUserStatus } from './storage.js';
 import type { Requirement, VideoGame } from './types/game.js';
@@ -258,6 +259,7 @@ export function renderDetails(
   container: HTMLElement,
   extraSections: readonly HTMLElement[] = [],
   savedStatus?: GameUserStatus,
+  baseHref = 'https://yasuuonx.github.io/video-games-catalog/',
 ): void {
   const heading = document.createElement('h1');
   heading.className = 'details-grid__full';
@@ -307,7 +309,13 @@ export function renderDetails(
 
   const img = document.createElement('img');
   img.className = 'game-hero__image';
-  img.src = buildVariantImagePath(item.id, 'square', 480);
+  const safeHeroSrc = toSafeUrl(
+    buildVariantImagePath(item.id, 'square', 480),
+    baseHref,
+  );
+  if (safeHeroSrc !== null) {
+    img.src = safeHeroSrc;
+  }
   img.alt = item.imageAlt;
   img.width = 480;
   img.height = 480;
@@ -384,6 +392,21 @@ export function renderDetails(
       document.createTextNode(item.developer),
     ),
   );
+  if (item.storeUrl !== undefined) {
+    const safeStoreUrl = toSafeStoreUrl(item.storeUrl);
+    if (safeStoreUrl !== null) {
+      const storeLink = document.createElement('a');
+      storeLink.href = safeStoreUrl;
+      storeLink.target = '_blank';
+      storeLink.rel = 'noopener';
+      storeLink.textContent = 'Відкрити в офіційному магазині';
+      dl.append(createCharacteristicRow('Сторінка в магазині', storeLink));
+    } else {
+      const fallback = document.createElement('span');
+      fallback.textContent = 'Посилання недоступне (недовірена адреса)';
+      dl.append(createCharacteristicRow('Сторінка в магазині', fallback));
+    }
+  }
   charSection.append(charHeading, dl);
 
   const overviewSection = document.createElement('section');
@@ -493,6 +516,7 @@ export function renderDetailsState(
         view.container,
         [reviewsSection],
         statuses[state.data.item.id],
+        view.baseHref,
       );
       view.relatedContainer.replaceChildren(relatedSection);
       view.relatedContainer.hidden = false;
@@ -503,7 +527,12 @@ export function renderDetailsState(
       if (currentSource !== null) {
         editUrl.searchParams.set('source', currentSource);
       }
-      view.editLink.href = editUrl.toString();
+      const safeEditUrl = toSafeUrl(editUrl.toString(), view.baseHref);
+      if (safeEditUrl !== null) {
+        view.editLink.href = safeEditUrl;
+      } else {
+        view.editLink.removeAttribute('href');
+      }
       view.actionsBox.hidden = false;
       view.reviewSection.hidden = false;
       updatePageMeta(state.data.item, view.baseHref);

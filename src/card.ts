@@ -14,6 +14,7 @@ import {
   IMAGE_WIDTHS,
 } from './images.js';
 import { setTransitionName } from './motion.js';
+import { toSafeUrl } from './safe-url.js';
 import { GAME_STATUS_LABELS, type GameUserStatus } from './storage.js';
 import type { VideoGame } from './types/game.js';
 
@@ -72,7 +73,7 @@ export function createCard(
   listItem.style.setProperty('--index', String(Math.min(index, 8)));
   const card = requireElement('.card', HTMLElement, listItem);
 
-  const detailsUrl = buildDetailsUrl(item.id, baseHref);
+  const detailsUrl = toSafeUrl(buildDetailsUrl(item.id, baseHref), baseHref);
   const descriptionId = `description-${item.id}`;
   const effectiveStatus = resolveGameStatus(item, savedStatus);
 
@@ -86,7 +87,11 @@ export function createCard(
     HTMLAnchorElement,
     card,
   );
-  titleLink.href = detailsUrl;
+  if (detailsUrl !== null) {
+    titleLink.href = detailsUrl;
+  } else {
+    titleLink.removeAttribute('href');
+  }
   titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
   const image = requireElement('.card__image', HTMLImageElement, card);
@@ -101,7 +106,10 @@ export function createCard(
     image.loading = 'lazy';
     image.removeAttribute('fetchpriority');
   }
-  image.src = buildImagePath(item.id, 640);
+  const safeImageSrc = toSafeUrl(buildImagePath(item.id, 640), baseHref);
+  if (safeImageSrc !== null) {
+    image.src = safeImageSrc;
+  }
   image.alt = item.imageAlt;
   setTransitionName(image, item.id);
 
@@ -158,7 +166,11 @@ export function createCard(
     HTMLAnchorElement,
     card,
   );
-  detailsLink.href = detailsUrl;
+  if (detailsUrl !== null) {
+    detailsLink.href = detailsUrl;
+  } else {
+    detailsLink.removeAttribute('href');
+  }
   detailsLink.setAttribute('aria-label', `Детальніше про ${item.title}`);
 
   const favoriteBtn = requireElement(

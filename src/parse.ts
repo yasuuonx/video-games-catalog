@@ -62,6 +62,7 @@ export function isVideoGame(value: unknown): value is VideoGame {
     typeof value.description === 'string' &&
     typeof value.isCompleted === 'boolean' &&
     typeof value.isAvailable === 'boolean' &&
+    (value.storeUrl === undefined || typeof value.storeUrl === 'string') &&
     Array.isArray(value.requirements) &&
     value.requirements.every(isRequirement)
   );

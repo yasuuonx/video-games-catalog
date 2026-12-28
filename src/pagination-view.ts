@@ -1,4 +1,5 @@
 import { writeCatalogQuery } from './catalog-query.js';
+import { toSafeUrl } from './safe-url.js';
 import type { CatalogQuery } from './types/catalog-query.js';
 
 function buildPageHref(
@@ -33,7 +34,11 @@ function createPageLink(
 
   const link = document.createElement('a');
   link.className = 'pagination__link';
-  link.href = buildPageHref(query, targetPage, currentSearch);
+  const rawHref = buildPageHref(query, targetPage, currentSearch);
+  const safeHref = toSafeUrl(rawHref, window.location.href);
+  if (safeHref !== null) {
+    link.href = safeHref;
+  }
   link.dataset.page = String(targetPage);
   link.textContent = label;
 

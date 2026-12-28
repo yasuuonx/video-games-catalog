@@ -42,6 +42,7 @@ export interface VideoGame {
   description: string;
   isCompleted: boolean;
   isAvailable: boolean;
+  storeUrl?: string;
   requirements: readonly Requirement[];
 }
 

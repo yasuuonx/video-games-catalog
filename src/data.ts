@@ -37,6 +37,7 @@ export const GAMES: readonly VideoGame[] = [
       'Темна ізометрична Action RPG нового покоління з переробленою бойовою механікою активного ухиляння, шістьма актами нової кампанії, глибокою системою крафту та деревом із понад півтори тисячі пасивних навичок.',
     isCompleted: false,
     isAvailable: true,
+    storeUrl: 'https://store.steampowered.com/app/2694490/Path_of_Exile_2/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -83,6 +84,8 @@ export const GAMES: readonly VideoGame[] = [
       'Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою модифікацій.',
     isCompleted: true,
     isAvailable: true,
+    storeUrl:
+      'https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -125,6 +128,8 @@ export const GAMES: readonly VideoGame[] = [
       'Покрокова 4X-стратегія, у якій гравець розвиває власну цивілізацію від античних поселень до освоєння космосу через дипломатію, науку або війну.',
     isCompleted: true,
     isAvailable: true,
+    storeUrl:
+      'https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -166,6 +171,8 @@ export const GAMES: readonly VideoGame[] = [
     description: 'Історична RPG без магії у Богемії XV століття.',
     isCompleted: true,
     isAvailable: true,
+    storeUrl:
+      'https://store.steampowered.com/app/379430/Kingdom_Come_Deliverance/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -211,6 +218,7 @@ export const GAMES: readonly VideoGame[] = [
       'Змагальний тактичний шутер від першої особи на рушії Source 2 з оновленою фізикою димових гранат і субтіковою архітектурою серверів.',
     isCompleted: false,
     isAvailable: true,
+    storeUrl: 'https://store.steampowered.com/app/730/CounterStrike_2/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -255,6 +263,7 @@ export const GAMES: readonly VideoGame[] = [
     description: 'Командна стратегічна MOBA 5 на 5 із понад сотнею героїв.',
     isCompleted: false,
     isAvailable: true,
+    storeUrl: 'https://store.steampowered.com/app/570/Dota_2/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -301,6 +310,7 @@ export const GAMES: readonly VideoGame[] = [
       'Масштабна сюжетна рольова гра у темному фентезійному світі Континенту, що поєднує основну історію пошуків Цірі з двома великими доповненнями «Серця з каменю» та «Кров і вино», десятками нелінійних побічних квестів і системою полювання на чудовиськ.',
     isCompleted: true,
     isAvailable: true,
+    storeUrl: 'https://www.gog.com/en/game/the_witcher_3_wild_hunt',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -347,6 +357,8 @@ export const GAMES: readonly VideoGame[] = [
       'Продовження історичної саги про Індржиха зі Скалиці в роздертій громадянською війною Богемії XV століття (тимчасово недоступна в локальній колекції).',
     isCompleted: false,
     isAvailable: false,
+    storeUrl:
+      'https://store.steampowered.com/app/1771300/Kingdom_Come_Deliverance_II/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -438,6 +450,7 @@ export const GAMES: readonly VideoGame[] = [
       'Тактична колекційна карткова стратегія у всесвіті Відьмака, де перемога залежить від блефу та контролю ресурсів у трьох раундах.',
     isCompleted: false,
     isAvailable: true,
+    storeUrl: 'https://www.gog.com/en/game/gwent_the_witcher_card_game',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -479,6 +492,8 @@ export const GAMES: readonly VideoGame[] = [
       'Детективна ізометрична RPG із глибокою системою діалогів, внутрішніми голосами навичок та нелінійним розслідуванням у місті Ревашоль.',
     isCompleted: true,
     isAvailable: true,
+    storeUrl:
+      'https://store.steampowered.com/app/632470/Disco_Elysium__The_Final_Cut/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -520,6 +535,7 @@ export const GAMES: readonly VideoGame[] = [
       'Екшен-RPG із безшовним відкритим світом, епічними битвами з босами та гнучкою системою білдів на зброї й магії.',
     isCompleted: true,
     isAvailable: true,
+    storeUrl: 'https://store.steampowered.com/app/1245620/ELDEN_RING/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -566,6 +582,8 @@ export const GAMES: readonly VideoGame[] = [
       'Глобальна історична стратегія про управління державою, торгівлею, колонізацією та дипломатією протягом чотирьох століть.',
     isCompleted: false,
     isAvailable: true,
+    storeUrl:
+      'https://store.steampowered.com/app/236850/Europa_Universalis_IV/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -607,6 +625,7 @@ export const GAMES: readonly VideoGame[] = [
       'Динамічна ізометрична Action RPG із процедурними підземеллями, сезонною системою крафту та кооперативними рейдами.',
     isCompleted: false,
     isAvailable: true,
+    storeUrl: 'https://store.steampowered.com/app/236850/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -653,6 +672,7 @@ export const GAMES: readonly VideoGame[] = [
       'Антична глобальна стратегія про розбудову Римської республіки, військові кампанії, сенатські інтриги та економіку провінцій.',
     isCompleted: false,
     isAvailable: true,
+    storeUrl: 'https://store.steampowered.com/app/859580/Imperator_Rome/',
     requirements: [
       {
         parameter: 'Операційна система',
@@ -694,6 +714,7 @@ export const GAMES: readonly VideoGame[] = [
       'Швидкісний арена-шутер із вертикальним паркуром, випробуваннями на час та змагальною таблицею рекордів.',
     isCompleted: true,
     isAvailable: true,
+    storeUrl: 'https://store.steampowered.com/app/2694490/',
     requirements: [
       {
         parameter: 'Операційна система',
