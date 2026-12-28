@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yasuuonx.github.io/video-games-catalog/sitemap.xml
