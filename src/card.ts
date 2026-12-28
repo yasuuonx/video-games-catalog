@@ -64,7 +64,11 @@ export function createCard(
   savedStatus?: GameUserStatus,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
-  const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
+  const listItem = requireElement(
+    '.catalog-list__item',
+    HTMLLIElement,
+    fragment,
+  );
   listItem.style.setProperty('--index', String(Math.min(index, 8)));
   const card = requireElement('.card', HTMLElement, listItem);
 
@@ -77,7 +81,11 @@ export function createCard(
   card.dataset.completed = String(effectiveStatus === 'completed');
   card.dataset.userStatus = effectiveStatus;
 
-  const titleLink = requireElement('.card__title-link', HTMLAnchorElement, card);
+  const titleLink = requireElement(
+    '.card__title-link',
+    HTMLAnchorElement,
+    card,
+  );
   titleLink.href = detailsUrl;
   titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
@@ -126,7 +134,11 @@ export function createCard(
     `Платформа: ${PLATFORM_LABELS[item.platform]}`,
   );
 
-  const statusBadge = requireElement('[data-field="status"]', HTMLSpanElement, card);
+  const statusBadge = requireElement(
+    '[data-field="status"]',
+    HTMLSpanElement,
+    card,
+  );
   applyStatus(statusBadge, getStatusInfo(item.isAvailable, effectiveStatus));
 
   const priceEl = requireElement('[data-field="price"]', HTMLDataElement, card);
@@ -141,7 +153,11 @@ export function createCard(
   dateEl.dateTime = item.releaseDate;
   dateEl.textContent = formatDate(item.releaseDate);
 
-  const detailsLink = requireElement('.card__details-link', HTMLAnchorElement, card);
+  const detailsLink = requireElement(
+    '.card__details-link',
+    HTMLAnchorElement,
+    card,
+  );
   detailsLink.href = detailsUrl;
   detailsLink.setAttribute('aria-label', `Детальніше про ${item.title}`);
 

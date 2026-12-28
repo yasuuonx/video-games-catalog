@@ -72,8 +72,6 @@ export async function openDetails(
   }
 
   renderDetailsState(view, { status: 'loading' });
-  const startedAt = performance.now();
-
   try {
     const data = await retry(
       () =>
@@ -88,13 +86,8 @@ export async function openDetails(
         signal,
       },
     );
-    const elapsed = performance.now() - startedAt;
-    console.log(`Завантаження сторінки деталей: ${Math.round(elapsed)} мс`);
     renderDetailsState(view, { status: 'success', data });
   } catch (error: unknown) {
-    const elapsed = performance.now() - startedAt;
-    console.log(`Завантаження сторінки деталей: ${Math.round(elapsed)} мс`);
-
     if (isAbortError(error) && signal?.aborted) {
       return;
     }

@@ -5,13 +5,17 @@ import type { VideoGame } from './types/game.js';
 export const SITE_BASE_URL = 'https://yasuuonx.github.io/video-games-catalog/';
 const GAME_JSONLD_ID = 'game-jsonld';
 
-export function buildCanonicalDetailsUrl(id: string): string {
-  const url = new URL('details.html', SITE_BASE_URL);
+export function buildCanonicalDetailsUrl(
+  id: string,
+  pageUrl = SITE_BASE_URL,
+): string {
+  const base = pageUrl.startsWith('https://') ? pageUrl : SITE_BASE_URL;
+  const url = new URL('details.html', base);
   url.searchParams.set('id', id);
   return url.toString();
 }
 
-export function updatePageMeta(item: VideoGame, _pageUrl: string): void {
+export function updatePageMeta(item: VideoGame, pageUrl: string): void {
   document.title = `${item.title} — Video Games Catalog`;
 
   const descriptionMeta = document.querySelector('meta[name="description"]');
@@ -21,17 +25,21 @@ export function updatePageMeta(item: VideoGame, _pageUrl: string): void {
 
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   if (canonicalLink instanceof HTMLLinkElement) {
-    canonicalLink.setAttribute('href', buildCanonicalDetailsUrl(item.id));
+    canonicalLink.setAttribute(
+      'href',
+      buildCanonicalDetailsUrl(item.id, pageUrl),
+    );
   }
 }
 
 export function buildGameJsonLd(
   item: VideoGame,
-  _pageUrl: string,
+  pageUrl: string,
 ): Record<string, unknown> {
+  const base = pageUrl.startsWith('https://') ? pageUrl : SITE_BASE_URL;
   const imageUrl = new URL(
     buildVariantImagePath(item.id, 'wide', 960),
-    SITE_BASE_URL,
+    base,
   ).toString();
 
   const data: Record<string, unknown> = {
@@ -51,7 +59,7 @@ export function buildGameJsonLd(
       name: item.developer,
     },
     image: imageUrl,
-    url: buildCanonicalDetailsUrl(item.id),
+    url: buildCanonicalDetailsUrl(item.id, pageUrl),
   };
 
   if (item.price !== null) {

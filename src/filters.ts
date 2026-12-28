@@ -27,7 +27,10 @@ export function readStateFromUrl(search: string): FilterState {
   };
 }
 
-export function applyStateToForm(form: HTMLFormElement, state: FilterState): void {
+export function applyStateToForm(
+  form: HTMLFormElement,
+  state: FilterState,
+): void {
   const queryInput = form.elements.namedItem('query');
   if (queryInput instanceof HTMLInputElement) {
     queryInput.value = state.query;

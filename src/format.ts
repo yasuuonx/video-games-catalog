@@ -63,11 +63,11 @@ export function formatHours(hours: number | null): string {
   if (hours === null) {
     return 'Без обмежень';
   }
-  return `${hours} ${pluralize(hours, HOUR_FORMS)}`;
+  return `${String(hours)} ${pluralize(hours, HOUR_FORMS)}`;
 }
 
 export function formatFavoritesCount(count: number): string {
-  return `У вибраному ${count} ${pluralize(count, GAME_FORMS)}`;
+  return `У вибраному ${String(count)} ${pluralize(count, GAME_FORMS)}`;
 }
 
 export function buildDetailsUrl(

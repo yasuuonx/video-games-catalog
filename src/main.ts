@@ -32,15 +32,24 @@ const catalogNotice = requireElement('#catalog-notice', HTMLParagraphElement);
 const catalogHeading = requireElement('#catalog-heading', HTMLHeadingElement);
 const gamesList = requireElement('#games-list', HTMLUListElement);
 const cardTemplate = requireElement('#game-card-template', HTMLTemplateElement);
-const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
+const favoritesCounter = requireElement(
+  '#favorites-counter',
+  HTMLParagraphElement,
+);
 const filterForm = requireElement('#filter-form', HTMLFormElement);
 const resultsCount = requireElement('#results-count', HTMLParagraphElement);
 const statsContainer = requireElement('#catalog-stats', HTMLDListElement);
 const emptyBox = requireElement('#catalog-empty', HTMLDivElement);
-const emptyMessage = requireElement('#catalog-empty-message', HTMLParagraphElement);
+const emptyMessage = requireElement(
+  '#catalog-empty-message',
+  HTMLParagraphElement,
+);
 const resetButton = requireElement('#catalog-reset-btn', HTMLButtonElement);
 const errorBox = requireElement('#catalog-error', HTMLDivElement);
-const errorMessage = requireElement('#catalog-error-message', HTMLParagraphElement);
+const errorMessage = requireElement(
+  '#catalog-error-message',
+  HTMLParagraphElement,
+);
 const retryButton = requireElement('#catalog-retry-btn', HTMLButtonElement);
 const paginationNav = requireElement('#pagination', HTMLElement);
 
@@ -209,7 +218,7 @@ window.addEventListener('popstate', () => {
   debouncedQueryUpdate.cancel();
   state = readCatalogQuery(new URLSearchParams(window.location.search));
   showPageNotice(catalogNotice, window.location.href);
-fillFilterForm(filterForm, state);
+  fillFilterForm(filterForm, state);
   requestCatalog('none');
 });
 
@@ -232,7 +241,7 @@ window.addEventListener('storage', (event) => {
   favorites = loadFavorites(window.localStorage);
   gameStatuses = loadGameStatuses(window.localStorage);
   updateFavoritesCounter(gamesList, favoritesCounter, favorites);
-initThemeSwitcher(themeSwitcher, window.localStorage, showStorageWarning);
+  initThemeSwitcher(themeSwitcher, window.localStorage, showStorageWarning);
   syncCardsFromStorage(gamesList, favorites, gameStatuses);
 });
 

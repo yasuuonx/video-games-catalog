@@ -1,302 +1,653 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Адміністрування каталогу - Video Games Catalog</title>
-  <meta name="description" content="Навчальна сторінка адміністрування каталогу відеоігор: таблиця елементів і форма додавання нової гри з валідацією.">
-  <link rel="canonical" href="https://yasuuonx.github.io/video-games-catalog/admin.html">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <!-- include: theme-script.html -->
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/create-page.ts"></script>
-</head>
-<body class="page">
-  <a class="skip-link" href="#main-content">Перейти до змісту</a>
-  <!-- include: site-header.html -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Адміністрування каталогу - Video Games Catalog</title>
+    <meta
+      name="description"
+      content="Навчальна сторінка адміністрування каталогу відеоігор: таблиця елементів і форма додавання нової гри з валідацією."
+    />
+    <link
+      rel="canonical"
+      href="https://yasuuonx.github.io/video-games-catalog/admin.html"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <!-- include: theme-script.html -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/create-page.ts"></script>
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main-content">Перейти до змісту</a>
+    <!-- include: site-header.html -->
 
-  <main id="main-content" class="page-main">
-    <h1>Адміністрування каталогу відеоігор</h1>
-    <p class="text-measure">
-      Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Перевірка полів у браузері підвищує зручність, але не захищає дані:
-      справжній контроль доступу й остаточна валідація завжди виконуються на сервері.
-    </p>
+    <main id="main-content" class="page-main">
+      <h1>Адміністрування каталогу відеоігор</h1>
+      <p class="text-measure">
+        Ця сторінка є навчальною імітацією адміністративного інтерфейсу.
+        Перевірка полів у браузері підвищує зручність, але не захищає дані:
+        справжній контроль доступу й остаточна валідація завжди виконуються на
+        сервері.
+      </p>
 
-    <section id="admin-catalog" class="page-section" aria-labelledby="admin-catalog-heading">
-      <h2 id="admin-catalog-heading">Елементи каталогу</h2>
-      <p class="text-measure">Посилання «Редагувати» передають ідентифікатор гри в параметрі адресного рядка для динамічного заповнення форми.</p>
-      <div class="table-wrap">
-        <table class="data-table">
-          <caption class="data-table__caption">Перелік відеоігор у каталозі</caption>
-          <thead>
-            <tr>
-              <th class="data-table__head-cell" scope="col">Назва</th>
-              <th class="data-table__head-cell" scope="col">Жанр</th>
-              <th class="data-table__head-cell data-table__cell--numeric" scope="col">Час проходження</th>
-              <th class="data-table__head-cell" scope="col">Статус</th>
-              <th class="data-table__head-cell" scope="col">Дії</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th class="data-table__row-head" scope="row">Path of Exile 2</th>
-              <td class="data-table__cell">Action RPG</td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="120">120 год</data></td>
-              <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
-              <td class="data-table__cell">
-                <div class="table-actions">
-                  <a href="./admin-edit.html?id=game-poe2">Редагувати Path of Exile 2</a>
-                  <a href="./details.html?id=game-poe2">Переглянути</a>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">The Elder Scrolls V: Skyrim</th>
-              <td class="data-table__cell">RPG</td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="110">110 год</data></td>
-              <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
-              <td class="data-table__cell">
-                <div class="table-actions">
-                  <a href="./admin-edit.html?id=game-skyrim">Редагувати The Elder Scrolls V: Skyrim</a>
-                  <a href="./details.html?id=game-skyrim">Переглянути</a>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Sid Meier's Civilization VI</th>
-              <td class="data-table__cell">Стратегія</td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="45">45 год</data></td>
-              <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
-              <td class="data-table__cell">
-                <div class="table-actions">
-                  <a href="./admin-edit.html?id=game-civ6">Редагувати Sid Meier's Civilization VI</a>
-                  <a href="./details.html?id=game-civ6">Переглянути</a>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Kingdom Come: Deliverance</th>
-              <td class="data-table__cell">RPG</td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="75">75 год</data></td>
-              <td class="data-table__cell"><span class="badge" data-status="completed">Пройдено</span></td>
-              <td class="data-table__cell">
-                <div class="table-actions">
-                  <a href="./admin-edit.html?id=game-kcd">Редагувати Kingdom Come: Deliverance</a>
-                  <a href="./details.html?id=game-kcd">Переглянути</a>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Counter-Strike 2</th>
-              <td class="data-table__cell">Шутер</td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="200">200 год</data></td>
-              <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
-              <td class="data-table__cell">
-                <div class="table-actions">
-                  <a href="./admin-edit.html?id=game-cs2">Редагувати Counter-Strike 2</a>
-                  <a href="./details.html?id=game-cs2">Переглянути</a>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="data-table__row-head" scope="row">Dota 2</th>
-              <td class="data-table__cell">MOBA</td>
-              <td class="data-table__cell data-table__cell--numeric"><data value="300">300 год</data></td>
-              <td class="data-table__cell"><span class="badge" data-status="in-progress">У процесі</span></td>
-              <td class="data-table__cell">
-                <div class="table-actions">
-                  <a href="./admin-edit.html?id=game-dota2">Редагувати Dota 2</a>
-                  <a href="./details.html?id=game-dota2">Переглянути</a>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="add-game" class="page-section" aria-labelledby="add-game-heading">
-      <h2 id="add-game-heading">Додати нову гру</h2>
-
-      <div id="add-form-errors" class="error-summary" tabindex="-1" hidden></div>
-
-      <form id="add-game-form" class="form form--wide" action="./admin.html" method="get">
-        <fieldset class="form__group form__group--grid">
-          <legend class="form__legend">Основні дані</legend>
-
-          <div class="form__row">
-            <label class="form__label" for="game-title">Назва гри:</label>
-            <input class="form__field" id="game-title" name="title" type="text" required minlength="2" maxlength="100" aria-describedby="game-title-hint game-title-error">
-            <small class="form__hint" id="game-title-hint">Унікальна назва, від 2 до 100 символів.</small>
-            <p class="form__error" id="game-title-error" data-error-for="title"></p>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="game-code">Код гри в каталозі:</label>
-            <input class="form__field" id="game-code" name="gameCode" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" data-pattern-message="Використовуйте 2-4 великі латинські літери, дефіс і 3 цифри, наприклад RPG-017" aria-describedby="game-code-hint game-code-error">
-            <small class="form__hint" id="game-code-hint">Формат: 2-4 великі латинські літери, дефіс і 3 цифри (RPG-017).</small>
-            <p class="form__error" id="game-code-error" data-error-for="gameCode"></p>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="game-category">Жанр (категорія):</label>
-            <select class="form__field" id="game-category" name="category" required aria-describedby="game-category-error">
-              <option value="">Оберіть жанр</option>
-              <option value="arpg">Action RPG</option>
-              <option value="rpg">RPG</option>
-              <option value="strategy">Стратегія</option>
-              <option value="shooter">Шутер</option>
-              <option value="moba">MOBA</option>
-              <option value="simulator">Симулятор</option>
-            </select>
-            <p class="form__error" id="game-category-error" data-error-for="category"></p>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="game-platform">Основна платформа:</label>
-            <select class="form__field" id="game-platform" name="platform" required aria-describedby="game-platform-hint game-platform-error">
-              <option value="">Оберіть платформу</option>
-              <optgroup label="ПК">
-                <option value="pc-windows">Windows (PC)</option>
-                <option value="pc-linux">Linux / SteamOS</option>
-                <option value="pc-macos">macOS</option>
-              </optgroup>
-              <optgroup label="Консолі">
-                <option value="ps5">PlayStation 5</option>
-                <option value="xbox-series">Xbox Series X/S</option>
-                <option value="nintendo-switch">Nintendo Switch</option>
-              </optgroup>
-            </select>
-            <small class="form__hint" id="game-platform-hint">Має входити до переліку доступних платформ нижче.</small>
-            <p class="form__error" id="game-platform-error" data-error-for="platform"></p>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="game-playtime">Орієнтовний час проходження (год):</label>
-            <input class="form__field" id="game-playtime" name="playtimeHours" type="number" min="1" max="2000" step="1" inputmode="numeric" required aria-describedby="game-playtime-hint game-playtime-error">
-            <small class="form__hint" id="game-playtime-hint">Ціле число від 1 до 2000 годин.</small>
-            <p class="form__error" id="game-playtime-error" data-error-for="playtimeHours"></p>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="game-price">Ціна, грн:</label>
-            <input class="form__field" id="game-price" name="price" type="number" min="0" max="10000" step="1" inputmode="numeric" aria-describedby="game-price-hint game-price-error">
-            <small class="form__hint" id="game-price-hint">Необов'язково. Залиште порожнім, якщо ціна невідома, або введіть 0 для безкоштовної гри.</small>
-            <p class="form__error" id="game-price-error" data-error-for="price"></p>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="game-release-date">Дата виходу:</label>
-            <input class="form__field" id="game-release-date" name="releaseDate" type="date" min="1980-01-01" max="2027-12-31" required aria-describedby="game-release-hint game-release-error">
-            <small class="form__hint" id="game-release-hint">Не раніше 1980-01-01 і не пізніше сьогоднішньої дати.</small>
-            <p class="form__error" id="game-release-error" data-error-for="releaseDate"></p>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="game-developer">Розробник:</label>
-            <input class="form__field" id="game-developer" name="developer" type="text" maxlength="80" aria-describedby="game-developer-hint game-developer-error">
-            <small class="form__hint" id="game-developer-hint">Необов'язково. До 80 символів.</small>
-            <p class="form__error" id="game-developer-error" data-error-for="developer"></p>
-          </div>
-        </fieldset>
-
-        <fieldset class="form__group" data-group="platforms" aria-describedby="game-platforms-hint game-platforms-error">
-          <legend class="form__legend">Доступні платформи</legend>
-          <div class="form__radio-group">
-            <label class="form__radio-label"><input class="form__choice-input" id="platform-pc-windows" type="checkbox" name="platforms" value="pc-windows" data-group-label="Доступні платформи"> Windows (PC)</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="pc-linux"> Linux / SteamOS</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="pc-macos"> macOS</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="ps5"> PlayStation 5</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="xbox-series"> Xbox Series X/S</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="checkbox" name="platforms" value="nintendo-switch"> Nintendo Switch</label>
-          </div>
-          <small class="form__hint" id="game-platforms-hint">Позначте щонайменше одну платформу, на якій доступна гра.</small>
-          <p class="form__error" id="game-platforms-error" data-error-for="platforms"></p>
-        </fieldset>
-
-        <fieldset class="form__group form__group--grid">
-          <legend class="form__legend">Медіа, опис і статус</legend>
-
-          <div class="form__row form__row--full">
-            <label class="form__label" for="game-cover">Обкладинка гри:</label>
-            <input class="form__field" id="game-cover" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="game-cover-hint game-cover-error">
-            <small class="form__hint" id="game-cover-hint">Необов'язково. Допустимі формати: JPEG, PNG або WebP.</small>
-            <p class="form__error" id="game-cover-error" data-error-for="coverImage"></p>
-          </div>
-
-          <div class="form__row form__row--full">
-            <label class="form__label" for="game-description">Короткий опис:</label>
-            <textarea class="form__field" id="game-description" name="description" rows="4" required minlength="10" maxlength="500" aria-describedby="game-description-hint game-description-error"></textarea>
-            <small class="form__hint" id="game-description-hint">Від 10 до 500 символів без урахування пробілів на краях.</small>
-            <p class="form__error" id="game-description-error" data-error-for="description"></p>
-          </div>
-
-          <p class="form__choice form__row--full">
-            <input class="form__choice-input" id="game-completed" name="isCompleted" type="checkbox" value="true">
-            <label for="game-completed">Гру пройдено</label>
-          </p>
-
-          <p class="form__choice form__row--full">
-            <input class="form__choice-input" id="game-available" name="isAvailable" type="checkbox" value="true" checked>
-            <label for="game-available">Доступна в локальній колекції</label>
-          </p>
-        </fieldset>
-
-        <p class="form__actions">
-          <button class="button button--primary" type="submit">Додати</button>
-          <button class="button button--secondary" type="reset">Очистити</button>
+      <section
+        id="admin-catalog"
+        class="page-section"
+        aria-labelledby="admin-catalog-heading"
+      >
+        <h2 id="admin-catalog-heading">Елементи каталогу</h2>
+        <p class="text-measure">
+          Посилання «Редагувати» передають ідентифікатор гри в параметрі
+          адресного рядка для динамічного заповнення форми.
         </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="data-table__caption">
+              Перелік відеоігор у каталозі
+            </caption>
+            <thead>
+              <tr>
+                <th class="data-table__head-cell" scope="col">Назва</th>
+                <th class="data-table__head-cell" scope="col">Жанр</th>
+                <th
+                  class="data-table__head-cell data-table__cell--numeric"
+                  scope="col"
+                >
+                  Час проходження
+                </th>
+                <th class="data-table__head-cell" scope="col">Статус</th>
+                <th class="data-table__head-cell" scope="col">Дії</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="data-table__row-head" scope="row">
+                  Path of Exile 2
+                </th>
+                <td class="data-table__cell">Action RPG</td>
+                <td class="data-table__cell data-table__cell--numeric">
+                  <data value="120">120 год</data>
+                </td>
+                <td class="data-table__cell">
+                  <span class="badge" data-status="in-progress">У процесі</span>
+                </td>
+                <td class="data-table__cell">
+                  <div class="table-actions">
+                    <a href="./admin-edit.html?id=game-poe2"
+                      >Редагувати Path of Exile 2</a
+                    >
+                    <a href="./details.html?id=game-poe2">Переглянути</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="data-table__row-head" scope="row">
+                  The Elder Scrolls V: Skyrim
+                </th>
+                <td class="data-table__cell">RPG</td>
+                <td class="data-table__cell data-table__cell--numeric">
+                  <data value="110">110 год</data>
+                </td>
+                <td class="data-table__cell">
+                  <span class="badge" data-status="completed">Пройдено</span>
+                </td>
+                <td class="data-table__cell">
+                  <div class="table-actions">
+                    <a href="./admin-edit.html?id=game-skyrim"
+                      >Редагувати The Elder Scrolls V: Skyrim</a
+                    >
+                    <a href="./details.html?id=game-skyrim">Переглянути</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="data-table__row-head" scope="row">
+                  Sid Meier's Civilization VI
+                </th>
+                <td class="data-table__cell">Стратегія</td>
+                <td class="data-table__cell data-table__cell--numeric">
+                  <data value="45">45 год</data>
+                </td>
+                <td class="data-table__cell">
+                  <span class="badge" data-status="completed">Пройдено</span>
+                </td>
+                <td class="data-table__cell">
+                  <div class="table-actions">
+                    <a href="./admin-edit.html?id=game-civ6"
+                      >Редагувати Sid Meier's Civilization VI</a
+                    >
+                    <a href="./details.html?id=game-civ6">Переглянути</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="data-table__row-head" scope="row">
+                  Kingdom Come: Deliverance
+                </th>
+                <td class="data-table__cell">RPG</td>
+                <td class="data-table__cell data-table__cell--numeric">
+                  <data value="75">75 год</data>
+                </td>
+                <td class="data-table__cell">
+                  <span class="badge" data-status="completed">Пройдено</span>
+                </td>
+                <td class="data-table__cell">
+                  <div class="table-actions">
+                    <a href="./admin-edit.html?id=game-kcd"
+                      >Редагувати Kingdom Come: Deliverance</a
+                    >
+                    <a href="./details.html?id=game-kcd">Переглянути</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="data-table__row-head" scope="row">
+                  Counter-Strike 2
+                </th>
+                <td class="data-table__cell">Шутер</td>
+                <td class="data-table__cell data-table__cell--numeric">
+                  <data value="200">200 год</data>
+                </td>
+                <td class="data-table__cell">
+                  <span class="badge" data-status="in-progress">У процесі</span>
+                </td>
+                <td class="data-table__cell">
+                  <div class="table-actions">
+                    <a href="./admin-edit.html?id=game-cs2"
+                      >Редагувати Counter-Strike 2</a
+                    >
+                    <a href="./details.html?id=game-cs2">Переглянути</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="data-table__row-head" scope="row">Dota 2</th>
+                <td class="data-table__cell">MOBA</td>
+                <td class="data-table__cell data-table__cell--numeric">
+                  <data value="300">300 год</data>
+                </td>
+                <td class="data-table__cell">
+                  <span class="badge" data-status="in-progress">У процесі</span>
+                </td>
+                <td class="data-table__cell">
+                  <div class="table-actions">
+                    <a href="./admin-edit.html?id=game-dota2"
+                      >Редагувати Dota 2</a
+                    >
+                    <a href="./details.html?id=game-dota2">Переглянути</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <p id="add-form-status" class="form-status" role="status" hidden></p>
-      </form>
-    </section>
+      <section
+        id="add-game"
+        class="page-section"
+        aria-labelledby="add-game-heading"
+      >
+        <h2 id="add-game-heading">Додати нову гру</h2>
 
-    <section id="preview-section" class="page-section" aria-labelledby="preview-heading" hidden>
-      <h2 id="preview-heading">Попередній перегляд створеної гри</h2>
-      <div class="preview-layout">
-        <ul id="preview-card-list" class="catalog-list"></ul>
-        <pre id="preview-json" class="preview-json"></pre>
-      </div>
-    </section>
+        <div
+          id="add-form-errors"
+          class="error-summary"
+          tabindex="-1"
+          hidden
+        ></div>
 
-    <template id="game-card-template">
-      <li class="catalog-list__item">
-        <article class="card">
-          <h3 class="card__title"><a class="card__title-link" href="./details.html">Назва гри</a></h3>
-          <img
-            class="card__image"
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt=""
-            width="640"
-            height="480"
-            loading="lazy"
+        <form
+          id="add-game-form"
+          class="form form--wide"
+          action="./admin.html"
+          method="get"
+        >
+          <fieldset class="form__group form__group--grid">
+            <legend class="form__legend">Основні дані</legend>
+
+            <div class="form__row">
+              <label class="form__label" for="game-title">Назва гри:</label>
+              <input
+                class="form__field"
+                id="game-title"
+                name="title"
+                type="text"
+                required
+                minlength="2"
+                maxlength="100"
+                aria-describedby="game-title-hint game-title-error"
+              />
+              <small class="form__hint" id="game-title-hint"
+                >Унікальна назва, від 2 до 100 символів.</small
+              >
+              <p
+                class="form__error"
+                id="game-title-error"
+                data-error-for="title"
+              ></p>
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="game-code"
+                >Код гри в каталозі:</label
+              >
+              <input
+                class="form__field"
+                id="game-code"
+                name="gameCode"
+                type="text"
+                required
+                pattern="[A-Z]{2,4}-[0-9]{3}"
+                data-pattern-message="Використовуйте 2-4 великі латинські літери, дефіс і 3 цифри, наприклад RPG-017"
+                aria-describedby="game-code-hint game-code-error"
+              />
+              <small class="form__hint" id="game-code-hint"
+                >Формат: 2-4 великі латинські літери, дефіс і 3 цифри
+                (RPG-017).</small
+              >
+              <p
+                class="form__error"
+                id="game-code-error"
+                data-error-for="gameCode"
+              ></p>
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="game-category"
+                >Жанр (категорія):</label
+              >
+              <select
+                class="form__field"
+                id="game-category"
+                name="category"
+                required
+                aria-describedby="game-category-error"
+              >
+                <option value="">Оберіть жанр</option>
+                <option value="arpg">Action RPG</option>
+                <option value="rpg">RPG</option>
+                <option value="strategy">Стратегія</option>
+                <option value="shooter">Шутер</option>
+                <option value="moba">MOBA</option>
+                <option value="simulator">Симулятор</option>
+              </select>
+              <p
+                class="form__error"
+                id="game-category-error"
+                data-error-for="category"
+              ></p>
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="game-platform"
+                >Основна платформа:</label
+              >
+              <select
+                class="form__field"
+                id="game-platform"
+                name="platform"
+                required
+                aria-describedby="game-platform-hint game-platform-error"
+              >
+                <option value="">Оберіть платформу</option>
+                <optgroup label="ПК">
+                  <option value="pc-windows">Windows (PC)</option>
+                  <option value="pc-linux">Linux / SteamOS</option>
+                  <option value="pc-macos">macOS</option>
+                </optgroup>
+                <optgroup label="Консолі">
+                  <option value="ps5">PlayStation 5</option>
+                  <option value="xbox-series">Xbox Series X/S</option>
+                  <option value="nintendo-switch">Nintendo Switch</option>
+                </optgroup>
+              </select>
+              <small class="form__hint" id="game-platform-hint"
+                >Має входити до переліку доступних платформ нижче.</small
+              >
+              <p
+                class="form__error"
+                id="game-platform-error"
+                data-error-for="platform"
+              ></p>
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="game-playtime"
+                >Орієнтовний час проходження (год):</label
+              >
+              <input
+                class="form__field"
+                id="game-playtime"
+                name="playtimeHours"
+                type="number"
+                min="1"
+                max="2000"
+                step="1"
+                inputmode="numeric"
+                required
+                aria-describedby="game-playtime-hint game-playtime-error"
+              />
+              <small class="form__hint" id="game-playtime-hint"
+                >Ціле число від 1 до 2000 годин.</small
+              >
+              <p
+                class="form__error"
+                id="game-playtime-error"
+                data-error-for="playtimeHours"
+              ></p>
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="game-price">Ціна, грн:</label>
+              <input
+                class="form__field"
+                id="game-price"
+                name="price"
+                type="number"
+                min="0"
+                max="10000"
+                step="1"
+                inputmode="numeric"
+                aria-describedby="game-price-hint game-price-error"
+              />
+              <small class="form__hint" id="game-price-hint"
+                >Необов'язково. Залиште порожнім, якщо ціна невідома, або
+                введіть 0 для безкоштовної гри.</small
+              >
+              <p
+                class="form__error"
+                id="game-price-error"
+                data-error-for="price"
+              ></p>
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="game-release-date"
+                >Дата виходу:</label
+              >
+              <input
+                class="form__field"
+                id="game-release-date"
+                name="releaseDate"
+                type="date"
+                min="1980-01-01"
+                max="2027-12-31"
+                required
+                aria-describedby="game-release-hint game-release-error"
+              />
+              <small class="form__hint" id="game-release-hint"
+                >Не раніше 1980-01-01 і не пізніше сьогоднішньої дати.</small
+              >
+              <p
+                class="form__error"
+                id="game-release-error"
+                data-error-for="releaseDate"
+              ></p>
+            </div>
+
+            <div class="form__row">
+              <label class="form__label" for="game-developer">Розробник:</label>
+              <input
+                class="form__field"
+                id="game-developer"
+                name="developer"
+                type="text"
+                maxlength="80"
+                aria-describedby="game-developer-hint game-developer-error"
+              />
+              <small class="form__hint" id="game-developer-hint"
+                >Необов'язково. До 80 символів.</small
+              >
+              <p
+                class="form__error"
+                id="game-developer-error"
+                data-error-for="developer"
+              ></p>
+            </div>
+          </fieldset>
+
+          <fieldset
+            class="form__group"
+            data-group="platforms"
+            aria-describedby="game-platforms-hint game-platforms-error"
           >
-          <div class="card__desc-box">
-            <p class="card__description" hidden></p>
-          </div>
-          <div class="card__footer">
-            <div class="card__meta">
-              <span class="badge" data-field="category"></span>
-              <span class="badge badge--platform" data-field="platform"></span>
-              <span class="badge" data-field="status"></span>
+            <legend class="form__legend">Доступні платформи</legend>
+            <div class="form__radio-group">
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  id="platform-pc-windows"
+                  type="checkbox"
+                  name="platforms"
+                  value="pc-windows"
+                  data-group-label="Доступні платформи"
+                />
+                Windows (PC)</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="checkbox"
+                  name="platforms"
+                  value="pc-linux"
+                />
+                Linux / SteamOS</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="checkbox"
+                  name="platforms"
+                  value="pc-macos"
+                />
+                macOS</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="checkbox"
+                  name="platforms"
+                  value="ps5"
+                />
+                PlayStation 5</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="checkbox"
+                  name="platforms"
+                  value="xbox-series"
+                />
+                Xbox Series X/S</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="checkbox"
+                  name="platforms"
+                  value="nintendo-switch"
+                />
+                Nintendo Switch</label
+              >
             </div>
-            <div class="card__bottom">
-              <data class="card__metric" data-field="price" value="0"></data>
-              <data class="card__metric" data-field="hours" value="0"></data>
-              <time class="card__year" data-field="date" datetime="2026-01-01"></time>
-            </div>
-            <div class="card__actions">
-              <button class="button button--secondary card__action-btn" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
-              <button class="button button--secondary card__action-btn" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
-              <button class="button button--secondary card__action-btn" type="button" data-action="mark-completed" aria-pressed="false">У процесі</button>
-              <a class="card__details-link" href="./details.html">Детальніше</a>
-            </div>
-          </div>
-        </article>
-      </li>
-    </template>
-  </main>
+            <small class="form__hint" id="game-platforms-hint"
+              >Позначте щонайменше одну платформу, на якій доступна гра.</small
+            >
+            <p
+              class="form__error"
+              id="game-platforms-error"
+              data-error-for="platforms"
+            ></p>
+          </fieldset>
 
-  <!-- include: site-footer.html -->
-</body>
+          <fieldset class="form__group form__group--grid">
+            <legend class="form__legend">Медіа, опис і статус</legend>
+
+            <div class="form__row form__row--full">
+              <label class="form__label" for="game-cover"
+                >Обкладинка гри:</label
+              >
+              <input
+                class="form__field"
+                id="game-cover"
+                name="coverImage"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="game-cover-hint game-cover-error"
+              />
+              <small class="form__hint" id="game-cover-hint"
+                >Необов'язково. Допустимі формати: JPEG, PNG або WebP.</small
+              >
+              <p
+                class="form__error"
+                id="game-cover-error"
+                data-error-for="coverImage"
+              ></p>
+            </div>
+
+            <div class="form__row form__row--full">
+              <label class="form__label" for="game-description"
+                >Короткий опис:</label
+              >
+              <textarea
+                class="form__field"
+                id="game-description"
+                name="description"
+                rows="4"
+                required
+                minlength="10"
+                maxlength="500"
+                aria-describedby="game-description-hint game-description-error"
+              ></textarea>
+              <small class="form__hint" id="game-description-hint"
+                >Від 10 до 500 символів без урахування пробілів на краях.</small
+              >
+              <p
+                class="form__error"
+                id="game-description-error"
+                data-error-for="description"
+              ></p>
+            </div>
+
+            <p class="form__choice form__row--full">
+              <input
+                class="form__choice-input"
+                id="game-completed"
+                name="isCompleted"
+                type="checkbox"
+                value="true"
+              />
+              <label for="game-completed">Гру пройдено</label>
+            </p>
+
+            <p class="form__choice form__row--full">
+              <input
+                class="form__choice-input"
+                id="game-available"
+                name="isAvailable"
+                type="checkbox"
+                value="true"
+                checked
+              />
+              <label for="game-available">Доступна в локальній колекції</label>
+            </p>
+          </fieldset>
+
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Додати</button>
+            <button class="button button--secondary" type="reset">
+              Очистити
+            </button>
+          </p>
+
+          <p id="add-form-status" class="form-status" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section
+        id="preview-section"
+        class="page-section"
+        aria-labelledby="preview-heading"
+        hidden
+      >
+        <h2 id="preview-heading">Попередній перегляд створеної гри</h2>
+        <div class="preview-layout">
+          <ul id="preview-card-list" class="catalog-list"></ul>
+          <pre id="preview-json" class="preview-json"></pre>
+        </div>
+      </section>
+
+      <template id="game-card-template">
+        <li class="catalog-list__item">
+          <article class="card">
+            <h3 class="card__title">
+              <a class="card__title-link" href="./details.html">Назва гри</a>
+            </h3>
+            <img
+              class="card__image"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt=""
+              width="640"
+              height="480"
+              loading="lazy"
+            />
+            <div class="card__desc-box">
+              <p class="card__description" hidden></p>
+            </div>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-field="category"></span>
+                <span
+                  class="badge badge--platform"
+                  data-field="platform"
+                ></span>
+                <span class="badge" data-field="status"></span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" data-field="price" value="0"></data>
+                <data class="card__metric" data-field="hours" value="0"></data>
+                <time
+                  class="card__year"
+                  data-field="date"
+                  datetime="2026-01-01"
+                ></time>
+              </div>
+              <div class="card__actions">
+                <button
+                  class="button button--secondary card__action-btn"
+                  type="button"
+                  data-action="favorite"
+                  aria-pressed="false"
+                >
+                  У вибране
+                </button>
+                <button
+                  class="button button--secondary card__action-btn"
+                  type="button"
+                  data-action="toggle-description"
+                  aria-expanded="false"
+                >
+                  Показати опис
+                </button>
+                <button
+                  class="button button--secondary card__action-btn"
+                  type="button"
+                  data-action="mark-completed"
+                  aria-pressed="false"
+                >
+                  У процесі
+                </button>
+                <a class="card__details-link" href="./details.html"
+                  >Детальніше</a
+                >
+              </div>
+            </div>
+          </article>
+        </li>
+      </template>
+    </main>
+
+    <!-- include: site-footer.html -->
+  </body>
 </html>

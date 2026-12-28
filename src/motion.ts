@@ -27,9 +27,7 @@ export function canUseViewTransitions(): boolean {
   );
 }
 
-export async function updateWithTransition(
-  update: () => void,
-): Promise<void> {
+export async function updateWithTransition(update: () => void): Promise<void> {
   if (!canUseViewTransitions()) {
     update();
     return;

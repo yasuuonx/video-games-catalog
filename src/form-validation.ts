@@ -91,10 +91,7 @@ export function showFieldErrorByName(
   showGroupError(fieldName, message, form);
 }
 
-export function clearFieldError(
-  field: FormField,
-  form: HTMLFormElement,
-): void {
+export function clearFieldError(field: FormField, form: HTMLFormElement): void {
   const errorEl = form.querySelector(
     `[data-error-for="${CSS.escape(field.name)}"]`,
   );
@@ -157,7 +154,7 @@ export function renderErrorSummary(
 
   const heading = document.createElement('h3');
   heading.className = 'error-summary__title';
-  heading.textContent = `У формі є помилки: ${errors.length}`;
+  heading.textContent = `У формі є помилки: ${String(errors.length)}`;
 
   const list = document.createElement('ul');
   list.className = 'error-summary__list';
@@ -166,9 +163,7 @@ export function renderErrorSummary(
     const li = document.createElement('li');
     const link = document.createElement('a');
     link.href = `#${err.targetId}`;
-    link.textContent = err.label
-      ? `${err.label}: ${err.message}`
-      : err.message;
+    link.textContent = err.label ? `${err.label}: ${err.message}` : err.message;
     li.append(link);
     list.append(li);
   }
@@ -182,7 +177,7 @@ function getFieldLabel(field: FormField, form: HTMLFormElement): string {
   if (field.id !== '') {
     const label = form.querySelector(`label[for="${CSS.escape(field.id)}"]`);
     if (label instanceof HTMLLabelElement) {
-      return (label.textContent ?? '').replace(/:$/, '').trim();
+      return label.textContent.replace(/:$/, '').trim();
     }
   }
   return field.name;
@@ -389,12 +384,10 @@ export function attachFormValidation<C>(
   });
 
   form.addEventListener('input', (event) => {
-    if (
-      !(
-        event.target instanceof HTMLInputElement ||
-        event.target instanceof HTMLTextAreaElement
-      )
-    ) {
+    if (!(
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement
+    )) {
       return;
     }
     if (
@@ -410,12 +403,10 @@ export function attachFormValidation<C>(
   });
 
   form.addEventListener('change', (event) => {
-    if (
-      !(
-        event.target instanceof HTMLInputElement ||
-        event.target instanceof HTMLSelectElement
-      )
-    ) {
+    if (!(
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLSelectElement
+    )) {
       return;
     }
     if (

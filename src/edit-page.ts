@@ -39,10 +39,16 @@ const editHeading = requireElement('#edit-page-title', HTMLHeadingElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
 const loadingBox = requireElement('#edit-loading', HTMLParagraphElement);
 const loadErrorBox = requireElement('#edit-load-error', HTMLDivElement);
-const loadErrorText = requireElement('#edit-load-error-text', HTMLParagraphElement);
+const loadErrorText = requireElement(
+  '#edit-load-error-text',
+  HTMLParagraphElement,
+);
 const loadRetryButton = requireElement('#edit-retry-btn', HTMLButtonElement);
 const notFoundBox = requireElement('#edit-not-found', HTMLElement);
-const notFoundText = requireElement('#edit-not-found-text', HTMLParagraphElement);
+const notFoundText = requireElement(
+  '#edit-not-found-text',
+  HTMLParagraphElement,
+);
 const editForm = requireElement('#edit-game-form', HTMLFormElement);
 const summaryEl = requireElement('#edit-form-errors', HTMLDivElement);
 const statusEl = requireElement('#edit-form-status', HTMLParagraphElement);
@@ -52,8 +58,10 @@ const service = createService(
   window.location.search,
 );
 
-const groupValidators: ReadonlyMap<string, GroupValidator<ValidationContext>> =
-  new Map([['platforms', (selected) => validatePlatformsRequired(selected)]]);
+const groupValidators: ReadonlyMap<
+  string,
+  GroupValidator<ValidationContext>
+> = new Map([['platforms', (selected) => validatePlatformsRequired(selected)]]);
 
 const dependencies: ReadonlyMap<string, readonly string[]> = new Map([
   ['isCompleted', ['releaseDate']],
@@ -122,13 +130,10 @@ async function loadGameForEdit(): Promise<void> {
           baseDelayMs: DEFAULT_RETRY_BASE_DELAY_MS,
         },
       ),
-      retry(
-        () => service.getItems(AbortSignal.timeout(REQUEST_TIMEOUT_MS)),
-        {
-          attempts: DEFAULT_RETRY_ATTEMPTS,
-          baseDelayMs: DEFAULT_RETRY_BASE_DELAY_MS,
-        },
-      ).catch((error: unknown): readonly VideoGame[] => {
+      retry(() => service.getItems(AbortSignal.timeout(REQUEST_TIMEOUT_MS)), {
+        attempts: DEFAULT_RETRY_ATTEMPTS,
+        baseDelayMs: DEFAULT_RETRY_BASE_DELAY_MS,
+      }).catch((error: unknown): readonly VideoGame[] => {
         console.error(error);
         return [];
       }),
@@ -237,8 +242,8 @@ attachFormValidation<ValidationContext>(editForm, summaryEl, {
 
 loadRetryButton.addEventListener('click', () => {
   void loadGameForEdit();
-initThemeSwitcher(themeSwitcher);
-initFavoritesBadge(favoritesCounter);
+  initThemeSwitcher(themeSwitcher);
+  initFavoritesBadge(favoritesCounter);
 });
 
 void loadGameForEdit();

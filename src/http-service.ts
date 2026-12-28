@@ -15,8 +15,17 @@ import {
   parseJsonOne,
   parsePageResponse,
 } from './parse.js';
-import { PER_PAGE, type CatalogQuery, type Page } from './types/catalog-query.js';
-import type { Category, NewVideoGame, Platform, VideoGame } from './types/game.js';
+import {
+  PER_PAGE,
+  type CatalogQuery,
+  type Page,
+} from './types/catalog-query.js';
+import type {
+  Category,
+  NewVideoGame,
+  Platform,
+  VideoGame,
+} from './types/game.js';
 import type { GamePatch } from './types/game-patch.js';
 import type { Review } from './types/review.js';
 

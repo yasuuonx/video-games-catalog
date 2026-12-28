@@ -7,11 +7,7 @@
       "gameCode": "ARPG-001",
       "category": "arpg",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "ps5",
-        "xbox-series"
-      ],
+      "platforms": ["pc-windows", "ps5", "xbox-series"],
       "playtimeHours": 120,
       "price": 600,
       "releaseDate": "2024-12-06",
@@ -55,12 +51,7 @@
       "gameCode": "RPG-002",
       "category": "rpg",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "ps5",
-        "xbox-series",
-        "nintendo-switch"
-      ],
+      "platforms": ["pc-windows", "ps5", "xbox-series", "nintendo-switch"],
       "playtimeHours": 110,
       "price": 899,
       "releaseDate": "2011-11-11",
@@ -104,12 +95,7 @@
       "gameCode": "STR-003",
       "category": "strategy",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "pc-macos",
-        "pc-linux",
-        "nintendo-switch"
-      ],
+      "platforms": ["pc-windows", "pc-macos", "pc-linux", "nintendo-switch"],
       "playtimeHours": 45,
       "price": 1199,
       "releaseDate": "2016-10-21",
@@ -153,11 +139,7 @@
       "gameCode": "RPG-004",
       "category": "rpg",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "ps5",
-        "xbox-series"
-      ],
+      "platforms": ["pc-windows", "ps5", "xbox-series"],
       "playtimeHours": 75,
       "price": 599,
       "releaseDate": "2018-02-13",
@@ -201,10 +183,7 @@
       "gameCode": "FPS-005",
       "category": "shooter",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "pc-linux"
-      ],
+      "platforms": ["pc-windows", "pc-linux"],
       "playtimeHours": 200,
       "price": 0,
       "releaseDate": "2023-09-27",
@@ -248,11 +227,7 @@
       "gameCode": "MOBA-006",
       "category": "moba",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "pc-linux",
-        "pc-macos"
-      ],
+      "platforms": ["pc-windows", "pc-linux", "pc-macos"],
       "playtimeHours": null,
       "price": 0,
       "releaseDate": "2013-07-09",
@@ -296,12 +271,7 @@
       "gameCode": "RPG-007",
       "category": "rpg",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "ps5",
-        "xbox-series",
-        "nintendo-switch"
-      ],
+      "platforms": ["pc-windows", "ps5", "xbox-series", "nintendo-switch"],
       "playtimeHours": 130,
       "price": 999,
       "releaseDate": "2015-05-19",
@@ -345,11 +315,7 @@
       "gameCode": "RPG-008",
       "category": "rpg",
       "platform": "ps5",
-      "platforms": [
-        "ps5",
-        "pc-windows",
-        "xbox-series"
-      ],
+      "platforms": ["ps5", "pc-windows", "xbox-series"],
       "playtimeHours": 90,
       "price": 1599,
       "releaseDate": "2025-02-04",
@@ -393,9 +359,7 @@
       "gameCode": "RPG-009",
       "category": "rpg",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows"
-      ],
+      "platforms": ["pc-windows"],
       "playtimeHours": 75,
       "price": 299,
       "releaseDate": "2003-08-22",
@@ -439,9 +403,7 @@
       "gameCode": "STR-010",
       "category": "strategy",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows"
-      ],
+      "platforms": ["pc-windows"],
       "playtimeHours": 45,
       "price": 0,
       "releaseDate": "2018-10-23",
@@ -535,11 +497,7 @@
       "gameCode": "ARPG-012",
       "category": "arpg",
       "platform": "ps5",
-      "platforms": [
-        "ps5",
-        "pc-windows",
-        "xbox-series"
-      ],
+      "platforms": ["ps5", "pc-windows", "xbox-series"],
       "playtimeHours": 120,
       "price": 1799,
       "releaseDate": "2022-02-25",
@@ -583,11 +541,7 @@
       "gameCode": "STR-013",
       "category": "strategy",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "pc-linux",
-        "pc-macos"
-      ],
+      "platforms": ["pc-windows", "pc-linux", "pc-macos"],
       "playtimeHours": 250,
       "price": 799,
       "releaseDate": "2013-08-13",
@@ -631,10 +585,7 @@
       "gameCode": "ARPG-014",
       "category": "arpg",
       "platform": "xbox-series",
-      "platforms": [
-        "xbox-series",
-        "pc-windows"
-      ],
+      "platforms": ["xbox-series", "pc-windows"],
       "playtimeHours": 55,
       "price": 649,
       "releaseDate": "2024-04-12",
@@ -678,11 +629,7 @@
       "gameCode": "STR-015",
       "category": "strategy",
       "platform": "pc-windows",
-      "platforms": [
-        "pc-windows",
-        "pc-linux",
-        "pc-macos"
-      ],
+      "platforms": ["pc-windows", "pc-linux", "pc-macos"],
       "playtimeHours": 80,
       "price": 479,
       "releaseDate": "2019-04-25",
@@ -726,10 +673,7 @@
       "gameCode": "FPS-016",
       "category": "shooter",
       "platform": "nintendo-switch",
-      "platforms": [
-        "nintendo-switch",
-        "pc-windows"
-      ],
+      "platforms": ["nintendo-switch", "pc-windows"],
       "playtimeHours": 30,
       "price": 399,
       "releaseDate": "2023-11-10",

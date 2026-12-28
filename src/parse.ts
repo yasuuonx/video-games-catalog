@@ -19,7 +19,9 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isNullableNumber(value: unknown): value is number | null {
-  return value === null || (typeof value === 'number' && Number.isFinite(value));
+  return (
+    value === null || (typeof value === 'number' && Number.isFinite(value))
+  );
 }
 
 function isPlatformValue(value: unknown): value is Platform {

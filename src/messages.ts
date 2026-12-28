@@ -34,11 +34,11 @@ export function getNativeMessage(field: FormField): string {
   }
 
   if (validity.tooShort && !(field instanceof HTMLSelectElement)) {
-    return `Введіть щонайменше ${field.minLength} символів (зараз ${field.value.length})`;
+    return `Введіть щонайменше ${String(field.minLength)} символів (зараз ${String(field.value.length)})`;
   }
 
   if (validity.tooLong && !(field instanceof HTMLSelectElement)) {
-    return `Введіть не більше ${field.maxLength} символів (зараз ${field.value.length})`;
+    return `Введіть не більше ${String(field.maxLength)} символів (зараз ${String(field.value.length)})`;
   }
 
   if (validity.rangeUnderflow && field instanceof HTMLInputElement) {

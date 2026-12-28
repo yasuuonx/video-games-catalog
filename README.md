@@ -7,6 +7,7 @@
 **Опублікована сторінка:** https://yasuuonx.github.io/video-games-catalog/
 
 ## Результат впровадження станів, анімацій та View Transitions (ЛР № 18)
+
 - Додано токени руху в `:root` (`--duration-fast`, `--duration-normal`, `--duration-slow`, `--ease-out`, `--ease-in-out`, `--stagger-step`) із єдиним обнуленням у `@media (prefers-reduced-motion: reduce)`.
 - Оформлено стани всіх інтерактивних елементів через ARIA-селектори (`[aria-pressed="true"]`, `[aria-current="page"]`, `[aria-expanded="true"]`, `[aria-busy="true"]`, `:user-invalid`, `:active`, `:disabled`, `:focus-within` / `:has(:focus-visible)`) з явними переходами без `transition: all`.
 - Додано поступову появу карток (`@keyframes card-in` з `--index` до 8 у `createCard`) і композитну анімацію блиску скелетона через `::after` + `translate` (0 некомпозитних анімацій у Lighthouse).

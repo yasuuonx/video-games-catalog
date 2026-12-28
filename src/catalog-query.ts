@@ -29,7 +29,8 @@ function parsePage(raw: string | null): number {
 export function readCatalogQuery(params: URLSearchParams): CatalogQuery {
   const category = params.get('category') ?? '';
   const sort = params.get('sort') ?? '';
-  const rawQuery = params.get('q') ?? params.get('query') ?? DEFAULT_QUERY.query;
+  const rawQuery =
+    params.get('q') ?? params.get('query') ?? DEFAULT_QUERY.query;
   const completedOnly = params.get('completedOnly') === 'true';
 
   const result: CatalogQuery = {

@@ -40,8 +40,10 @@ const service = createService(
   window.location.search,
 );
 
-const groupValidators: ReadonlyMap<string, GroupValidator<ValidationContext>> =
-  new Map([['platforms', (selected) => validatePlatformsRequired(selected)]]);
+const groupValidators: ReadonlyMap<
+  string,
+  GroupValidator<ValidationContext>
+> = new Map([['platforms', (selected) => validatePlatformsRequired(selected)]]);
 
 const dependencies: ReadonlyMap<string, readonly string[]> = new Map([
   ['isCompleted', ['releaseDate']],

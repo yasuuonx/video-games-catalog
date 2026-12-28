@@ -134,13 +134,13 @@ export function renderCatalogState(
         view.categoryLabels,
         view.platformLabels,
       );
-      const countText = `Знайдено ${pageData.total} ${pluralize(
+      const countText = `Знайдено ${String(pageData.total)} ${pluralize(
         pageData.total,
         GAME_FORMS,
       )}`;
       view.status.textContent =
         pageData.pages > 1
-          ? `${countText} (сторінка ${pageData.page} із ${pageData.pages})`
+          ? `${countText} (сторінка ${String(pageData.page)} із ${String(pageData.pages)})`
           : countText;
       renderPagination(
         view.pagination,

@@ -38,11 +38,31 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: false,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i7-7700 / Ryzen 5 2500X', recommended: 'Intel Core i5-10500 / Ryzen 5 3700X' },
-      { parameter: 'Оперативна памʼять', minimum: '8 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 960 / RX 470', recommended: 'NVIDIA RTX 2060 / RX 5600XT' },
-      { parameter: 'Місце на накопичувачі', minimum: '100 ГБ (SSD)', recommended: '100 ГБ (NVMe SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i7-7700 / Ryzen 5 2500X',
+        recommended: 'Intel Core i5-10500 / Ryzen 5 3700X',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '8 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 960 / RX 470',
+        recommended: 'NVIDIA RTX 2060 / RX 5600XT',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '100 ГБ (SSD)',
+        recommended: '100 ГБ (NVMe SSD)',
+      },
     ],
   },
   {
@@ -56,18 +76,35 @@ export const GAMES: readonly VideoGame[] = [
     price: 899,
     releaseDate: '2011-11-11',
     coverImage: './assets/img/skyrim-800.jpg',
-    imageAlt: 'Обкладинка гри The Elder Scrolls V: Skyrim із символом імперського дракона',
+    imageAlt:
+      'Обкладинка гри The Elder Scrolls V: Skyrim із символом імперського дракона',
     developer: 'Bethesda Game Studios',
     description:
       'Рольова гра з відкритим світом у північній провінції Тамріеля, відома свободою дослідження та потужною екосистемою модифікацій.',
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel i5-750 / AMD Phenom II X4', recommended: 'Intel i5-2400 / AMD FX-8320' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel i5-750 / AMD Phenom II X4',
+        recommended: 'Intel i5-2400 / AMD FX-8320',
+      },
       { parameter: 'Оперативна памʼять', minimum: '8 ГБ', recommended: '8 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 470 / AMD HD 7870', recommended: 'NVIDIA GTX 780 / AMD R9 290' },
-      { parameter: 'Місце на накопичувачі', minimum: '12 ГБ', recommended: '12 ГБ (SSD)' },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 470 / AMD HD 7870',
+        recommended: 'NVIDIA GTX 780 / AMD R9 290',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '12 ГБ',
+        recommended: '12 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -81,18 +118,35 @@ export const GAMES: readonly VideoGame[] = [
     price: 1199,
     releaseDate: '2016-10-21',
     coverImage: './assets/img/civ6-800.jpg',
-    imageAlt: "Промо-арт стратегії Sid Meier's Civilization VI із фігурою Атланта",
+    imageAlt:
+      "Промо-арт стратегії Sid Meier's Civilization VI із фігурою Атланта",
     developer: 'Firaxis Games',
     description:
       'Покрокова 4X-стратегія, у якій гравець розвиває власну цивілізацію від античних поселень до освоєння космосу через дипломатію, науку або війну.',
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 7 / 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i3 2.5 ГГц', recommended: 'Intel Core i5 2.5 ГГц' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 7 / 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i3 2.5 ГГц',
+        recommended: 'Intel Core i5 2.5 ГГц',
+      },
       { parameter: 'Оперативна памʼять', minimum: '4 ГБ', recommended: '8 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTS 450 / AMD 5570', recommended: 'NVIDIA GTX 770 / AMD 7970' },
-      { parameter: 'Місце на накопичувачі', minimum: '12 ГБ', recommended: '16 ГБ (SSD)' },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTS 450 / AMD 5570',
+        recommended: 'NVIDIA GTX 770 / AMD 7970',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '12 ГБ',
+        recommended: '16 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -106,17 +160,38 @@ export const GAMES: readonly VideoGame[] = [
     price: 599,
     releaseDate: '2018-02-13',
     coverImage: './assets/img/kcd-800.jpg',
-    imageAlt: 'Середньовічний лицар на тлі фортеці з обкладинки Kingdom Come: Deliverance',
+    imageAlt:
+      'Середньовічний лицар на тлі фортеці з обкладинки Kingdom Come: Deliverance',
     developer: 'Warhorse Studios',
     description: 'Історична RPG без магії у Богемії XV століття.',
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 7 / 10 64-bit', recommended: 'Windows 10 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i5-2500K / AMD FX-8320', recommended: 'Intel Core i7-3770 / Ryzen 5 1600' },
-      { parameter: 'Оперативна памʼять', minimum: '8 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 660 / Radeon HD 7870', recommended: 'NVIDIA GTX 1060 / RX 580' },
-      { parameter: 'Місце на накопичувачі', minimum: '70 ГБ', recommended: '70 ГБ (SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 7 / 10 64-bit',
+        recommended: 'Windows 10 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i5-2500K / AMD FX-8320',
+        recommended: 'Intel Core i7-3770 / Ryzen 5 1600',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '8 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 660 / Radeon HD 7870',
+        recommended: 'NVIDIA GTX 1060 / RX 580',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '70 ГБ',
+        recommended: '70 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -137,11 +212,31 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: false,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i5-750 (4 потоки)', recommended: 'AMD Ryzen 5 5600 / Intel i5-12400' },
-      { parameter: 'Оперативна памʼять', minimum: '8 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'Відеокарта 1 ГБ із DirectX 11', recommended: 'NVIDIA RTX 2060 / RX 6600' },
-      { parameter: 'Місце на накопичувачі', minimum: '85 ГБ', recommended: '85 ГБ (SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i5-750 (4 потоки)',
+        recommended: 'AMD Ryzen 5 5600 / Intel i5-12400',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '8 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'Відеокарта 1 ГБ із DirectX 11',
+        recommended: 'NVIDIA RTX 2060 / RX 6600',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '85 ГБ',
+        recommended: '85 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -161,11 +256,31 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: false,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Двоядерний 2.8 ГГц', recommended: 'Чотириядерний 3.2 ГГц' },
-      { parameter: 'Оперативна памʼять', minimum: '4 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GeForce 8600 / GT 9600', recommended: 'NVIDIA GTX 1060 / RX 580' },
-      { parameter: 'Місце на накопичувачі', minimum: '60 ГБ', recommended: '60 ГБ (SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Двоядерний 2.8 ГГц',
+        recommended: 'Чотириядерний 3.2 ГГц',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '4 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GeForce 8600 / GT 9600',
+        recommended: 'NVIDIA GTX 1060 / RX 580',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '60 ГБ',
+        recommended: '60 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -179,18 +294,39 @@ export const GAMES: readonly VideoGame[] = [
     price: 999,
     releaseDate: '2015-05-19',
     coverImage: './assets/img/witcher3-800.jpg',
-    imageAlt: 'Геральт із Рівії на обкладинці The Witcher 3: Wild Hunt Complete Edition',
+    imageAlt:
+      'Геральт із Рівії на обкладинці The Witcher 3: Wild Hunt Complete Edition',
     developer: 'CD PROJEKT RED',
     description:
       'Масштабна сюжетна рольова гра у темному фентезійному світі Континенту, що поєднує основну історію пошуків Цірі з двома великими доповненнями «Серця з каменю» та «Кров і вино», десятками нелінійних побічних квестів і системою полювання на чудовиськ.',
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i5-7400 / Ryzen 5 1600', recommended: 'Intel Core i7-8700 / Ryzen 5 3600' },
-      { parameter: 'Оперативна памʼять', minimum: '8 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 970 / RX 480', recommended: 'NVIDIA RTX 3060 / RX 6700 XT' },
-      { parameter: 'Місце на накопичувачі', minimum: '50 ГБ', recommended: '50 ГБ (SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i5-7400 / Ryzen 5 1600',
+        recommended: 'Intel Core i7-8700 / Ryzen 5 3600',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '8 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 970 / RX 480',
+        recommended: 'NVIDIA RTX 3060 / RX 6700 XT',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '50 ГБ',
+        recommended: '50 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -204,18 +340,39 @@ export const GAMES: readonly VideoGame[] = [
     price: 1599,
     releaseDate: '2025-02-04',
     coverImage: './assets/img/kcd2-800.jpg',
-    imageAlt: 'Середньовічний воїн із мечем на промо-арті Kingdom Come: Deliverance II',
+    imageAlt:
+      'Середньовічний воїн із мечем на промо-арті Kingdom Come: Deliverance II',
     developer: 'Warhorse Studios',
     description:
       'Продовження історичної саги про Індржиха зі Скалиці в роздертій громадянською війною Богемії XV століття (тимчасово недоступна в локальній колекції).',
     isCompleted: false,
     isAvailable: false,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i5-8400 / Ryzen 5 2600', recommended: 'Intel Core i7-13700K / Ryzen 7 7800X3D' },
-      { parameter: 'Оперативна памʼять', minimum: '16 ГБ', recommended: '32 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 1060 / RX 580', recommended: 'NVIDIA RTX 4070 / RX 7800 XT' },
-      { parameter: 'Місце на накопичувачі', minimum: '100 ГБ (SSD)', recommended: '100 ГБ (NVMe SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i5-8400 / Ryzen 5 2600',
+        recommended: 'Intel Core i7-13700K / Ryzen 7 7800X3D',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '16 ГБ',
+        recommended: '32 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 1060 / RX 580',
+        recommended: 'NVIDIA RTX 4070 / RX 7800 XT',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '100 ГБ (SSD)',
+        recommended: '100 ГБ (NVMe SSD)',
+      },
     ],
   },
   {
@@ -229,18 +386,39 @@ export const GAMES: readonly VideoGame[] = [
     price: 299,
     releaseDate: '2003-08-22',
     coverImage: './assets/img/skyrim-800.jpg',
-    imageAlt: 'Фентезійний пейзаж острова Хорініс для класичної рольової гри Готика II',
+    imageAlt:
+      'Фентезійний пейзаж острова Хорініс для класичної рольової гри Готика II',
     developer: 'Piranha Bytes',
     description:
       'Культова рольова гра з живим світом острова Хорініс, трьома фракціями та високою складністю початкових етапів пригоди.',
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 7 / 10', recommended: 'Windows 10 / 11' },
-      { parameter: 'Процесор', minimum: 'Intel Pentium III 1.2 ГГц', recommended: 'Intel Core i3' },
-      { parameter: 'Оперативна памʼять', minimum: '512 МБ', recommended: '2 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'DirectX 8.1 64 МБ', recommended: 'DirectX 11 512 МБ' },
-      { parameter: 'Місце на накопичувачі', minimum: '5 ГБ', recommended: '5 ГБ (SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 7 / 10',
+        recommended: 'Windows 10 / 11',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Pentium III 1.2 ГГц',
+        recommended: 'Intel Core i3',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '512 МБ',
+        recommended: '2 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'DirectX 8.1 64 МБ',
+        recommended: 'DirectX 11 512 МБ',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '5 ГБ',
+        recommended: '5 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -261,11 +439,27 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: false,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 8 / 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Celeron G1820', recommended: 'Intel Core i3-6100' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 8 / 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Celeron G1820',
+        recommended: 'Intel Core i3-6100',
+      },
       { parameter: 'Оперативна памʼять', minimum: '4 ГБ', recommended: '8 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GT 730 / Radeon R7 240', recommended: 'NVIDIA GTX 660 / RX 460' },
-      { parameter: 'Місце на накопичувачі', minimum: '6 ГБ', recommended: '6 ГБ (SSD)' },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GT 730 / Radeon R7 240',
+        recommended: 'NVIDIA GTX 660 / RX 460',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '6 ГБ',
+        recommended: '6 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -286,11 +480,27 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Linux / Windows 10 64-bit', recommended: 'Linux / Windows 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core 2 Duo', recommended: 'Intel Core i5' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Linux / Windows 10 64-bit',
+        recommended: 'Linux / Windows 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core 2 Duo',
+        recommended: 'Intel Core i5',
+      },
       { parameter: 'Оперативна памʼять', minimum: '4 ГБ', recommended: '8 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'DirectX 11 512 МБ', recommended: 'NVIDIA GTX 1060 / RX 580' },
-      { parameter: 'Місце на накопичувачі', minimum: '20 ГБ', recommended: '20 ГБ (SSD)' },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'DirectX 11 512 МБ',
+        recommended: 'NVIDIA GTX 1060 / RX 580',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '20 ГБ',
+        recommended: '20 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -311,11 +521,31 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i5-8400 / Ryzen 3 3300X', recommended: 'Intel Core i7-8700K / Ryzen 5 3600X' },
-      { parameter: 'Оперативна памʼять', minimum: '12 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 1060 3 ГБ / RX 580', recommended: 'NVIDIA GTX 1070 / RX Vega 56' },
-      { parameter: 'Місце на накопичувачі', minimum: '60 ГБ', recommended: '60 ГБ (SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i5-8400 / Ryzen 3 3300X',
+        recommended: 'Intel Core i7-8700K / Ryzen 5 3600X',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '12 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 1060 3 ГБ / RX 580',
+        recommended: 'NVIDIA GTX 1070 / RX Vega 56',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '60 ГБ',
+        recommended: '60 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -329,18 +559,35 @@ export const GAMES: readonly VideoGame[] = [
     price: 799,
     releaseDate: '2013-08-13',
     coverImage: './assets/img/civ6-800.jpg',
-    imageAlt: 'Історична мапа держав раннього Нового часу для Європа Універсаліс IV',
+    imageAlt:
+      'Історична мапа держав раннього Нового часу для Європа Універсаліс IV',
     developer: 'Paradox Development Studio',
     description:
       'Глобальна історична стратегія про управління державою, торгівлею, колонізацією та дипломатією протягом чотирьох століть.',
     isCompleted: false,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i3-2105', recommended: 'Intel Core i5-3570K' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i3-2105',
+        recommended: 'Intel Core i5-3570K',
+      },
       { parameter: 'Оперативна памʼять', minimum: '4 ГБ', recommended: '8 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 460 / Radeon HD 5850', recommended: 'NVIDIA GTX 560 Ti' },
-      { parameter: 'Місце на накопичувачі', minimum: '6 ГБ', recommended: '10 ГБ (SSD)' },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 460 / Radeon HD 5850',
+        recommended: 'NVIDIA GTX 560 Ti',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '6 ГБ',
+        recommended: '10 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -361,11 +608,31 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: false,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i5-8400', recommended: 'AMD Ryzen 5 5600' },
-      { parameter: 'Оперативна памʼять', minimum: '8 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 1060', recommended: 'NVIDIA RTX 3060' },
-      { parameter: 'Місце на накопичувачі', minimum: '40 ГБ (SSD)', recommended: '40 ГБ (NVMe SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i5-8400',
+        recommended: 'AMD Ryzen 5 5600',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '8 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 1060',
+        recommended: 'NVIDIA RTX 3060',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '40 ГБ (SSD)',
+        recommended: '40 ГБ (NVMe SSD)',
+      },
     ],
   },
   {
@@ -379,18 +646,35 @@ export const GAMES: readonly VideoGame[] = [
     price: 479,
     releaseDate: '2019-04-25',
     coverImage: './assets/img/civ6-800.jpg',
-    imageAlt: 'Антична карта Середземноморʼя для глобальної стратегії Імператор: Рим',
+    imageAlt:
+      'Антична карта Середземноморʼя для глобальної стратегії Імператор: Рим',
     developer: 'Paradox Development Studio',
     description:
       'Антична глобальна стратегія про розбудову Римської республіки, військові кампанії, сенатські інтриги та економіку провінцій.',
     isCompleted: false,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 10 / 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i3-550 / AMD Phenom II X6', recommended: 'Intel Core i5-3570K / Ryzen 5 2400G' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 10 / 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i3-550 / AMD Phenom II X6',
+        recommended: 'Intel Core i5-3570K / Ryzen 5 2400G',
+      },
       { parameter: 'Оперативна памʼять', minimum: '4 ГБ', recommended: '6 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 460 / Radeon HD 6970', recommended: 'NVIDIA GTX 660 / Radeon R9 380' },
-      { parameter: 'Місце на накопичувачі', minimum: '10 ГБ', recommended: '10 ГБ (SSD)' },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 460 / Radeon HD 6970',
+        recommended: 'NVIDIA GTX 660 / Radeon R9 380',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '10 ГБ',
+        recommended: '10 ГБ (SSD)',
+      },
     ],
   },
   {
@@ -411,11 +695,31 @@ export const GAMES: readonly VideoGame[] = [
     isCompleted: true,
     isAvailable: true,
     requirements: [
-      { parameter: 'Операційна система', minimum: 'Windows 10 64-bit', recommended: 'Windows 11 64-bit' },
-      { parameter: 'Процесор', minimum: 'Intel Core i5-6600', recommended: 'Intel Core i5-10400' },
-      { parameter: 'Оперативна памʼять', minimum: '8 ГБ', recommended: '16 ГБ' },
-      { parameter: 'Відеокарта', minimum: 'NVIDIA GTX 960', recommended: 'NVIDIA RTX 2060' },
-      { parameter: 'Місце на накопичувачі', minimum: '25 ГБ', recommended: '25 ГБ (SSD)' },
+      {
+        parameter: 'Операційна система',
+        minimum: 'Windows 10 64-bit',
+        recommended: 'Windows 11 64-bit',
+      },
+      {
+        parameter: 'Процесор',
+        minimum: 'Intel Core i5-6600',
+        recommended: 'Intel Core i5-10400',
+      },
+      {
+        parameter: 'Оперативна памʼять',
+        minimum: '8 ГБ',
+        recommended: '16 ГБ',
+      },
+      {
+        parameter: 'Відеокарта',
+        minimum: 'NVIDIA GTX 960',
+        recommended: 'NVIDIA RTX 2060',
+      },
+      {
+        parameter: 'Місце на накопичувачі',
+        minimum: '25 ГБ',
+        recommended: '25 ГБ (SSD)',
+      },
     ],
   },
 ];

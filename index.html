@@ -1,237 +1,413 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Каталог відеоігор - Video Games Catalog</title>
-  <meta name="description" content="Персональний каталог відеоігор із фільтрацією, сортуванням, статистикою та переходами на сторінки огляду.">
-  <link rel="canonical" href="https://yasuuonx.github.io/video-games-catalog/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Каталог відеоігор — Video Games Catalog">
-  <meta property="og:description" content="Персональний каталог відеоігор із серверним пошуком, фільтрацією за жанрами, сортуванням, статистикою та сторінками огляду.">
-  <meta property="og:image" content="https://yasuuonx.github.io/video-games-catalog/images/og-cover.webp">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yasuuonx.github.io/video-games-catalog/">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Каталог відеоігор — Video Games Catalog",
-      "description": "Персональний каталог відеоігор із пошуком, фільтрацією за жанрами (Action RPG, RPG, Стратегія, Шутер, MOBA, Симулятор), сортуванням та сторінками огляду.",
-      "url": "https://yasuuonx.github.io/video-games-catalog/",
-      "inLanguage": "uk",
-      "mainEntity": {
-        "@type": "ItemList",
-        "name": "Добірка відеоігор каталогу",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "VideoGame",
-              "name": "Path of Exile 2",
-              "description": "Ізометрична рольова гра в жанрі Action RPG з новою кампанією, переробленою бойовою системою та глибокою кастомізацією персонажа.",
-              "genre": "Action RPG",
-              "gamePlatform": ["Windows (PC)", "PlayStation 5", "Xbox Series X/S"],
-              "datePublished": "2024-12-06",
-              "author": { "@type": "Organization", "name": "Grinding Gear Games" },
-              "image": "https://yasuuonx.github.io/video-games-catalog/images/game-poe2-wide-960.webp",
-              "url": "https://yasuuonx.github.io/video-games-catalog/details.html?id=game-poe2",
-              "offers": {
-                "@type": "Offer",
-                "price": "1200",
-                "priceCurrency": "UAH"
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог відеоігор - Video Games Catalog</title>
+    <meta
+      name="description"
+      content="Персональний каталог відеоігор із фільтрацією, сортуванням, статистикою та переходами на сторінки огляду."
+    />
+    <link
+      rel="canonical"
+      href="https://yasuuonx.github.io/video-games-catalog/"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta
+      property="og:title"
+      content="Каталог відеоігор — Video Games Catalog"
+    />
+    <meta
+      property="og:description"
+      content="Персональний каталог відеоігор із серверним пошуком, фільтрацією за жанрами, сортуванням, статистикою та сторінками огляду."
+    />
+    <meta
+      property="og:image"
+      content="https://yasuuonx.github.io/video-games-catalog/images/og-cover.webp"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://yasuuonx.github.io/video-games-catalog/"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Каталог відеоігор — Video Games Catalog",
+        "description": "Персональний каталог відеоігор із пошуком, фільтрацією за жанрами (Action RPG, RPG, Стратегія, Шутер, MOBA, Симулятор), сортуванням та сторінками огляду.",
+        "url": "https://yasuuonx.github.io/video-games-catalog/",
+        "inLanguage": "uk",
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "Добірка відеоігор каталогу",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Path of Exile 2",
+                "description": "Ізометрична рольова гра в жанрі Action RPG з новою кампанією, переробленою бойовою системою та глибокою кастомізацією персонажа.",
+                "genre": "Action RPG",
+                "gamePlatform": [
+                  "Windows (PC)",
+                  "PlayStation 5",
+                  "Xbox Series X/S"
+                ],
+                "datePublished": "2024-12-06",
+                "author": {
+                  "@type": "Organization",
+                  "name": "Grinding Gear Games"
+                },
+                "image": "https://yasuuonx.github.io/video-games-catalog/images/game-poe2-wide-960.webp",
+                "url": "https://yasuuonx.github.io/video-games-catalog/details.html?id=game-poe2",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "1200",
+                  "priceCurrency": "UAH"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "VideoGame",
+                "name": "The Elder Scrolls V: Skyrim",
+                "description": "Культова рольова гра з відкритим світом у провінції Скайрім, сотнями квестів, гільдіями та вільним розвитком персонажа.",
+                "genre": "RPG",
+                "gamePlatform": [
+                  "Windows (PC)",
+                  "PlayStation 5",
+                  "Xbox Series X/S",
+                  "Nintendo Switch"
+                ],
+                "datePublished": "2011-11-11",
+                "author": {
+                  "@type": "Organization",
+                  "name": "Bethesda Game Studios"
+                },
+                "image": "https://yasuuonx.github.io/video-games-catalog/images/game-skyrim-wide-960.webp",
+                "url": "https://yasuuonx.github.io/video-games-catalog/details.html?id=game-skyrim",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "650",
+                  "priceCurrency": "UAH"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Sid Meier's Civilization VI",
+                "description": "Покрокова глобальна 4X-стратегія, у якій гравець веде цивілізацію від кам'яної доби до освоєння космосу.",
+                "genre": "Стратегія",
+                "gamePlatform": [
+                  "Windows (PC)",
+                  "macOS",
+                  "Linux / SteamOS",
+                  "Nintendo Switch"
+                ],
+                "datePublished": "2016-10-21",
+                "author": { "@type": "Organization", "name": "Firaxis Games" },
+                "image": "https://yasuuonx.github.io/video-games-catalog/images/game-civ6-wide-960.webp",
+                "url": "https://yasuuonx.github.io/video-games-catalog/details.html?id=game-civ6",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "900",
+                  "priceCurrency": "UAH"
+                }
               }
             }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "VideoGame",
-              "name": "The Elder Scrolls V: Skyrim",
-              "description": "Культова рольова гра з відкритим світом у провінції Скайрім, сотнями квестів, гільдіями та вільним розвитком персонажа.",
-              "genre": "RPG",
-              "gamePlatform": ["Windows (PC)", "PlayStation 5", "Xbox Series X/S", "Nintendo Switch"],
-              "datePublished": "2011-11-11",
-              "author": { "@type": "Organization", "name": "Bethesda Game Studios" },
-              "image": "https://yasuuonx.github.io/video-games-catalog/images/game-skyrim-wide-960.webp",
-              "url": "https://yasuuonx.github.io/video-games-catalog/details.html?id=game-skyrim",
-              "offers": {
-                "@type": "Offer",
-                "price": "650",
-                "priceCurrency": "UAH"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "VideoGame",
-              "name": "Sid Meier's Civilization VI",
-              "description": "Покрокова глобальна 4X-стратегія, у якій гравець веде цивілізацію від кам'яної доби до освоєння космосу.",
-              "genre": "Стратегія",
-              "gamePlatform": ["Windows (PC)", "macOS", "Linux / SteamOS", "Nintendo Switch"],
-              "datePublished": "2016-10-21",
-              "author": { "@type": "Organization", "name": "Firaxis Games" },
-              "image": "https://yasuuonx.github.io/video-games-catalog/images/game-civ6-wide-960.webp",
-              "url": "https://yasuuonx.github.io/video-games-catalog/details.html?id=game-civ6",
-              "offers": {
-                "@type": "Offer",
-                "price": "900",
-                "priceCurrency": "UAH"
-              }
-            }
-          }
-        ]
+          ]
+        }
       }
-    }
-  </script>
-  <!-- include: theme-script.html -->
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/main.ts"></script>
-</head>
-<body class="page">
-  <a class="skip-link" href="#main-content">Перейти до змісту</a>
-  <!-- include: site-header.html -->
+    </script>
+    <!-- include: theme-script.html -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main-content">Перейти до змісту</a>
+    <!-- include: site-header.html -->
 
-  <main id="main-content" class="page-main catalog-layout">
-    <h1>Каталог відеоігор</h1>
+    <main id="main-content" class="page-main catalog-layout">
+      <h1>Каталог відеоігор</h1>
 
-    <p id="catalog-notice" class="form-status" role="status" hidden></p>
+      <p id="catalog-notice" class="form-status" role="status" hidden></p>
 
-    <section id="filters" class="page-section" aria-labelledby="filters-heading">
-      <h2 id="filters-heading">Фільтрація та сортування</h2>
-      <form id="filter-form" class="form filter-form" action="#catalog" method="get">
-        <div class="filter-form__controls">
-          <p class="form__row filter-form__control">
-            <label class="form__label" for="search-query">Пошук у каталозі:</label>
-            <input class="form__field" type="search" id="search-query" name="query" placeholder="Назва або ключове слово з опису">
-          </p>
-          <p class="form__row filter-form__control">
-            <label class="form__label" for="sort-by">Сортувати за:</label>
-            <select class="form__field" id="sort-by" name="sort">
-              <option value="title-asc" selected>За назвою (А-Я)</option>
-              <option value="hours-asc">За часом проходження: спочатку коротші</option>
-              <option value="hours-desc">За часом проходження: спочатку довші</option>
-              <option value="date-desc">За датою виходу: спочатку нові</option>
-            </select>
-          </p>
-        </div>
-
-        <fieldset class="filter-form__chips-group">
-          <legend class="form__legend">Жанр (категорія)</legend>
-          <div class="chips">
-            <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="all" checked>
-              Усі
-            </label>
-            <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="arpg">
-              Action RPG
-            </label>
-            <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="rpg">
-              RPG
-            </label>
-            <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="strategy">
-              Стратегія
-            </label>
-            <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="shooter">
-              Шутер
-            </label>
-            <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="moba">
-              MOBA
-            </label>
-            <label class="chip">
-              <input class="chip__input" type="radio" name="category" value="simulator">
-              Симулятор
-            </label>
+      <section
+        id="filters"
+        class="page-section"
+        aria-labelledby="filters-heading"
+      >
+        <h2 id="filters-heading">Фільтрація та сортування</h2>
+        <form
+          id="filter-form"
+          class="form filter-form"
+          action="#catalog"
+          method="get"
+        >
+          <div class="filter-form__controls">
+            <p class="form__row filter-form__control">
+              <label class="form__label" for="search-query"
+                >Пошук у каталозі:</label
+              >
+              <input
+                class="form__field"
+                type="search"
+                id="search-query"
+                name="query"
+                placeholder="Назва або ключове слово з опису"
+              />
+            </p>
+            <p class="form__row filter-form__control">
+              <label class="form__label" for="sort-by">Сортувати за:</label>
+              <select class="form__field" id="sort-by" name="sort">
+                <option value="title-asc" selected>За назвою (А-Я)</option>
+                <option value="hours-asc">
+                  За часом проходження: спочатку коротші
+                </option>
+                <option value="hours-desc">
+                  За часом проходження: спочатку довші
+                </option>
+                <option value="date-desc">
+                  За датою виходу: спочатку нові
+                </option>
+              </select>
+            </p>
           </div>
-        </fieldset>
 
-        <div class="filter-form__bottom">
-          <p class="form__choice">
-            <input class="form__choice-input" type="checkbox" id="completed-only" name="completedOnly" value="true">
-            <label for="completed-only">Показати лише пройдені</label>
-          </p>
-          <p class="form__actions">
-            <button class="button button--primary" type="submit">Застосувати</button>
-            <button class="button button--secondary" type="reset">Скинути</button>
+          <fieldset class="filter-form__chips-group">
+            <legend class="form__legend">Жанр (категорія)</legend>
+            <div class="chips">
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="all"
+                  checked
+                />
+                Усі
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="arpg"
+                />
+                Action RPG
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="rpg"
+                />
+                RPG
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="strategy"
+                />
+                Стратегія
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="shooter"
+                />
+                Шутер
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="moba"
+                />
+                MOBA
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="simulator"
+                />
+                Симулятор
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="filter-form__bottom">
+            <p class="form__choice">
+              <input
+                class="form__choice-input"
+                type="checkbox"
+                id="completed-only"
+                name="completedOnly"
+                value="true"
+              />
+              <label for="completed-only">Показати лише пройдені</label>
+            </p>
+            <p class="form__actions">
+              <button class="button button--primary" type="submit">
+                Застосувати
+              </button>
+              <button class="button button--secondary" type="reset">
+                Скинути
+              </button>
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <section id="stats" class="page-section" aria-labelledby="stats-heading">
+        <h2 id="stats-heading">Статистика відібраних ігор</h2>
+        <dl id="catalog-stats" class="stats-grid"></dl>
+      </section>
+
+      <section
+        id="catalog"
+        class="page-section"
+        aria-labelledby="catalog-heading"
+      >
+        <h2 id="catalog-heading" tabindex="-1">Колекція ігор</h2>
+        <p id="results-count" class="catalog-status" role="status"></p>
+        <ul id="games-list" class="catalog-list"></ul>
+        <div id="catalog-empty" class="catalog-state" hidden>
+          <p id="catalog-empty-message" class="catalog-state__text"></p>
+          <p class="catalog-state__actions">
+            <button
+              id="catalog-reset-btn"
+              class="button button--primary"
+              type="button"
+            >
+              Скинути фільтри
+            </button>
           </p>
         </div>
-      </form>
-    </section>
-
-    <section id="stats" class="page-section" aria-labelledby="stats-heading">
-      <h2 id="stats-heading">Статистика відібраних ігор</h2>
-      <dl id="catalog-stats" class="stats-grid"></dl>
-    </section>
-
-    <section id="catalog" class="page-section" aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading" tabindex="-1">Колекція ігор</h2>
-      <p id="results-count" class="catalog-status" role="status"></p>
-      <ul id="games-list" class="catalog-list"></ul>
-      <div id="catalog-empty" class="catalog-state" hidden>
-        <p id="catalog-empty-message" class="catalog-state__text"></p>
-        <p class="catalog-state__actions">
-          <button id="catalog-reset-btn" class="button button--primary" type="button">Скинути фільтри</button>
-        </p>
-      </div>
-      <div id="catalog-error" class="catalog-state catalog-state--error" role="alert" hidden>
-        <p id="catalog-error-message" class="catalog-state__text"></p>
-        <p class="catalog-state__actions">
-          <button id="catalog-retry-btn" class="button button--primary" type="button">Спробувати ще раз</button>
-        </p>
-      </div>
-      <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden></nav>
-      <noscript>
-        <p class="noscript-notice">Для відображення каталогу відеоігор увімкніть JavaScript у налаштуваннях браузера.</p>
-      </noscript>
-
-      <template id="game-card-template">
-        <li class="catalog-list__item">
-          <article class="card">
-            <h3 class="card__title"><a class="card__title-link" href="./details.html">Назва гри</a></h3>
-            <img
-              class="card__image"
-              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-              alt=""
-              width="640"
-              height="480"
-              loading="lazy"
+        <div
+          id="catalog-error"
+          class="catalog-state catalog-state--error"
+          role="alert"
+          hidden
+        >
+          <p id="catalog-error-message" class="catalog-state__text"></p>
+          <p class="catalog-state__actions">
+            <button
+              id="catalog-retry-btn"
+              class="button button--primary"
+              type="button"
             >
-            <div class="card__desc-box">
-              <p class="card__description" hidden></p>
-            </div>
-            <div class="card__footer">
-              <div class="card__meta">
-                <span class="badge" data-field="category"></span>
-                <span class="badge badge--platform" data-field="platform"></span>
-                <span class="badge" data-field="status"></span>
-              </div>
-              <div class="card__bottom">
-                <data class="card__metric" data-field="price" value="0"></data>
-                <data class="card__metric" data-field="hours" value="0"></data>
-                <time class="card__year" data-field="date" datetime="2026-01-01"></time>
-              </div>
-              <div class="card__actions">
-                <button class="button button--secondary card__action-btn" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
-                <button class="button button--secondary card__action-btn" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
-                <button class="button button--secondary card__action-btn" type="button" data-action="mark-completed" aria-pressed="false">У процесі</button>
-                <a class="card__details-link" href="./details.html">Детальніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-      </template>
-    </section>
-  </main>
+              Спробувати ще раз
+            </button>
+          </p>
+        </div>
+        <nav
+          id="pagination"
+          class="pagination"
+          aria-label="Сторінки каталогу"
+          hidden
+        ></nav>
+        <noscript>
+          <p class="noscript-notice">
+            Для відображення каталогу відеоігор увімкніть JavaScript у
+            налаштуваннях браузера.
+          </p>
+        </noscript>
 
-  <!-- include: site-footer.html -->
-</body>
+        <template id="game-card-template">
+          <li class="catalog-list__item">
+            <article class="card">
+              <h3 class="card__title">
+                <a class="card__title-link" href="./details.html">Назва гри</a>
+              </h3>
+              <img
+                class="card__image"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                alt=""
+                width="640"
+                height="480"
+                loading="lazy"
+              />
+              <div class="card__desc-box">
+                <p class="card__description" hidden></p>
+              </div>
+              <div class="card__footer">
+                <div class="card__meta">
+                  <span class="badge" data-field="category"></span>
+                  <span
+                    class="badge badge--platform"
+                    data-field="platform"
+                  ></span>
+                  <span class="badge" data-field="status"></span>
+                </div>
+                <div class="card__bottom">
+                  <data
+                    class="card__metric"
+                    data-field="price"
+                    value="0"
+                  ></data>
+                  <data
+                    class="card__metric"
+                    data-field="hours"
+                    value="0"
+                  ></data>
+                  <time
+                    class="card__year"
+                    data-field="date"
+                    datetime="2026-01-01"
+                  ></time>
+                </div>
+                <div class="card__actions">
+                  <button
+                    class="button button--secondary card__action-btn"
+                    type="button"
+                    data-action="favorite"
+                    aria-pressed="false"
+                  >
+                    У вибране
+                  </button>
+                  <button
+                    class="button button--secondary card__action-btn"
+                    type="button"
+                    data-action="toggle-description"
+                    aria-expanded="false"
+                  >
+                    Показати опис
+                  </button>
+                  <button
+                    class="button button--secondary card__action-btn"
+                    type="button"
+                    data-action="mark-completed"
+                    aria-pressed="false"
+                  >
+                    У процесі
+                  </button>
+                  <a class="card__details-link" href="./details.html"
+                    >Детальніше</a
+                  >
+                </div>
+              </div>
+            </article>
+          </li>
+        </template>
+      </section>
+    </main>
+
+    <!-- include: site-footer.html -->
+  </body>
 </html>

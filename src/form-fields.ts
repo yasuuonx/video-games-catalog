@@ -1,7 +1,5 @@
 export type FormField =
-  | HTMLInputElement
-  | HTMLSelectElement
-  | HTMLTextAreaElement;
+  HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 export function isFormField(element: Element): element is FormField {
   return (

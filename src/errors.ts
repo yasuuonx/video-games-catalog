@@ -19,7 +19,7 @@ export class HttpError extends ServiceError {
   readonly status: number;
 
   constructor(status: number, url: string) {
-    super(`Сервер відповів ${status} на запит ${url}`);
+    super(`Сервер відповів ${String(status)} на запит ${url}`);
     this.name = 'HttpError';
     this.status = status;
   }

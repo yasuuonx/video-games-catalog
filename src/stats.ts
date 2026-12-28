@@ -39,7 +39,7 @@ function formatBreakdown<K extends string>(
 ): string {
   const parts = keys
     .filter((key) => counts[key] > 0)
-    .map((key) => `${labels[key]}: ${counts[key]}`);
+    .map((key) => `${labels[key]}: ${String(counts[key])}`);
   return parts.length > 0 ? parts.join(', ') : '-';
 }
 
@@ -61,7 +61,7 @@ export function renderStats(
   const rangeText =
     stats.minHours === null || stats.maxHours === null
       ? '-'
-      : `${stats.minHours} - ${stats.maxHours} год`;
+      : `${String(stats.minHours)} - ${String(stats.maxHours)} год`;
 
   const nodes = [
     createStatItem('Відібрано ігор', String(stats.count)),

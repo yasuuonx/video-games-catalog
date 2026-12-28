@@ -47,7 +47,10 @@ const favoriteButton = requireElement(
   '#details-favorite-btn',
   HTMLButtonElement,
 );
-const statusSelect = requireElement('#details-status-select', HTMLSelectElement);
+const statusSelect = requireElement(
+  '#details-status-select',
+  HTMLSelectElement,
+);
 const editLink = requireElement('#edit-game-link', HTMLAnchorElement);
 const deleteButton = requireElement('#delete-game-btn', HTMLButtonElement);
 const deleteDialog = requireElement('#delete-dialog', HTMLDialogElement);

@@ -24,17 +24,14 @@ function isSameValue(a: unknown, b: unknown): boolean {
 }
 
 function copyField<K extends keyof NewVideoGame>(
-  patch: GamePatch,
-  source: NewVideoGame,
+  patch: Partial<Pick<NewVideoGame, K>>,
+  source: Pick<NewVideoGame, K>,
   key: K,
 ): void {
   patch[key] = source[key];
 }
 
-export function diffItem(
-  original: VideoGame,
-  edited: NewVideoGame,
-): GamePatch {
+export function diffItem(original: VideoGame, edited: NewVideoGame): GamePatch {
   const patch: GamePatch = {};
   for (const key of EDITABLE_FIELDS) {
     if (!isSameValue(original[key], edited[key])) {

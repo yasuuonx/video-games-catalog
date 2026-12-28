@@ -54,27 +54,27 @@
     color-scheme: light dark;
 
     /* Кольорова палітра світлої та темної тем через light-dark() */
-    --color-bg: light-dark(#F1F5F9, #0B1120);
-    --color-surface: light-dark(#FFFFFF, #111827);
-    --color-surface-alt: light-dark(#E2E8F0, #1E293B);
-    --color-text: light-dark(#0F172A, #F1F5F9);
-    --color-text-muted: light-dark(#475569, #94A3B8);
-    --color-accent: light-dark(#047857, #10B981);
-    --color-accent-hover: light-dark(#065F46, #34D399);
-    --color-accent-text: light-dark(#FFFFFF, #022C22);
-    --color-border: light-dark(#64748B, #64748B);
-    --color-focus: light-dark(#047857, #34D399);
-    --color-error: light-dark(#B91C1C, #F87171);
-    --color-success: light-dark(#047857, #34D399);
-    --color-badge-bg: light-dark(#D1FAE5, #064E3B);
-    --color-badge-text: light-dark(#065F46, #A7F3D0);
-    --color-platform-bg: light-dark(#E0F2FE, #0C4A6E);
-    --color-platform-text: light-dark(#075985, #BAE6FD);
+    --color-bg: light-dark(#f1f5f9, #0b1120);
+    --color-surface: light-dark(#ffffff, #111827);
+    --color-surface-alt: light-dark(#e2e8f0, #1e293b);
+    --color-text: light-dark(#0f172a, #f1f5f9);
+    --color-text-muted: light-dark(#475569, #94a3b8);
+    --color-accent: light-dark(#047857, #10b981);
+    --color-accent-hover: light-dark(#065f46, #34d399);
+    --color-accent-text: light-dark(#ffffff, #022c22);
+    --color-border: light-dark(#64748b, #64748b);
+    --color-focus: light-dark(#047857, #34d399);
+    --color-error: light-dark(#b91c1c, #f87171);
+    --color-success: light-dark(#047857, #34d399);
+    --color-badge-bg: light-dark(#d1fae5, #064e3b);
+    --color-badge-text: light-dark(#065f46, #a7f3d0);
+    --color-platform-bg: light-dark(#e0f2fe, #0c4a6e);
+    --color-platform-text: light-dark(#075985, #bae6fd);
 
     /* Шрифти */
-    --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
-    --font-heading: "Segoe UI", system-ui, Roboto, sans-serif;
-    --font-mono: ui-monospace, Consolas, "Courier New", monospace;
+    --font-body: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Segoe UI', system-ui, Roboto, sans-serif;
+    --font-mono: ui-monospace, Consolas, 'Courier New', monospace;
 
     /* Плинна шкала відступів */
     --space-xs: 0.25rem;
@@ -87,10 +87,15 @@
     --radius-s: 6px;
     --radius-card: 12px;
     --radius-pill: 999px;
-    --shadow-card: 0 2px 10px light-dark(rgba(15, 23, 42, 0.08), rgba(0, 0, 0, 0.45));
-    --shadow-raised: 0 8px 22px light-dark(rgba(15, 23, 42, 0.14), rgba(0, 0, 0, 0.55));
-    --color-skeleton: light-dark(#CBD5E1, #1E293B);
-    --color-shine: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
+    --shadow-card: 0 2px 10px
+      light-dark(rgba(15, 23, 42, 0.08), rgba(0, 0, 0, 0.45));
+    --shadow-raised: 0 8px 22px
+      light-dark(rgba(15, 23, 42, 0.14), rgba(0, 0, 0, 0.55));
+    --color-skeleton: light-dark(#cbd5e1, #1e293b);
+    --color-shine: light-dark(
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0.12)
+    );
 
     /* Токени руху */
     --duration-fast: 150ms;
@@ -101,11 +106,11 @@
     --stagger-step: 40ms;
   }
 
-  :root[data-theme="light"] {
+  :root[data-theme='light'] {
     color-scheme: light;
   }
 
-  :root[data-theme="dark"] {
+  :root[data-theme='dark'] {
     color-scheme: dark;
   }
 
@@ -250,7 +255,7 @@
     }
   }
 
-  .site-nav__link[aria-current="page"] {
+  .site-nav__link[aria-current='page'] {
     background-color: var(--color-accent);
     color: var(--color-accent-text);
     font-weight: 700;
@@ -288,12 +293,12 @@
   }
 
   .breadcrumbs__item + .breadcrumbs__item::before {
-    content: "/";
+    content: '/';
     margin-inline: var(--space-s);
     color: var(--color-text-muted);
   }
 
-  .breadcrumbs__item[aria-current="page"] {
+  .breadcrumbs__item[aria-current='page'] {
     color: var(--color-text);
     font-weight: 700;
   }
@@ -335,11 +340,11 @@
     max-inline-size: 42rem;
   }
 
-  .card:has([data-status="completed"]) {
+  .card:has([data-status='completed']) {
     border-inline-start: 6px solid var(--color-success);
   }
 
-  .card:has([data-status="in-progress"]) {
+  .card:has([data-status='in-progress']) {
     border-inline-start: 6px solid var(--color-border);
   }
 
@@ -393,12 +398,12 @@
     color: var(--color-platform-text);
   }
 
-  .badge[data-status="completed"] {
+  .badge[data-status='completed'] {
     background-color: var(--color-accent);
     color: var(--color-accent-text);
   }
 
-  .badge[data-status="in-progress"] {
+  .badge[data-status='in-progress'] {
     background-color: var(--color-surface-alt);
     color: var(--color-text);
     border: 1px solid var(--color-border);
@@ -532,7 +537,7 @@
     margin-block-end: var(--space-s);
   }
 
-  .footer-nav__link[aria-current="page"] {
+  .footer-nav__link[aria-current='page'] {
     font-weight: 700;
     text-decoration-thickness: 2px;
   }
@@ -604,7 +609,7 @@
   }
 
   .form__field:user-invalid + .form__hint::before {
-    content: "[Помилка] ";
+    content: '[Помилка] ';
     font-weight: 700;
     color: var(--color-error);
   }
@@ -848,7 +853,7 @@
   }
 
   .breadcrumbs__item + .breadcrumbs__item::before {
-    content: "/";
+    content: '/';
     margin-inline-start: 0;
     margin-inline-end: var(--space-xs);
   }
@@ -968,7 +973,7 @@
   }
 
   .chip:has(.chip__input:checked)::before {
-    content: "✓ ";
+    content: '✓ ';
     font-weight: 700;
   }
 
@@ -1199,9 +1204,9 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
-      "header"
-      "main"
-      "footer";
+      'header'
+      'main'
+      'footer';
     min-block-size: 100dvh;
   }
 
@@ -1278,7 +1283,7 @@
   }
 
   .card::before {
-    content: "";
+    content: '';
     position: absolute;
     inset-block-start: 0;
     inset-inline: 0;
@@ -1324,8 +1329,8 @@
 
     .card__desc-box,
     .card__description,
-    .card__actions [data-action="toggle-description"],
-    .card__actions [data-action="mark-completed"] {
+    .card__actions [data-action='toggle-description'],
+    .card__actions [data-action='mark-completed'] {
       display: none;
     }
   }
@@ -1458,13 +1463,13 @@
     font-weight: 700;
   }
 
-  .card[data-available="false"] {
+  .card[data-available='false'] {
     opacity: 0.78;
     border-style: dashed;
     border-inline-start: 6px solid var(--color-error);
   }
 
-  .badge[data-status="unavailable"] {
+  .badge[data-status='unavailable'] {
     background-color: var(--color-surface-alt);
     color: var(--color-error);
     border: 1px solid var(--color-error);
@@ -1487,7 +1492,7 @@
     font-size: 0.875rem;
   }
 
-  .card__action-btn[aria-pressed="true"] {
+  .card__action-btn[aria-pressed='true'] {
     background-color: var(--color-accent);
     color: var(--color-accent-text);
     border-color: var(--color-accent);
@@ -1497,11 +1502,11 @@
     text-underline-offset: 0.2em;
   }
 
-  .card__action-btn[aria-pressed="true"]::before {
-    content: "✓ ";
+  .card__action-btn[aria-pressed='true']::before {
+    content: '✓ ';
   }
 
-  .card__action-btn[aria-expanded="true"] {
+  .card__action-btn[aria-expanded='true'] {
     background-color: var(--color-badge-bg);
     color: var(--color-badge-text);
     border-color: var(--color-accent);
@@ -1579,13 +1584,13 @@
    12. Валідація форм, зведення помилок та прев'ю - ЛР № 10 (components)
    ================================================== */
 @layer components {
-  .form__field[aria-invalid="true"] {
+  .form__field[aria-invalid='true'] {
     border-color: var(--color-error);
     border-width: 3px;
     border-style: dashed;
   }
 
-  .form__group[aria-invalid="true"] {
+  .form__group[aria-invalid='true'] {
     border-color: var(--color-error);
     border-width: 2px;
     border-style: dashed;
@@ -1600,7 +1605,7 @@
   }
 
   .form__error:not(:empty)::before {
-    content: "[Помилка] ";
+    content: '[Помилка] ';
   }
 
   .error-summary {
@@ -1658,7 +1663,7 @@
     overflow-wrap: anywhere;
   }
 
-  .catalog-list[aria-busy="true"] {
+  .catalog-list[aria-busy='true'] {
     opacity: 0.85;
   }
 
@@ -1783,7 +1788,7 @@
   }
 
   .skeleton-box::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(
@@ -1987,11 +1992,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "title"
-      "notice"
-      "filters"
-      "stats"
-      "catalog";
+      'title'
+      'notice'
+      'filters'
+      'stats'
+      'catalog';
     gap: var(--space-l);
     align-items: start;
   }
@@ -2027,10 +2032,10 @@
     .catalog-layout {
       grid-template-columns: 16rem minmax(0, 1fr);
       grid-template-areas:
-        "title title"
-        "notice notice"
-        "filters stats"
-        "filters catalog";
+        'title title'
+        'notice notice'
+        'filters stats'
+        'filters catalog';
     }
 
     .catalog-layout .filter-form__controls {
@@ -2047,14 +2052,14 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "breadcrumbs"
-      "notice"
-      "content"
-      "error"
-      "actions"
-      "related"
-      "review"
-      "back";
+      'breadcrumbs'
+      'notice'
+      'content'
+      'error'
+      'actions'
+      'related'
+      'review'
+      'back';
     gap: var(--space-l);
     align-items: start;
   }
@@ -2103,13 +2108,13 @@
     .details-layout {
       grid-template-columns: minmax(0, 1fr) 14.5rem;
       grid-template-areas:
-        "breadcrumbs breadcrumbs"
-        "notice notice"
-        "content related"
-        "error related"
-        "actions related"
-        "review related"
-        "back back";
+        'breadcrumbs breadcrumbs'
+        'notice notice'
+        'content related'
+        'error related'
+        'actions related'
+        'review related'
+        'back back';
     }
 
     .details-related .catalog-list {
@@ -2159,7 +2164,7 @@
   }
 
   .data-table--requirements .data-table__cell::before {
-    content: attr(data-label) ": ";
+    content: attr(data-label) ': ';
     font-weight: 700;
     color: var(--color-text-muted);
   }
@@ -2256,7 +2261,7 @@
   }
 
   .form__error:not(:empty)::before {
-    content: "⚠ ";
+    content: '⚠ ';
     font-weight: 700;
   }
 
@@ -2290,9 +2295,9 @@
   }
 
   .button:disabled,
-  .button[aria-disabled="true"],
+  .button[aria-disabled='true'],
   .card__action-btn:disabled,
-  .card__action-btn[aria-disabled="true"] {
+  .card__action-btn[aria-disabled='true'] {
     opacity: 0.55;
     cursor: not-allowed;
   }
@@ -2317,32 +2322,32 @@
     scale: 0.97;
   }
 
-  .badge[data-status="completed"]::before {
-    content: "✓ ";
+  .badge[data-status='completed']::before {
+    content: '✓ ';
     font-weight: 700;
   }
 
-  .badge[data-status="playing"]::before {
-    content: "▶ ";
+  .badge[data-status='playing']::before {
+    content: '▶ ';
     font-weight: 700;
   }
 
-  .badge[data-status="postponed"] {
+  .badge[data-status='postponed'] {
     background-color: var(--color-surface-alt);
     color: var(--color-text);
     border: 1px dashed var(--color-border-strong);
   }
 
-  .badge[data-status="postponed"]::before {
-    content: "⏸ ";
+  .badge[data-status='postponed']::before {
+    content: '⏸ ';
     font-weight: 700;
   }
 
-  .card:has([data-status="playing"]) {
+  .card:has([data-status='playing']) {
     border-inline-start: 6px solid var(--color-border);
   }
 
-  .card:has([data-status="postponed"]) {
+  .card:has([data-status='postponed']) {
     border-inline-start: 6px dashed var(--color-text-muted);
   }
 
@@ -2421,7 +2426,7 @@
     }
   }
 
-  .card__action-btn[aria-expanded="true"] {
+  .card__action-btn[aria-expanded='true'] {
     font-weight: 700;
   }
 
@@ -2437,12 +2442,12 @@
   }
 
   .form__field:disabled,
-  .form__field[aria-disabled="true"] {
+  .form__field[aria-disabled='true'] {
     opacity: 0.6;
     cursor: not-allowed;
   }
 
-  form[aria-busy="true"] {
+  form[aria-busy='true'] {
     opacity: 0.85;
     transition: opacity var(--duration-fast) var(--ease-out);
   }

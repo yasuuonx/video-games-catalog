@@ -1,194 +1,487 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Деталі гри - Video Games Catalog</title>
-  <meta name="description" content="Динамічна сторінка деталей відеогри: опис, характеристики, таблиця системних вимог та форма відгуку.">
-  <link rel="canonical" href="https://yasuuonx.github.io/video-games-catalog/details.html">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Деталі гри — Video Games Catalog">
-  <meta property="og:description" content="Сторінка деталей відеогри: характеристики, системні вимоги, відгуки гравців та схожі ігри.">
-  <meta property="og:image" content="https://yasuuonx.github.io/video-games-catalog/images/og-cover.webp">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yasuuonx.github.io/video-games-catalog/details.html">
-  <!-- include: theme-script.html -->
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/details-page.ts"></script>
-</head>
-<body class="page">
-  <a class="skip-link" href="#main-content">Перейти до змісту</a>
-  <!-- include: site-header.html -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Деталі гри - Video Games Catalog</title>
+    <meta
+      name="description"
+      content="Динамічна сторінка деталей відеогри: опис, характеристики, таблиця системних вимог та форма відгуку."
+    />
+    <link
+      rel="canonical"
+      href="https://yasuuonx.github.io/video-games-catalog/details.html"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Деталі гри — Video Games Catalog" />
+    <meta
+      property="og:description"
+      content="Сторінка деталей відеогри: характеристики, системні вимоги, відгуки гравців та схожі ігри."
+    />
+    <meta
+      property="og:image"
+      content="https://yasuuonx.github.io/video-games-catalog/images/og-cover.webp"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://yasuuonx.github.io/video-games-catalog/details.html"
+    />
+    <!-- include: theme-script.html -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/details-page.ts"></script>
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main-content">Перейти до змісту</a>
+    <!-- include: site-header.html -->
 
-  <main id="main-content" class="page-main details-layout">
-    <nav class="breadcrumbs details-grid__full" aria-label="Хлібні крихти">
-      <ol class="breadcrumbs__list">
-        <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
-        <li id="breadcrumb-current" class="breadcrumbs__item" aria-current="page">Деталі гри</li>
-      </ol>
-    </nav>
-
-    <p id="details-notice" class="form-status details-grid__full" role="status" hidden></p>
-
-    <div id="details-root" class="details-grid details-grid__full">
-      <h1 class="details-grid__full">Деталі гри</h1>
-    </div>
-
-    <div id="details-actions" class="details-actions details-grid__full" hidden>
-      <button id="details-favorite-btn" class="button button--secondary" type="button" aria-pressed="false">У вибране</button>
-      <label class="details-actions__status-label" for="details-status-select">Особистий статус:</label>
-      <select id="details-status-select" class="form__field details-actions__status-select" name="userStatus">
-        <option value="playing">Граю</option>
-        <option value="completed">Пройдено</option>
-        <option value="postponed">Відкладено</option>
-      </select>
-      <a id="edit-game-link" class="button button--secondary" href="./admin-edit.html">Редагувати позицію</a>
-      <button id="delete-game-btn" class="button button--danger" type="button">Видалити позицію</button>
-    </div>
-
-    <aside id="details-related" class="details-related" aria-label="Схожі ігри" hidden></aside>
-
-    <div id="details-error" class="details-state details-state--error details-grid__full" role="alert" hidden>
-      <h2 class="details-state__title">Не вдалося завантажити позицію</h2>
-      <p id="details-error-message"></p>
-      <p class="catalog-state__actions">
-        <button id="details-retry-btn" class="button button--primary" type="button">Спробувати ще раз</button>
-        <a class="button button--secondary" href="./index.html">Повернутися до каталогу</a>
-      </p>
-    </div>
-
-    <noscript class="details-grid__full">
-      <p class="noscript-notice">Для відображення сторінки деталей увімкніть JavaScript у налаштуваннях браузера.</p>
-    </noscript>
-
-    <section id="review" class="page-section details-grid__full" aria-labelledby="review-heading" hidden>
-      <h2 id="review-heading">Відгук</h2>
-      <p class="text-measure">Поділіться враженнями від проходження гри. Перевірка полів працює на клієнті, а без JavaScript діє вбудована валідація браузера.</p>
-
-      <div id="review-form-errors" class="error-summary" tabindex="-1" hidden></div>
-
-      <form id="review-form" class="form form--wide form--grid" action="./details.html#review" method="get">
-        <div class="form__row">
-          <label class="form__label" for="reviewer-name">Ім'я:</label>
-          <input class="form__field" id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="reviewer-name-error">
-          <p class="form__error" id="reviewer-name-error" data-error-for="reviewerName"></p>
-        </div>
-
-        <div class="form__row">
-          <label class="form__label" for="reviewer-email">Електронна пошта:</label>
-          <input class="form__field" id="reviewer-email" name="reviewerEmail" type="email" autocomplete="email" required data-required-message="Введіть електронну пошту, щоб ми могли відповісти" aria-describedby="reviewer-email-error">
-          <p class="form__error" id="reviewer-email-error" data-error-for="reviewerEmail"></p>
-        </div>
-
-        <div class="form__row">
-          <label class="form__label" for="reviewer-phone">Телефон:</label>
-          <input class="form__field" id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+380[0-9]{9}" data-pattern-message="Введіть номер у форматі +380 і 9 цифр, наприклад +380501112233" aria-describedby="reviewer-phone-hint reviewer-phone-error">
-          <small class="form__hint" id="reviewer-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</small>
-          <p class="form__error" id="reviewer-phone-error" data-error-for="reviewerPhone"></p>
-        </div>
-
-        <div class="form__row">
-          <label class="form__label" for="played-platform">Платформа, на якій ви грали:</label>
-          <input class="form__field" id="played-platform" name="playedPlatform" type="text" list="platforms-datalist" required aria-describedby="played-platform-hint played-platform-error">
-          <small class="form__hint" id="played-platform-hint">Вкажіть одну з платформ, які підтримує обрана гра.</small>
-          <p class="form__error" id="played-platform-error" data-error-for="playedPlatform"></p>
-          <datalist id="platforms-datalist">
-            <option value="Windows (PC)"></option>
-            <option value="Linux / SteamOS"></option>
-            <option value="macOS"></option>
-            <option value="PlayStation 5"></option>
-            <option value="Xbox Series X/S"></option>
-            <option value="Nintendo Switch"></option>
-          </datalist>
-        </div>
-
-        <fieldset class="form__group form__row--full" data-group="rating" aria-describedby="rating-error">
-          <legend class="form__legend">Оцінка гри</legend>
-          <div class="form__radio-group">
-            <label class="form__radio-label"><input class="form__choice-input" id="rating-1" type="radio" name="rating" value="1" required data-required-message="Оберіть оцінку гри від 1 до 5" data-group-label="Оцінка гри"> 1 - погано</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="2"> 2 - нижче середнього</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="3"> 3 - задовільно</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="4"> 4 - добре</label>
-            <label class="form__radio-label"><input class="form__choice-input" type="radio" name="rating" value="5"> 5 - відмінно</label>
-          </div>
-          <p class="form__error" id="rating-error" data-error-for="rating"></p>
-        </fieldset>
-
-        <div class="form__row form__row--full">
-          <label class="form__label" for="review-comment">Коментар:</label>
-          <textarea class="form__field" id="review-comment" name="comment" rows="4" required minlength="10" maxlength="500" aria-describedby="review-comment-hint review-comment-error"></textarea>
-          <small class="form__hint" id="review-comment-hint">Від 10 до 500 символів без урахування пробілів на краях.</small>
-          <p class="form__error" id="review-comment-error" data-error-for="comment"></p>
-        </div>
-
-        <div class="form__row form__row--full">
-          <p class="form__choice">
-            <input class="form__choice-input" id="rules-accepted" name="rulesAccepted" type="checkbox" value="yes" required data-required-message="Потрібно погодитися з правилами публікації відгуку" aria-describedby="rules-accepted-error">
-            <label for="rules-accepted">Погоджуюся з правилами публікації відгуку</label>
-          </p>
-          <p class="form__error" id="rules-accepted-error" data-error-for="rulesAccepted"></p>
-        </div>
-
-        <p class="form__actions form__row--full">
-          <button class="button button--primary" type="submit">Надіслати відгук</button>
-          <button class="button button--secondary" type="reset">Очистити</button>
-        </p>
-
-        <p id="review-status" class="form-status form__row--full" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <p class="details-grid__full details-layout__back"><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
-
-    <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-title">
-      <form method="dialog">
-        <h2 id="delete-title" class="confirm-dialog__title">Видалити позицію?</h2>
-        <p id="delete-dialog-text">Цю дію не можна скасувати.</p>
-        <p class="confirm-dialog__actions">
-          <button class="button button--secondary" type="submit" value="cancel">Скасувати</button>
-          <button class="button button--danger" type="submit" value="confirm">Видалити</button>
-        </p>
-      </form>
-    </dialog>
-
-    <template id="game-card-template">
-      <li class="catalog-list__item">
-        <article class="card">
-          <h3 class="card__title"><a class="card__title-link" href="./details.html">Назва гри</a></h3>
-          <img
-            class="card__image"
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt=""
-            width="640"
-            height="480"
-            loading="lazy"
+    <main id="main-content" class="page-main details-layout">
+      <nav class="breadcrumbs details-grid__full" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
+          <li
+            id="breadcrumb-current"
+            class="breadcrumbs__item"
+            aria-current="page"
           >
-          <div class="card__desc-box">
-            <p class="card__description" hidden></p>
-          </div>
-          <div class="card__footer">
-            <div class="card__meta">
-              <span class="badge" data-field="category"></span>
-              <span class="badge badge--platform" data-field="platform"></span>
-              <span class="badge" data-field="status"></span>
-            </div>
-            <div class="card__bottom">
-              <data class="card__metric" data-field="price" value="0"></data>
-              <data class="card__metric" data-field="hours" value="0"></data>
-              <time class="card__year" data-field="date" datetime="2026-01-01"></time>
-            </div>
-            <div class="card__actions">
-              <button class="button button--secondary card__action-btn" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
-              <button class="button button--secondary card__action-btn" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
-              <button class="button button--secondary card__action-btn" type="button" data-action="mark-completed" aria-pressed="false">У процесі</button>
-              <a class="card__details-link" href="./details.html">Детальніше</a>
-            </div>
-          </div>
-        </article>
-      </li>
-    </template>
-  </main>
+            Деталі гри
+          </li>
+        </ol>
+      </nav>
 
-  <!-- include: site-footer.html -->
-</body>
+      <p
+        id="details-notice"
+        class="form-status details-grid__full"
+        role="status"
+        hidden
+      ></p>
+
+      <div id="details-root" class="details-grid details-grid__full">
+        <h1 class="details-grid__full">Деталі гри</h1>
+      </div>
+
+      <div
+        id="details-actions"
+        class="details-actions details-grid__full"
+        hidden
+      >
+        <button
+          id="details-favorite-btn"
+          class="button button--secondary"
+          type="button"
+          aria-pressed="false"
+        >
+          У вибране
+        </button>
+        <label class="details-actions__status-label" for="details-status-select"
+          >Особистий статус:</label
+        >
+        <select
+          id="details-status-select"
+          class="form__field details-actions__status-select"
+          name="userStatus"
+        >
+          <option value="playing">Граю</option>
+          <option value="completed">Пройдено</option>
+          <option value="postponed">Відкладено</option>
+        </select>
+        <a
+          id="edit-game-link"
+          class="button button--secondary"
+          href="./admin-edit.html"
+          >Редагувати позицію</a
+        >
+        <button
+          id="delete-game-btn"
+          class="button button--danger"
+          type="button"
+        >
+          Видалити позицію
+        </button>
+      </div>
+
+      <aside
+        id="details-related"
+        class="details-related"
+        aria-label="Схожі ігри"
+        hidden
+      ></aside>
+
+      <div
+        id="details-error"
+        class="details-state details-state--error details-grid__full"
+        role="alert"
+        hidden
+      >
+        <h2 class="details-state__title">Не вдалося завантажити позицію</h2>
+        <p id="details-error-message"></p>
+        <p class="catalog-state__actions">
+          <button
+            id="details-retry-btn"
+            class="button button--primary"
+            type="button"
+          >
+            Спробувати ще раз
+          </button>
+          <a class="button button--secondary" href="./index.html"
+            >Повернутися до каталогу</a
+          >
+        </p>
+      </div>
+
+      <noscript class="details-grid__full">
+        <p class="noscript-notice">
+          Для відображення сторінки деталей увімкніть JavaScript у налаштуваннях
+          браузера.
+        </p>
+      </noscript>
+
+      <section
+        id="review"
+        class="page-section details-grid__full"
+        aria-labelledby="review-heading"
+        hidden
+      >
+        <h2 id="review-heading">Відгук</h2>
+        <p class="text-measure">
+          Поділіться враженнями від проходження гри. Перевірка полів працює на
+          клієнті, а без JavaScript діє вбудована валідація браузера.
+        </p>
+
+        <div
+          id="review-form-errors"
+          class="error-summary"
+          tabindex="-1"
+          hidden
+        ></div>
+
+        <form
+          id="review-form"
+          class="form form--wide form--grid"
+          action="./details.html#review"
+          method="get"
+        >
+          <div class="form__row">
+            <label class="form__label" for="reviewer-name">Ім'я:</label>
+            <input
+              class="form__field"
+              id="reviewer-name"
+              name="reviewerName"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="60"
+              aria-describedby="reviewer-name-error"
+            />
+            <p
+              class="form__error"
+              id="reviewer-name-error"
+              data-error-for="reviewerName"
+            ></p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="reviewer-email"
+              >Електронна пошта:</label
+            >
+            <input
+              class="form__field"
+              id="reviewer-email"
+              name="reviewerEmail"
+              type="email"
+              autocomplete="email"
+              required
+              data-required-message="Введіть електронну пошту, щоб ми могли відповісти"
+              aria-describedby="reviewer-email-error"
+            />
+            <p
+              class="form__error"
+              id="reviewer-email-error"
+              data-error-for="reviewerEmail"
+            ></p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="reviewer-phone">Телефон:</label>
+            <input
+              class="form__field"
+              id="reviewer-phone"
+              name="reviewerPhone"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              pattern="\+380[0-9]{9}"
+              data-pattern-message="Введіть номер у форматі +380 і 9 цифр, наприклад +380501112233"
+              aria-describedby="reviewer-phone-hint reviewer-phone-error"
+            />
+            <small class="form__hint" id="reviewer-phone-hint"
+              >Необов'язково. Формат: +380 і 9 цифр, наприклад
+              +380501112233.</small
+            >
+            <p
+              class="form__error"
+              id="reviewer-phone-error"
+              data-error-for="reviewerPhone"
+            ></p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="played-platform"
+              >Платформа, на якій ви грали:</label
+            >
+            <input
+              class="form__field"
+              id="played-platform"
+              name="playedPlatform"
+              type="text"
+              list="platforms-datalist"
+              required
+              aria-describedby="played-platform-hint played-platform-error"
+            />
+            <small class="form__hint" id="played-platform-hint"
+              >Вкажіть одну з платформ, які підтримує обрана гра.</small
+            >
+            <p
+              class="form__error"
+              id="played-platform-error"
+              data-error-for="playedPlatform"
+            ></p>
+            <datalist id="platforms-datalist">
+              <option value="Windows (PC)"></option>
+              <option value="Linux / SteamOS"></option>
+              <option value="macOS"></option>
+              <option value="PlayStation 5"></option>
+              <option value="Xbox Series X/S"></option>
+              <option value="Nintendo Switch"></option>
+            </datalist>
+          </div>
+
+          <fieldset
+            class="form__group form__row--full"
+            data-group="rating"
+            aria-describedby="rating-error"
+          >
+            <legend class="form__legend">Оцінка гри</legend>
+            <div class="form__radio-group">
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  id="rating-1"
+                  type="radio"
+                  name="rating"
+                  value="1"
+                  required
+                  data-required-message="Оберіть оцінку гри від 1 до 5"
+                  data-group-label="Оцінка гри"
+                />
+                1 - погано</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="radio"
+                  name="rating"
+                  value="2"
+                />
+                2 - нижче середнього</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="radio"
+                  name="rating"
+                  value="3"
+                />
+                3 - задовільно</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="radio"
+                  name="rating"
+                  value="4"
+                />
+                4 - добре</label
+              >
+              <label class="form__radio-label"
+                ><input
+                  class="form__choice-input"
+                  type="radio"
+                  name="rating"
+                  value="5"
+                />
+                5 - відмінно</label
+              >
+            </div>
+            <p
+              class="form__error"
+              id="rating-error"
+              data-error-for="rating"
+            ></p>
+          </fieldset>
+
+          <div class="form__row form__row--full">
+            <label class="form__label" for="review-comment">Коментар:</label>
+            <textarea
+              class="form__field"
+              id="review-comment"
+              name="comment"
+              rows="4"
+              required
+              minlength="10"
+              maxlength="500"
+              aria-describedby="review-comment-hint review-comment-error"
+            ></textarea>
+            <small class="form__hint" id="review-comment-hint"
+              >Від 10 до 500 символів без урахування пробілів на краях.</small
+            >
+            <p
+              class="form__error"
+              id="review-comment-error"
+              data-error-for="comment"
+            ></p>
+          </div>
+
+          <div class="form__row form__row--full">
+            <p class="form__choice">
+              <input
+                class="form__choice-input"
+                id="rules-accepted"
+                name="rulesAccepted"
+                type="checkbox"
+                value="yes"
+                required
+                data-required-message="Потрібно погодитися з правилами публікації відгуку"
+                aria-describedby="rules-accepted-error"
+              />
+              <label for="rules-accepted"
+                >Погоджуюся з правилами публікації відгуку</label
+              >
+            </p>
+            <p
+              class="form__error"
+              id="rules-accepted-error"
+              data-error-for="rulesAccepted"
+            ></p>
+          </div>
+
+          <p class="form__actions form__row--full">
+            <button class="button button--primary" type="submit">
+              Надіслати відгук
+            </button>
+            <button class="button button--secondary" type="reset">
+              Очистити
+            </button>
+          </p>
+
+          <p
+            id="review-status"
+            class="form-status form__row--full"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+
+      <p class="details-grid__full details-layout__back">
+        <a href="./index.html">Повернутися до каталогу відеоігор</a>
+      </p>
+
+      <dialog
+        id="delete-dialog"
+        class="confirm-dialog"
+        aria-labelledby="delete-title"
+      >
+        <form method="dialog">
+          <h2 id="delete-title" class="confirm-dialog__title">
+            Видалити позицію?
+          </h2>
+          <p id="delete-dialog-text">Цю дію не можна скасувати.</p>
+          <p class="confirm-dialog__actions">
+            <button
+              class="button button--secondary"
+              type="submit"
+              value="cancel"
+            >
+              Скасувати
+            </button>
+            <button class="button button--danger" type="submit" value="confirm">
+              Видалити
+            </button>
+          </p>
+        </form>
+      </dialog>
+
+      <template id="game-card-template">
+        <li class="catalog-list__item">
+          <article class="card">
+            <h3 class="card__title">
+              <a class="card__title-link" href="./details.html">Назва гри</a>
+            </h3>
+            <img
+              class="card__image"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt=""
+              width="640"
+              height="480"
+              loading="lazy"
+            />
+            <div class="card__desc-box">
+              <p class="card__description" hidden></p>
+            </div>
+            <div class="card__footer">
+              <div class="card__meta">
+                <span class="badge" data-field="category"></span>
+                <span
+                  class="badge badge--platform"
+                  data-field="platform"
+                ></span>
+                <span class="badge" data-field="status"></span>
+              </div>
+              <div class="card__bottom">
+                <data class="card__metric" data-field="price" value="0"></data>
+                <data class="card__metric" data-field="hours" value="0"></data>
+                <time
+                  class="card__year"
+                  data-field="date"
+                  datetime="2026-01-01"
+                ></time>
+              </div>
+              <div class="card__actions">
+                <button
+                  class="button button--secondary card__action-btn"
+                  type="button"
+                  data-action="favorite"
+                  aria-pressed="false"
+                >
+                  У вибране
+                </button>
+                <button
+                  class="button button--secondary card__action-btn"
+                  type="button"
+                  data-action="toggle-description"
+                  aria-expanded="false"
+                >
+                  Показати опис
+                </button>
+                <button
+                  class="button button--secondary card__action-btn"
+                  type="button"
+                  data-action="mark-completed"
+                  aria-pressed="false"
+                >
+                  У процесі
+                </button>
+                <a class="card__details-link" href="./details.html"
+                  >Детальніше</a
+                >
+              </div>
+            </div>
+          </article>
+        </li>
+      </template>
+    </main>
+
+    <!-- include: site-footer.html -->
+  </body>
 </html>

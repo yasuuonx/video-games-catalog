@@ -45,9 +45,7 @@ export function describeError(error: unknown): ErrorInfo {
   return { message: 'Не вдалося завантажити дані.', canRetry: true };
 }
 
-export function toListState<T>(
-  items: readonly T[],
-): LoadState<readonly T[]> {
+export function toListState<T>(items: readonly T[]): LoadState<readonly T[]> {
   return items.length === 0
     ? { status: 'empty' }
     : { status: 'success', data: items };

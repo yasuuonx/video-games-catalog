@@ -5,8 +5,7 @@ import type { NewVideoGame, Platform, VideoGame } from './types/game.js';
 import { normalizeSpaces } from './validators.js';
 
 export type ParseResult =
-  | { ok: true; item: NewVideoGame }
-  | { ok: false; field: keyof NewVideoGame };
+  { ok: true; item: NewVideoGame } | { ok: false; field: keyof NewVideoGame };
 
 export function getParseErrorMessage(field: keyof NewVideoGame): string {
   switch (field) {
@@ -30,14 +29,17 @@ export function getTodayIsoDate(): string {
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return `${String(year)}-${month}-${day}`;
 }
 
 export function createGameId(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+  if (
+    typeof crypto !== 'undefined' &&
+    typeof crypto.randomUUID === 'function'
+  ) {
     return crypto.randomUUID();
   }
-  return `game-${Date.now()}`;
+  return `game-${String(Date.now())}`;
 }
 
 export function formDataToItem(
@@ -91,7 +93,8 @@ export function formDataToItem(
       releaseDate: readText(data, 'releaseDate'),
       coverImage: existingItem?.coverImage ?? './assets/img/poe2-800.jpg',
       imageAlt: existingItem?.imageAlt ?? `Обкладинка гри ${title}`,
-      developer: normalizeSpaces(readText(data, 'developer')) || 'Незалежна студія',
+      developer:
+        normalizeSpaces(readText(data, 'developer')) || 'Незалежна студія',
       description: normalizeSpaces(readText(data, 'description')),
       isCompleted: data.has('isCompleted'),
       isAvailable: data.has('isAvailable'),

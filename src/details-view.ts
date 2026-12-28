@@ -60,7 +60,10 @@ export interface DetailsView {
   onGameLoaded?: (item: VideoGame) => void;
 }
 
-function createCharacteristicRow(label: string, contentNode: Node): HTMLDivElement {
+function createCharacteristicRow(
+  label: string,
+  contentNode: Node,
+): HTMLDivElement {
   const row = document.createElement('div');
   row.className = 'details-list__row';
 
@@ -167,7 +170,7 @@ function createReviewsSection(reviews: readonly Review[] | null): HTMLElement {
 
     const author = document.createElement('span');
     author.className = 'review-card__author';
-    author.textContent = `${review.author}, оцінка ${review.rating} із 5`;
+    author.textContent = `${review.author}, оцінка ${String(review.rating)} із 5`;
 
     const meta = document.createElement('div');
     meta.className = 'review-card__meta';
@@ -376,7 +379,10 @@ export function renderDetails(
     createCharacteristicRow('Ціна', priceEl),
     createCharacteristicRow('Час проходження', hoursEl),
     createCharacteristicRow('Статус', statusBadge),
-    createCharacteristicRow('Розробник', document.createTextNode(item.developer)),
+    createCharacteristicRow(
+      'Розробник',
+      document.createTextNode(item.developer),
+    ),
   );
   charSection.append(charHeading, dl);
 
@@ -460,7 +466,8 @@ export function renderDetailsState(
       heading.textContent = 'Завантаження…';
 
       const text = document.createElement('p');
-      text.textContent = 'Завантажуємо інформацію про гру, відгуки та схожі ігри…';
+      text.textContent =
+        'Завантажуємо інформацію про гру, відгуки та схожі ігри…';
 
       box.append(heading, text);
       view.container.replaceChildren(box);

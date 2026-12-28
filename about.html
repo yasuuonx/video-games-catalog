@@ -1,101 +1,190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Про проєкт - Video Games Catalog</title>
-  <meta name="description" content="Інформація про навчальний проєкт Video Games Catalog: інструкція користувача, демонстрація ігрового процесу та часті запитання.">
-  <link rel="canonical" href="https://yasuuonx.github.io/video-games-catalog/about.html">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <!-- include: theme-script.html -->
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/about-page.ts"></script>
-</head>
-<body class="page">
-  <a class="skip-link" href="#main-content">Перейти до змісту</a>
-  <!-- include: site-header.html -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Про проєкт - Video Games Catalog</title>
+    <meta
+      name="description"
+      content="Інформація про навчальний проєкт Video Games Catalog: інструкція користувача, демонстрація ігрового процесу та часті запитання."
+    />
+    <link
+      rel="canonical"
+      href="https://yasuuonx.github.io/video-games-catalog/about.html"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <!-- include: theme-script.html -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/about-page.ts"></script>
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main-content">Перейти до змісту</a>
+    <!-- include: site-header.html -->
 
-  <main id="main-content" class="page-main">
-    <h1>Про проєкт</h1>
-    <p class="text-measure">
-      <strong>Video Games Catalog</strong> - це навчальний вебзастосунок для систематизації власної колекції відеоігор,
-      обліку пройдених тайтлів, перегляду характеристик та порівняння системних вимог.
-    </p>
+    <main id="main-content" class="page-main">
+      <h1>Про проєкт</h1>
+      <p class="text-measure">
+        <strong>Video Games Catalog</strong> - це навчальний вебзастосунок для
+        систематизації власної колекції відеоігор, обліку пройдених тайтлів,
+        перегляду характеристик та порівняння системних вимог.
+      </p>
 
-    <nav class="page-toc" aria-label="На цій сторінці">
-      <p class="page-toc__title">На цій сторінці:</p>
-      <ul class="page-toc__list">
-        <li><a href="#how-to-use">Як користуватися каталогом</a></li>
-        <li><a href="#roadmap">Заплановані можливості</a></li>
-        <li><a href="#media-demo">Запис ігрового процесу</a></li>
-        <li><a href="#faq">Часті запитання</a></li>
-        <li><a href="#author-contact">Контакти автора</a></li>
-      </ul>
-    </nav>
+      <nav class="page-toc" aria-label="На цій сторінці">
+        <p class="page-toc__title">На цій сторінці:</p>
+        <ul class="page-toc__list">
+          <li><a href="#how-to-use">Як користуватися каталогом</a></li>
+          <li><a href="#roadmap">Заплановані можливості</a></li>
+          <li><a href="#media-demo">Запис ігрового процесу</a></li>
+          <li><a href="#faq">Часті запитання</a></li>
+          <li><a href="#author-contact">Контакти автора</a></li>
+        </ul>
+      </nav>
 
-    <section id="how-to-use" class="page-section text-measure" aria-labelledby="how-to-use-heading">
-      <h2 id="how-to-use-heading">Як користуватися каталогом</h2>
-      <ol>
-        <li>Відкрийте головну сторінку <a href="./index.html">Каталог</a>, щоб переглянути весь перелік доступних відеоігор.</li>
-        <li>Задайте потрібний жанр через чипи, пошуковий запит або критерій сортування у формі фільтрів.</li>
-        <li>Натисніть на назву обраної гри, щоб перейти на сторінку з детальним описом і системними вимогами.</li>
-        <li>Використовуйте хлібні крихти або посилання повернення для швидкої навігації назад до колекції.</li>
-      </ol>
-    </section>
+      <section
+        id="how-to-use"
+        class="page-section text-measure"
+        aria-labelledby="how-to-use-heading"
+      >
+        <h2 id="how-to-use-heading">Як користуватися каталогом</h2>
+        <ol>
+          <li>
+            Відкрийте головну сторінку <a href="./index.html">Каталог</a>, щоб
+            переглянути весь перелік доступних відеоігор.
+          </li>
+          <li>
+            Задайте потрібний жанр через чипи, пошуковий запит або критерій
+            сортування у формі фільтрів.
+          </li>
+          <li>
+            Натисніть на назву обраної гри, щоб перейти на сторінку з детальним
+            описом і системними вимогами.
+          </li>
+          <li>
+            Використовуйте хлібні крихти або посилання повернення для швидкої
+            навігації назад до колекції.
+          </li>
+        </ol>
+      </section>
 
-    <section id="roadmap" class="page-section text-measure" aria-labelledby="roadmap-heading">
-      <h2 id="roadmap-heading">Можливості, що з'являться в наступних роботах</h2>
-      <ul>
-        <li>Динамічне рендерення карток і порожнього стану в сітці каталогу засобами JavaScript.</li>
-        <li>Фільтрація, пошук у реальному часі та сортування колекції без перезавантаження сторінки.</li>
-        <li>Автоматичне наповнення сторінки деталей даними обраної гри через REST API.</li>
-        <li>Перебудова іменованих областей каркаса під різні пристрої за допомогою медіазапитів.</li>
-      </ul>
-    </section>
+      <section
+        id="roadmap"
+        class="page-section text-measure"
+        aria-labelledby="roadmap-heading"
+      >
+        <h2 id="roadmap-heading">
+          Можливості, що з'являться в наступних роботах
+        </h2>
+        <ul>
+          <li>
+            Динамічне рендерення карток і порожнього стану в сітці каталогу
+            засобами JavaScript.
+          </li>
+          <li>
+            Фільтрація, пошук у реальному часі та сортування колекції без
+            перезавантаження сторінки.
+          </li>
+          <li>
+            Автоматичне наповнення сторінки деталей даними обраної гри через
+            REST API.
+          </li>
+          <li>
+            Перебудова іменованих областей каркаса під різні пристрої за
+            допомогою медіазапитів.
+          </li>
+        </ul>
+      </section>
 
-    <section id="media-demo" class="page-section" aria-labelledby="media-demo-heading">
-      <h2 id="media-demo-heading">Запис ігрового процесу</h2>
-      <figure class="media-player">
-        <video class="media-player__video" controls width="640" height="360" preload="metadata" poster="./media/preview.jpg">
-          <source src="./media/gameplay.webm" type="video/webm">
-          <source src="./media/gameplay.mp4" type="video/mp4">
-          <track kind="captions" src="./media/gameplay.uk.vtt" srclang="uk" label="Українська" default>
-          <p>
-            Ваш браузер не підтримує вбудоване відтворення відео.
-            <a href="./media/gameplay.mp4">Завантажте відеофайл у форматі MP4</a>.
+      <section
+        id="media-demo"
+        class="page-section"
+        aria-labelledby="media-demo-heading"
+      >
+        <h2 id="media-demo-heading">Запис ігрового процесу</h2>
+        <figure class="media-player">
+          <video
+            class="media-player__video"
+            controls
+            width="640"
+            height="360"
+            preload="metadata"
+            poster="./media/preview.jpg"
+          >
+            <source src="./media/gameplay.webm" type="video/webm" />
+            <source src="./media/gameplay.mp4" type="video/mp4" />
+            <track
+              kind="captions"
+              src="./media/gameplay.uk.vtt"
+              srclang="uk"
+              label="Українська"
+              default
+            />
+            <p>
+              Ваш браузер не підтримує вбудоване відтворення відео.
+              <a href="./media/gameplay.mp4"
+                >Завантажте відеофайл у форматі MP4</a
+              >.
+            </p>
+          </video>
+          <figcaption class="media-player__caption">
+            Короткий фрагмент ігрового процесу Path of Exile 2 з українськими
+            субтитрами.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="faq" class="page-section faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Часті запитання</h2>
+        <details class="faq__item" name="faq" open>
+          <summary class="faq__summary">
+            Як працює перемикання між світлою і темною темою?
+          </summary>
+          <p class="faq__content">
+            Тема автоматично підлаштовується під системні налаштування
+            операційної системи або браузера за допомогою медіазапиту
+            prefers-color-scheme і перевизначення CSS-токенів.
           </p>
-        </video>
-        <figcaption class="media-player__caption">Короткий фрагмент ігрового процесу Path of Exile 2 з українськими субтитрами.</figcaption>
-      </figure>
-    </section>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary class="faq__summary">
+            Чому всі картки каталогу ведуть на одну сторінку деталей?
+          </summary>
+          <p class="faq__content">
+            На етапі чистого HTML і CSS створено еталонний шаблон сторінки
+            деталей. У наступних роботах із JavaScript вміст сторінки буде
+            генеруватися динамічно залежно від вибраної гри.
+          </p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary class="faq__summary">
+            Як формується орієнтовний час проходження в картках?
+          </summary>
+          <p class="faq__content">
+            Час проходження відображає середню тривалість основної кампанії
+            разом із додатковими активностями та збережений у машиночитаному
+            тезі <code>&lt;data&gt;</code> для майбутнього сортування.
+          </p>
+        </details>
+      </section>
 
-    <section id="faq" class="page-section faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Часті запитання</h2>
-      <details class="faq__item" name="faq" open>
-        <summary class="faq__summary">Як працює перемикання між світлою і темною темою?</summary>
-        <p class="faq__content">Тема автоматично підлаштовується під системні налаштування операційної системи або браузера за допомогою медіазапиту prefers-color-scheme і перевизначення CSS-токенів.</p>
-      </details>
-      <details class="faq__item" name="faq">
-        <summary class="faq__summary">Чому всі картки каталогу ведуть на одну сторінку деталей?</summary>
-        <p class="faq__content">На етапі чистого HTML і CSS створено еталонний шаблон сторінки деталей. У наступних роботах із JavaScript вміст сторінки буде генеруватися динамічно залежно від вибраної гри.</p>
-      </details>
-      <details class="faq__item" name="faq">
-        <summary class="faq__summary">Як формується орієнтовний час проходження в картках?</summary>
-        <p class="faq__content">Час проходження відображає середню тривалість основної кампанії разом із додатковими активностями та збережений у машиночитаному тезі <code>&lt;data&gt;</code> для майбутнього сортування.</p>
-      </details>
-    </section>
+      <section
+        id="author-contact"
+        class="page-section text-measure"
+        aria-labelledby="author-contact-heading"
+      >
+        <h2 id="author-contact-heading">Контакти автора</h2>
+        <address class="site-footer__address">
+          Демченко Станіслав, студент групи ІН 42/1<br />
+          Сумський державний університет, факультет ЕлІТ<br />
+          Електронна пошта:
+          <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a><br />
+          GitHub:
+          <a href="https://github.com/yasuuonx/video-games-catalog"
+            >github.com/yasuuonx/video-games-catalog</a
+          >
+        </address>
+      </section>
+    </main>
 
-    <section id="author-contact" class="page-section text-measure" aria-labelledby="author-contact-heading">
-      <h2 id="author-contact-heading">Контакти автора</h2>
-      <address class="site-footer__address">
-        Демченко Станіслав, студент групи ІН 42/1<br>
-        Сумський державний університет, факультет ЕлІТ<br>
-        Електронна пошта: <a href="mailto:stas2018dss@gmail.com">stas2018dss@gmail.com</a><br>
-        GitHub: <a href="https://github.com/yasuuonx/video-games-catalog">github.com/yasuuonx/video-games-catalog</a>
-      </address>
-    </section>
-  </main>
-
-  <!-- include: site-footer.html -->
-</body>
+    <!-- include: site-footer.html -->
+  </body>
 </html>

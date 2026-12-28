@@ -18,10 +18,10 @@ export function validateTrimmedLength(
   return (value: string): string => {
     const cleaned = normalizeSpaces(value);
     if (cleaned.length < min) {
-      return `Введіть щонайменше ${min} символів (без урахування зайвих пробілів)`;
+      return `Введіть щонайменше ${String(min)} символів (без урахування зайвих пробілів)`;
     }
     if (max !== undefined && cleaned.length > max) {
-      return `Введіть не більше ${max} символів (без урахування зайвих пробілів)`;
+      return `Введіть не більше ${String(max)} символів (без урахування зайвих пробілів)`;
     }
     return '';
   };
@@ -63,7 +63,7 @@ export const validateReleaseDate: Validator = (
   const enteredYear = Number(value.slice(0, 4));
 
   if (enteredYear > maxAllowedYear) {
-    return `Рік виходу не може бути пізніше ${maxAllowedYear} року`;
+    return `Рік виходу не може бути пізніше ${String(maxAllowedYear)} року`;
   }
 
   if (context.isCompleted && value > context.today) {

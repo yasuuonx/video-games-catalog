@@ -23,7 +23,10 @@ export function normalize(text: string): string {
   return text.trim().toLocaleLowerCase('uk-UA');
 }
 
-export function matchesQuery(item: VideoGame, normalizedQuery: string): boolean {
+export function matchesQuery(
+  item: VideoGame,
+  normalizedQuery: string,
+): boolean {
   if (normalizedQuery === '') {
     return true;
   }

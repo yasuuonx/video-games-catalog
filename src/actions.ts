@@ -1,8 +1,4 @@
-import {
-  applyStatus,
-  getStatusButtonText,
-  getStatusInfo,
-} from './card.js';
+import { applyStatus, getStatusButtonText, getStatusInfo } from './card.js';
 import { requireElement } from './dom.js';
 import { formatFavoritesCount } from './format.js';
 import {
@@ -64,7 +60,11 @@ export function applyCardStatus(
   card.dataset.completed = String(status === 'completed');
   card.dataset.userStatus = status;
 
-  const statusBadge = requireElement('[data-field="status"]', HTMLSpanElement, card);
+  const statusBadge = requireElement(
+    '[data-field="status"]',
+    HTMLSpanElement,
+    card,
+  );
   const isAvailable = card.dataset.available === 'true';
   applyStatus(statusBadge, getStatusInfo(isAvailable, status));
 }
@@ -218,7 +218,10 @@ export function handleCatalogClick(
   updateFavoritesCounter(list, counter, store?.getFavorites());
 }
 
-export function isResetFiltersClick(event: MouseEvent, list: HTMLElement): boolean {
+export function isResetFiltersClick(
+  event: MouseEvent,
+  list: HTMLElement,
+): boolean {
   if (!(event.target instanceof Element)) {
     return false;
   }
