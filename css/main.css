@@ -1730,9 +1730,24 @@
   }
 
   .skeleton-box {
+    position: relative;
+    overflow: hidden;
     border-radius: var(--radius-s);
-    background-color: var(--color-border);
-    animation: skeleton-pulse 1.4s ease-in-out infinite;
+    background-color: var(--color-skeleton);
+  }
+
+  .skeleton-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-shine),
+      transparent
+    );
+    translate: -100% 0;
+    animation: shimmer 1.2s linear infinite;
   }
 
   .skeleton-box--title {
@@ -1759,21 +1774,32 @@
     inline-size: 60%;
   }
 
-  @keyframes skeleton-pulse {
-    0%,
-    100% {
-      opacity: 0.45;
-    }
-
-    50% {
-      opacity: 0.85;
+  @keyframes shimmer {
+    to {
+      translate: 100% 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .skeleton-box {
+    .skeleton-box::after {
       animation: none;
     }
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  .catalog-list__item {
+    animation: card-in var(--duration-normal) var(--ease-out) both;
+    animation-delay: calc(var(--index, 0) * var(--stagger-step));
+  }
+
+  .catalog-list__item:has(.card--skeleton) {
+    animation: none;
   }
 
   .pagination {

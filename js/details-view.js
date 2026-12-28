@@ -138,8 +138,8 @@ function createRelatedSection(related, template, baseHref) {
     }
     const list = document.createElement('ul');
     list.className = 'catalog-list';
-    for (const game of related) {
-        list.append(createCard(game, template, baseHref));
+    for (const [index, game] of related.entries()) {
+        list.append(createCard(game, template, baseHref, '', index, false));
     }
     section.append(list);
     return section;

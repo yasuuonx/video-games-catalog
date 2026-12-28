@@ -110,7 +110,14 @@ export function renderCatalogState(
       view.list.removeAttribute('aria-busy');
 
       const cards = pageData.data.map((item, index) =>
-        createCard(item, view.template, view.baseHref, query.query, index < 2),
+        createCard(
+          item,
+          view.template,
+          view.baseHref,
+          query.query,
+          index,
+          index < 2,
+        ),
       );
       view.list.replaceChildren(...cards);
 

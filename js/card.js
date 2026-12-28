@@ -19,9 +19,10 @@ export function applyStatus(badge, status) {
     badge.dataset.status = status.code;
     badge.textContent = status.label;
 }
-export function createCard(item, template, baseHref, query = '', priority = false) {
+export function createCard(item, template, baseHref, query = '', index = 0, priority = false) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
+    listItem.style.setProperty('--index', String(Math.min(index, 8)));
     const card = requireElement('.card', HTMLElement, listItem);
     const detailsUrl = buildDetailsUrl(item.id, baseHref);
     const descriptionId = `description-${item.id}`;

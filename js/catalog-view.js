@@ -58,7 +58,7 @@ export function renderCatalogState(view, state, query) {
             view.errorBox.hidden = true;
             view.list.hidden = false;
             view.list.removeAttribute('aria-busy');
-            const cards = pageData.data.map((item, index) => createCard(item, view.template, view.baseHref, query.query, index < 2));
+            const cards = pageData.data.map((item, index) => createCard(item, view.template, view.baseHref, query.query, index, index < 2));
             view.list.replaceChildren(...cards);
             renderStats(pageData.data, view.stats, view.categoryLabels, view.platformLabels);
             const countText = `Знайдено ${pageData.total} ${pluralize(pageData.total, GAME_FORMS)}`;

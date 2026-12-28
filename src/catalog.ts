@@ -91,7 +91,7 @@ export function renderCatalog(
 
   const query = options.query ?? '';
   const cards = items.map((item, index) =>
-    createCard(item, template, baseHref, query, index < 2),
+    createCard(item, template, baseHref, query, index, index < 2),
   );
   container.replaceChildren(...cards);
   return cards.length;
