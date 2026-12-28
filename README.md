@@ -1,15 +1,32 @@
-# Video Games Catalog - Лабораторна робота № 18
+# Video Games Catalog - Лабораторна робота № 19
 
 **Дисципліна:** Клієнтські технології вебпрограмування  
-**Тема:** Візуальні ефекти та стани інтерфейсу: переходи, анімації появи, скелетони, наведення й фокус, зменшений рух  
+**Тема:** Збереження, збірка та якість коду: `localStorage`, Vite, ESLint, Prettier і модульні тести  
 **Виконавець:** Демченко Станіслав, група ІН 42/1  
 **Репозиторій:** https://github.com/yasuuonx/video-games-catalog  
 **Опублікована сторінка:** https://yasuuonx.github.io/video-games-catalog/
 
-## Результат впровадження станів, анімацій та View Transitions (ЛР № 18)
+## Результати ЛР № 19
 
-- Додано токени руху в `:root` (`--duration-fast`, `--duration-normal`, `--duration-slow`, `--ease-out`, `--ease-in-out`, `--stagger-step`) із єдиним обнуленням у `@media (prefers-reduced-motion: reduce)`.
-- Оформлено стани всіх інтерактивних елементів через ARIA-селектори (`[aria-pressed="true"]`, `[aria-current="page"]`, `[aria-expanded="true"]`, `[aria-busy="true"]`, `:user-invalid`, `:active`, `:disabled`, `:focus-within` / `:has(:focus-visible)`) з явними переходами без `transition: all`.
-- Додано поступову появу карток (`@keyframes card-in` з `--index` до 8 у `createCard`) і композитну анімацію блиску скелетона через `::after` + `translate` (0 некомпозитних анімацій у Lighthouse).
-- Анімовано появу й зникнення `<dialog>`, `.site-nav[popover]` та блоків стану з `[hidden]` через `@starting-style` і `allow-discrete`.
-- Створено модуль `src/motion.ts` (`prefersReducedMotion`, `canUseViewTransitions`, `updateWithTransition`, `formatTransitionName`, `setTransitionName`), підключено View Transitions для оновлення каталогу (`match-element`) та крос-документний перехід (`@view-transition { navigation: auto; }`) зі спільною обкладинкою гри між каталогом і сторінкою деталей.
+- **Збереження стану в `localStorage` (`src/storage.ts`, `src/theme.ts`):**
+  - Версіоновані ключі з префіксом проєкту: `video-games-catalog:favorites:v1`, `video-games-catalog:theme:v1` (`system` / `light` / `dark`), `video-games-catalog:statuses:v1` (`playing` / `completed` / `postponed`).
+  - Валідація прочитаних даних функціями-перевірками, безпечна обробка `QuotaExceededError` і недоступності сховища з повідомленням у `role="status"`, синхронізація між вкладками через подію `storage`.
+  - Трьохпозиційний перемикач теми в шапці (`<fieldset>` із трьома радіокнопками) і синхронний вбудований скрипт у `<head>` для уникнення блимання теми.
+- **Збірка Vite і шаблонізація HTML (`vite.config.ts`, `html-partials.ts`, `partials/`):**
+  - Усі 5 сторінок (`index.html`, `details.html`, `admin.html`, `admin-edit.html`, `about.html`) використовують спільні фрагменти `partials/theme-script.html`, `partials/site-header.html`, `partials/site-footer.html` з автоматичним виставленням `aria-current="page"`.
+  - Статичні ресурси перенесено в `public/`, стилі — в `src/styles/main.css`, застарілий каталог `js/` видалено; додано робочий процес `.github/workflows/deploy.yml` для перевірки й публікації `dist/` на GitHub Pages.
+- **Якість коду та модульні тести (`eslint.config.js`, `.prettierrc.json`, `tests/`):**
+  - Налаштовано ESLint 10 (`strictTypeChecked`, окремі профілі для браузера і Node.js) та Prettier — 0 помилок, 0 попереджень, 0 коментарів `eslint-disable`.
+  - Реалізовано 86 модульних тестів Vitest у 18 файлах (чисті функції, `localStorage`, HTTP-клієнт, `retry` і `debounce` з фейковими таймерами, jsdom-тести карток і каталогу, Node-тести `html-partials.ts`) із покриттям понад 80%.
+
+## Основні команди
+
+- `npm run dev` — запуск dev-сервера Vite
+- `npm run build` — перевірка типів і виробнича збірка в `dist/`
+- `npm run preview` — перегляд зібраного сайту з `dist/`
+- `npm run typecheck` — перевірка типів клієнтського та Node-коду
+- `npm run lint` — перевірка ESLint
+- `npm run format:check` — перевірка форматування Prettier
+- `npm test` — запуск модульних тестів Vitest
+- `npm run coverage` — звіт покриття коду тестами
+- `npm run api` / `npm run api:reset` — запуск та скидання локального REST API (`json-server`)
