@@ -151,6 +151,7 @@
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   @media (hover: hover) {
@@ -2158,5 +2159,104 @@
 
   .catalog-layout > #stats {
     min-block-size: 6rem;
+  }
+
+  /* 18.1. Стани інтерактивних елементів і переходи на токенах */
+  .button,
+  .card__action-btn {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .button:active:not(:disabled),
+  .card__action-btn:active:not(:disabled) {
+    scale: 0.97;
+  }
+
+  .button:disabled,
+  .button[aria-disabled="true"],
+  .card__action-btn:disabled,
+  .card__action-btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .site-nav__link,
+  .pagination__link {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .chip {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out);
+  }
+
+  .chip:active {
+    scale: 0.97;
+  }
+
+  .badge[data-status="completed"]::before {
+    content: "✓ ";
+    font-weight: 700;
+  }
+
+  .card__action-btn[aria-expanded="true"] {
+    font-weight: 700;
+  }
+
+  .form__field {
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .form__field:user-invalid {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+
+  .form__field:disabled,
+  .form__field[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  form[aria-busy="true"] {
+    opacity: 0.85;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .catalog-list {
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .card {
+    transition:
+      box-shadow var(--duration-normal) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      box-shadow: var(--shadow-raised);
+      translate: 0 -2px;
+    }
+  }
+
+  .card:focus-within,
+  .card:has(:focus-visible) {
+    border-color: var(--color-focus);
+    box-shadow: var(--shadow-raised);
   }
 }
