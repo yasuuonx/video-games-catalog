@@ -1,6 +1,7 @@
 import { createCard } from './card.js';
 import { categoryLabel, formatDate, formatHours, formatPrice, platformLabel, } from './format.js';
 import { buildVariantImagePath, buildVariantSrcset, DETAILS_SQUARE_SIZES, DETAILS_WIDE_SIZES, SQUARE_IMAGE_WIDTHS, WIDE_IMAGE_WIDTHS, } from './images.js';
+import { updatePageMeta } from './seo.js';
 const TOC_LINKS = [
     ['#characteristics', 'Основні характеристики'],
     ['#overview', 'Огляд гри'],
@@ -314,7 +315,7 @@ export function renderDetailsState(view, state) {
             view.editLink.href = editUrl.toString();
             view.actionsBox.hidden = false;
             view.reviewSection.hidden = false;
-            document.title = `${state.data.item.title} - Video Games Catalog`;
+            updatePageMeta(state.data.item, view.baseHref);
             view.breadcrumb.textContent = state.data.item.title;
             view.onGameLoaded?.(state.data.item);
             break;

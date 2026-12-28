@@ -15,6 +15,7 @@ import {
   SQUARE_IMAGE_WIDTHS,
   WIDE_IMAGE_WIDTHS,
 } from './images.js';
+import { updatePageMeta } from './seo.js';
 import type { Requirement, VideoGame } from './types/game.js';
 import type { Review } from './types/review.js';
 
@@ -470,7 +471,7 @@ export function renderDetailsState(
       view.editLink.href = editUrl.toString();
       view.actionsBox.hidden = false;
       view.reviewSection.hidden = false;
-      document.title = `${state.data.item.title} - Video Games Catalog`;
+      updatePageMeta(state.data.item, view.baseHref);
       view.breadcrumb.textContent = state.data.item.title;
       view.onGameLoaded?.(state.data.item);
       break;
