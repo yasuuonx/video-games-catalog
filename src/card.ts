@@ -7,6 +7,12 @@ import {
   formatPrice,
 } from './format.js';
 import { createHighlightedText } from './highlight.js';
+import {
+  buildImagePath,
+  buildSrcset,
+  CARD_SIZES,
+  IMAGE_WIDTHS,
+} from './images.js';
 import type { VideoGame } from './types/game.js';
 
 export type StatusCode = 'unavailable' | 'completed' | 'in-progress';
@@ -60,7 +66,12 @@ export function createCard(
   titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
   const image = requireElement('.card__image', HTMLImageElement, card);
-  image.src = item.coverImage;
+  image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+  image.sizes = CARD_SIZES;
+  image.width = 640;
+  image.height = 480;
+  image.loading = 'lazy';
+  image.src = buildImagePath(item.id, 640);
   image.alt = item.imageAlt;
 
   const description = requireElement(
