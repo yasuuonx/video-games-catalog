@@ -241,7 +241,6 @@ window.addEventListener('storage', (event) => {
   favorites = loadFavorites(window.localStorage);
   gameStatuses = loadGameStatuses(window.localStorage);
   updateFavoritesCounter(gamesList, favoritesCounter, favorites);
-  initThemeSwitcher(themeSwitcher, window.localStorage, showStorageWarning);
   syncCardsFromStorage(gamesList, favorites, gameStatuses);
 });
 
