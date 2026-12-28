@@ -7,6 +7,14 @@ import {
   formatPrice,
   platformLabel,
 } from './format.js';
+import {
+  buildVariantImagePath,
+  buildVariantSrcset,
+  DETAILS_SQUARE_SIZES,
+  DETAILS_WIDE_SIZES,
+  SQUARE_IMAGE_WIDTHS,
+  WIDE_IMAGE_WIDTHS,
+} from './images.js';
 import type { Requirement, VideoGame } from './types/game.js';
 import type { Review } from './types/review.js';
 
@@ -244,16 +252,42 @@ export function renderDetails(
 
   const figure = document.createElement('figure');
   figure.className = 'game-hero details-grid__media';
+
+  const picture = document.createElement('picture');
+
+  const wideSource = document.createElement('source');
+  wideSource.media = '(width >= 40rem)';
+  wideSource.type = 'image/webp';
+  wideSource.srcset = buildVariantSrcset(item.id, 'wide', WIDE_IMAGE_WIDTHS);
+  wideSource.sizes = DETAILS_WIDE_SIZES;
+  wideSource.width = 960;
+  wideSource.height = 540;
+
+  const squareSource = document.createElement('source');
+  squareSource.type = 'image/webp';
+  squareSource.srcset = buildVariantSrcset(
+    item.id,
+    'square',
+    SQUARE_IMAGE_WIDTHS,
+  );
+  squareSource.sizes = DETAILS_SQUARE_SIZES;
+  squareSource.width = 480;
+  squareSource.height = 480;
+
   const img = document.createElement('img');
   img.className = 'game-hero__image';
-  img.src = item.coverImage;
+  img.src = buildVariantImagePath(item.id, 'square', 480);
   img.alt = item.imageAlt;
-  img.width = 800;
-  img.height = 450;
+  img.width = 480;
+  img.height = 480;
+  img.setAttribute('fetchpriority', 'high');
+
+  picture.append(wideSource, squareSource, img);
+
   const figcaption = document.createElement('figcaption');
   figcaption.className = 'game-hero__caption';
   figcaption.textContent = item.imageAlt;
-  figure.append(img, figcaption);
+  figure.append(picture, figcaption);
 
   const charSection = document.createElement('section');
   charSection.id = 'characteristics';
