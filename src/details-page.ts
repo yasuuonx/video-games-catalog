@@ -13,6 +13,7 @@ import { showPageNotice } from './notice.js';
 import type { VideoGame } from './types/game.js';
 
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
+const relatedContainer = requireElement('#details-related', HTMLElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
 const reviewSection = requireElement('#review', HTMLElement);
 const actionsBox = requireElement('#details-actions', HTMLDivElement);
@@ -42,6 +43,7 @@ attachFeedbackForm(reviewForm, reviewSummary, reviewStatus, () => loadedGame);
 
 const view: DetailsView = {
   container: detailsRoot,
+  relatedContainer,
   breadcrumb: breadcrumbCurrent,
   reviewSection,
   actionsBox,

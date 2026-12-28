@@ -521,6 +521,8 @@
   }
 
   .form__group {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
     padding: var(--space-m);
@@ -786,6 +788,8 @@
   }
 
   .filter-form__chips-group {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
     padding: var(--space-m);
@@ -795,13 +799,25 @@
 
   .chips {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     align-items: center;
     gap: var(--space-s);
+    padding-block-end: var(--space-xs);
+  }
+
+  @media (width >= 40rem) {
+    .chips {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      padding-block-end: 0;
+    }
   }
 
   .chip {
     position: relative;
+    flex: 0 0 auto;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     padding-block: var(--space-xs);
@@ -1187,7 +1203,7 @@
 
   .details-list {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xs) var(--space-m);
     margin-block: 0;
   }
@@ -1195,12 +1211,22 @@
   .details-list__row {
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: subgrid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: baseline;
     padding-block: var(--space-xs);
     padding-inline: var(--space-s);
     border-radius: var(--radius-s);
     border-block-end: 1px solid var(--color-border);
+  }
+
+  @media (width >= 40rem) {
+    .details-list {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .details-list__row {
+      grid-template-columns: subgrid;
+    }
   }
 
   .details-list__row:nth-child(odd) {
@@ -1717,5 +1743,228 @@
     gap: var(--space-s);
     margin-block-start: var(--space-l);
     margin-block-end: 0;
+  }
+
+  /* 16.1. Mobile-first каркас каталогу, деталей та таблиці системних вимог */
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "notice"
+      "filters"
+      "stats"
+      "catalog";
+    gap: var(--space-l);
+    align-items: start;
+  }
+
+  .catalog-layout > h1 {
+    grid-area: title;
+    margin-block-end: 0;
+  }
+
+  .catalog-layout > #catalog-notice {
+    grid-area: notice;
+  }
+
+  .catalog-layout > #filters {
+    grid-area: filters;
+    min-inline-size: 0;
+    margin-block-end: 0;
+  }
+
+  .catalog-layout > #stats {
+    grid-area: stats;
+    min-inline-size: 0;
+    margin-block-end: 0;
+  }
+
+  .catalog-layout > #catalog {
+    grid-area: catalog;
+    min-inline-size: 0;
+    margin-block-end: 0;
+  }
+
+  @media (width >= 64rem) {
+    .catalog-layout {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      grid-template-areas:
+        "title title"
+        "notice notice"
+        "filters stats"
+        "filters catalog";
+    }
+
+    .catalog-layout .filter-form__controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .catalog-layout .filter-form__control {
+      flex: none;
+    }
+  }
+
+  .details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "breadcrumbs"
+      "notice"
+      "content"
+      "error"
+      "actions"
+      "related"
+      "review"
+      "back";
+    gap: var(--space-l);
+    align-items: start;
+  }
+
+  .details-layout > .breadcrumbs {
+    grid-area: breadcrumbs;
+    min-inline-size: 0;
+  }
+
+  .details-layout > #details-notice {
+    grid-area: notice;
+    min-inline-size: 0;
+  }
+
+  .details-layout > #details-root {
+    grid-area: content;
+    min-inline-size: 0;
+  }
+
+  .details-layout > #details-error {
+    grid-area: error;
+    min-inline-size: 0;
+  }
+
+  .details-layout > #details-actions {
+    grid-area: actions;
+    min-inline-size: 0;
+  }
+
+  .details-layout > .details-related {
+    grid-area: related;
+    min-inline-size: 0;
+  }
+
+  .details-layout > #review {
+    grid-area: review;
+    min-inline-size: 0;
+  }
+
+  .details-layout > .details-layout__back {
+    grid-area: back;
+    min-inline-size: 0;
+  }
+
+  @media (width >= 64rem) {
+    .details-layout {
+      grid-template-columns: minmax(0, 1fr) 14.5rem;
+      grid-template-areas:
+        "breadcrumbs breadcrumbs"
+        "notice notice"
+        "content related"
+        "error related"
+        "actions related"
+        "review related"
+        "back back";
+    }
+
+    .details-related .catalog-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .data-table--requirements {
+    display: block;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .data-table--requirements thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .data-table--requirements tbody {
+    display: block;
+  }
+
+  .data-table--requirements tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+    margin-block-end: var(--space-m);
+    padding: var(--space-m);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+  }
+
+  .data-table--requirements tbody tr:nth-child(even) {
+    background-color: var(--color-surface-alt);
+  }
+
+  .data-table--requirements .data-table__row-head,
+  .data-table--requirements .data-table__cell {
+    display: block;
+    border: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table--requirements .data-table__cell::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  @media (width >= 40rem) {
+    .data-table--requirements {
+      display: table;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+    }
+
+    .data-table--requirements thead {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+
+    .data-table--requirements tbody {
+      display: table-row-group;
+    }
+
+    .data-table--requirements tbody tr {
+      display: table-row;
+      margin-block-end: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+    }
+
+    .data-table--requirements .data-table__row-head,
+    .data-table--requirements .data-table__cell {
+      display: table-cell;
+      border: 1px solid var(--color-border);
+      padding-block: var(--space-s);
+      padding-inline: var(--space-m);
+    }
+
+    .data-table--requirements .data-table__cell::before {
+      content: none;
+    }
   }
 }

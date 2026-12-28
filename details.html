@@ -25,7 +25,7 @@
     </form>
   </header>
 
-  <main id="main-content" class="page-main details-grid">
+  <main id="main-content" class="page-main details-layout">
     <nav class="breadcrumbs details-grid__full" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
@@ -43,6 +43,8 @@
       <a id="edit-game-link" class="button button--secondary" href="./admin-edit.html">Редагувати позицію</a>
       <button id="delete-game-btn" class="button button--danger" type="button">Видалити позицію</button>
     </div>
+
+    <aside id="details-related" class="details-related" aria-label="Схожі ігри" hidden></aside>
 
     <div id="details-error" class="details-state details-state--error details-grid__full" role="alert" hidden>
       <h2 class="details-state__title">Не вдалося завантажити позицію</h2>
@@ -134,7 +136,7 @@
       </form>
     </section>
 
-    <p class="details-grid__full"><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
+    <p class="details-grid__full details-layout__back"><a href="./index.html">Повернутися до каталогу відеоігор</a></p>
 
     <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-title">
       <form method="dialog">

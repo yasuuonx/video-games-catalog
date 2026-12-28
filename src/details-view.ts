@@ -27,6 +27,7 @@ export type DetailsState =
 
 export interface DetailsView {
   container: HTMLElement;
+  relatedContainer: HTMLElement;
   breadcrumb: HTMLElement;
   reviewSection: HTMLElement;
   actionsBox: HTMLElement;
@@ -64,7 +65,7 @@ function createRequirementsTable(
   wrap.className = 'table-wrap';
 
   const table = document.createElement('table');
-  table.className = 'data-table';
+  table.className = 'data-table data-table--requirements';
 
   const caption = document.createElement('caption');
   caption.className = 'data-table__caption';
@@ -92,10 +93,12 @@ function createRequirementsTable(
 
     const tdMin = document.createElement('td');
     tdMin.className = 'data-table__cell';
+    tdMin.dataset.label = 'Мінімальні';
     tdMin.textContent = req.minimum;
 
     const tdRec = document.createElement('td');
     tdRec.className = 'data-table__cell';
+    tdRec.dataset.label = 'Рекомендовані';
     tdRec.textContent = req.recommended;
 
     tr.append(th, tdMin, tdRec);
@@ -380,6 +383,8 @@ export function renderDetailsState(
     case 'loading': {
       view.errorBox.hidden = true;
       view.actionsBox.hidden = true;
+      view.relatedContainer.hidden = true;
+      view.relatedContainer.replaceChildren();
       view.container.hidden = false;
       view.reviewSection.hidden = true;
       view.breadcrumb.textContent = 'Завантаження…';
@@ -410,10 +415,9 @@ export function renderDetailsState(
         view.template,
         view.baseHref,
       );
-      renderDetails(state.data.item, view.container, [
-        reviewsSection,
-        relatedSection,
-      ]);
+      renderDetails(state.data.item, view.container, [reviewsSection]);
+      view.relatedContainer.replaceChildren(relatedSection);
+      view.relatedContainer.hidden = false;
 
       const editUrl = new URL('./admin-edit.html', view.baseHref);
       editUrl.searchParams.set('id', state.data.item.id);
@@ -433,6 +437,8 @@ export function renderDetailsState(
     case 'not-found': {
       view.errorBox.hidden = true;
       view.actionsBox.hidden = true;
+      view.relatedContainer.hidden = true;
+      view.relatedContainer.replaceChildren();
       view.container.hidden = false;
       renderNotFound(state.id, view.container);
       view.reviewSection.hidden = true;
@@ -445,6 +451,8 @@ export function renderDetailsState(
       view.container.replaceChildren();
       view.container.hidden = true;
       view.actionsBox.hidden = true;
+      view.relatedContainer.hidden = true;
+      view.relatedContainer.replaceChildren();
       view.reviewSection.hidden = true;
       view.errorMessage.textContent = state.message;
       view.retryButton.hidden = !state.canRetry;

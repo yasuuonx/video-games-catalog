@@ -6,6 +6,7 @@ import { attachFeedbackForm } from './feedback.js';
 import { createLatestRequest } from './latest-request.js';
 import { showPageNotice } from './notice.js';
 const detailsRoot = requireElement('#details-root', HTMLDivElement);
+const relatedContainer = requireElement('#details-related', HTMLElement);
 const breadcrumbCurrent = requireElement('#breadcrumb-current', HTMLLIElement);
 const reviewSection = requireElement('#review', HTMLElement);
 const actionsBox = requireElement('#details-actions', HTMLDivElement);
@@ -28,6 +29,7 @@ const requestedId = readItemId(window.location.search);
 attachFeedbackForm(reviewForm, reviewSummary, reviewStatus, () => loadedGame);
 const view = {
     container: detailsRoot,
+    relatedContainer,
     breadcrumb: breadcrumbCurrent,
     reviewSection,
     actionsBox,
