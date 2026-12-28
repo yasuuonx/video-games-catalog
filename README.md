@@ -1,14 +1,13 @@
-# Video Games Catalog - Лабораторна робота № 16
+# Video Games Catalog - Лабораторна робота № 17
 
 **Дисципліна:** Клієнтські технології вебпрограмування  
-**Тема:** Адаптивна переробка каталогу: mobile first, медіазапити, контейнерні запити й адаптивні зображення  
+**Тема:** Доступність, SEO та продуктивність: аудит інтерфейсу й усунення зауважень  
 **Виконавець:** Демченко Станіслав, група ІН 42/1  
 **Репозиторій:** https://github.com/yasuuonx/video-games-catalog  
+**Опублікована сторінка:** https://yasuuonx.github.io/video-games-catalog/
 
-## Результат адаптивної переробки (ЛР № 16)
-- Переведено каркас каталогу, сторінки деталей, форм і таблиці системних вимог на підхід **mobile first** із двома задокументованими точками перелому за вмістом (`40rem` і `64rem`) у синтаксисі діапазонів `(width >= ...)`, без `!important`.
-- Додано навігацію на основі нативного HTML `popover` (`popovertarget="site-nav"`, `aria-current="page"`) без JavaScript на всіх сторінках сайту.
-- Оголошено елементи списків карток контейнерами (`container: card / inline-size`) із компактним варіантом картки у бічній колонці «Схожі ігри» через `@container card (width < 15rem)` та заголовком картки на базі `clamp(... + cqi ...)`.
-- Переведено заголовки та великі відступи на плинні значення `clamp()` із `rem + vw` (WCAG 1.4.4), а кольорові токени — на `light-dark()` із `color-scheme: light dark`.
-- Згенеровано 128 WebP-зображень у `images/` (4 ширини 4:3 для карток + широке 16:9 і квадратне 1:1 кадрування для `<picture>`), додано модуль `src/images.ts`, оновлено `createCard` (`srcset`, `sizes`, `loading="lazy"`) та сторінку деталей (`<picture>` із `fetchpriority="high"`).
-- Додано медіаознаки `@media (pointer: coarse)` (`min-block-size: 2.75rem`) і `@media (hover: hover)` для всіх ефектів наведення.
+## Результат аудиту та виправлень (ЛР № 17)
+- Виконано початковий і повторний аудит у **Lighthouse 13.9.1** (Mobile) для `index.html?source=mock` (медіана 3 запусків), `details.html?id=game-poe2&source=mock` та `admin.html?source=mock`; звіти збережено у `docs/audit/` (`before-*`, `after-*`) і зведено в журналі `docs/audit/issues.md`.
+- **Доступність (WCAG 2.2 AA):** додано `skip-link` на всі 5 сторінок, унікальні `aria-label` для посилань «Детальніше про …» і значків платформ «Платформа: …», не-кольорові маркери (`✓`, підкреслення, `⚠`) для активного чипа, кнопок `aria-pressed="true"` і помилок форм (ахроматопсія).
+- **SEO та структуровані дані:** додано `favicon.svg`, `images/og-cover.webp` (1200×630), `canonical`, Open Graph (`og:*`), `robots.txt`, `sitemap.xml` (19 URL), статичний JSON-LD (`CollectionPage` / `ItemList` з 3 іграми `VideoGame`) на `index.html` та модуль `src/seo.ts` (`updatePageMeta`, `updateGameJsonLd` через `JSON.stringify`) для динамічної сторінки деталей.
+- **Продуктивність (Core Web Vitals):** перші 2 видимі картки каталогу отримують `loading="eager"` і `fetchpriority="high"`; зарезервовано висоту для асинхронного рендеру на `details.html`, що знизило `CLS` з `0.434` до `0` і підняло оцінку `Performance` з `81` до `100`.
