@@ -38,6 +38,31 @@ export default defineConfig(
     },
   },
   {
+    files: ['src/**/*.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'AssignmentExpression > MemberExpression.left[property.name=/^(innerHTML|outerHTML)$/]',
+          message: 'Використовуйте textContent або створення елементів.',
+        },
+        {
+          selector:
+            'CallExpression[callee.property.name=/^(insertAdjacentHTML|write|writeln)$/]',
+          message: 'Вставлення HTML з рядка заборонено.',
+        },
+      ],
+    },
+  },
+  {
+    // jsdom-тести використовують innerHTML лише для монтування статичної розмітки-фікстури
+    files: ['tests/**/*.ts'],
+    rules: {
+      'no-restricted-syntax': 'off',
+    },
+  },
+  {
     files: ['eslint.config.js'],
     ...tseslint.configs.disableTypeChecked,
     languageOptions: {
