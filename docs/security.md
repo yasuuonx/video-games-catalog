@@ -38,9 +38,32 @@
 
 ## 5. Політика безпеки вмісту (CSP)
 
-Політика формується автоматично під час `npm run build` у модулі `csp-plugin.ts` і вбудовується в кожну зібрану HTML-сторінку в `dist/` перед будь-якими скриптами.
+Політика формується автоматично під час `npm run build` у модулі `csp-plugin.ts` (`apply: 'build'`, `order: 'post'`, `injectTo: 'head-prepend'`) і вставляється першим тегом у `<head>` кожної з 6 зібраних HTML-сторінок (`index.html`, `details.html`, `admin.html`, `admin-edit.html`, `about.html`, `404.html`) до виконання скрипту теми.
 
-_(Фактичний рядок політики, SHA-256 хеш скрипту теми, результат `npm audit` та аналіз зауважень Lighthouse додаються на етапі фінальної перевірки збірки.)_
+**Фактичний рядок CSP у зібраних сторінках `dist/*.html`:**
+
+```text
+default-src 'self'; script-src 'self' 'sha256-xmvgKr6pqMAPA4I+K8XWp3kP5o2b8uO10hlzEJEY+1k='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://localhost:3000; object-src 'none'; base-uri 'self'; form-action 'self'
+```
+
+- **SHA-256 хеш вбудованого скрипту теми (`partials/theme-script.html`):** `'sha256-xmvgKr6pqMAPA4I+K8XWp3kP5o2b8uO10hlzEJEY+1k='`
+- Директиви `'unsafe-inline'` (у `script-src`) та `'unsafe-eval'` повністю відсутні.
+- Статичний скрипт `<script type="application/ld+json">` не хешується, оскільки не є виконуваним JavaScript.
+
+### Аудит залежностей (`npm audit`)
+
+Результат `npm audit` для поточного дерева залежностей (`package-lock.json`):
+
+```text
+found 0 vulnerabilities
+```
+
+### Очікувані зауваження аудиту Lighthouse (`Ensure CSP is effective against XSS attacks`)
+
+Для суворої політики в `<meta>` з хешем вбудованого скрипту інформаційний аудит Lighthouse у категорії Best Practices видає два зауваження середньої важливості:
+
+1. **Пропозиція додати `'unsafe-inline'` для сумісності зі старими браузерами:** сучасні браузери, що підтримують CSP Level 2/3 і хеші, ігнорують `'unsafe-inline'` за наявності `'sha256-...'`, однак у застарілих браузерах без підтримки хешів `'unsafe-inline'` повністю зняв би захист від впроваджених скриптів. У проєкті свідомо відмовленося від `'unsafe-inline'`, щоб гарантувати жорстку заборону довільного вбудованого коду.
+2. **Перенесення політики з `<meta>` у заголовок HTTP `Content-Security-Policy`:** на GitHub Pages неможливо налаштовувати власні HTTP-заголовки відповіді, тому `<meta http-equiv="Content-Security-Policy">` є єдиним доступним способом доставки політики на цьому хостингу.
 
 ## 6. Відомі обмеження
 
