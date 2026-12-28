@@ -20,7 +20,12 @@ export default defineConfig(
     },
   },
   {
-    files: ['vite.config.ts', 'html-partials.ts', 'tests/node/**/*.ts'],
+    files: [
+      'vite.config.ts',
+      'html-partials.ts',
+      'csp-plugin.ts',
+      'tests/node/**/*.ts',
+    ],
     languageOptions: {
       globals: globals.node,
       parserOptions: {
