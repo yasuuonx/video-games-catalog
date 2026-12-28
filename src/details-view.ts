@@ -15,7 +15,7 @@ import {
   SQUARE_IMAGE_WIDTHS,
   WIDE_IMAGE_WIDTHS,
 } from './images.js';
-import { updatePageMeta } from './seo.js';
+import { updateGameJsonLd, updatePageMeta } from './seo.js';
 import type { Requirement, VideoGame } from './types/game.js';
 import type { Review } from './types/review.js';
 
@@ -472,6 +472,7 @@ export function renderDetailsState(
       view.actionsBox.hidden = false;
       view.reviewSection.hidden = false;
       updatePageMeta(state.data.item, view.baseHref);
+      updateGameJsonLd(state.data.item, view.baseHref);
       view.breadcrumb.textContent = state.data.item.title;
       view.onGameLoaded?.(state.data.item);
       break;
