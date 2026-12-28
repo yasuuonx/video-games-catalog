@@ -4,6 +4,7 @@ import { REQUEST_TIMEOUT_MS } from './config.js';
 import { isAbortError } from './errors.js';
 import { withTimeout } from './latest-request.js';
 import { describeError } from './load-state.js';
+import { updateWithTransition } from './motion.js';
 import { DEFAULT_RETRY_ATTEMPTS, DEFAULT_RETRY_BASE_DELAY_MS, retry, } from './retry.js';
 export function createEmptyState({ hasData = false, query = '', categoryLabel = '', completedOnly = false, } = {}) {
     const item = document.createElement('li');
@@ -66,12 +67,14 @@ export async function loadCatalog(service, view, query, signal, options = {}) {
         if (normalizedQuery.page !== query.page) {
             options.onPageNormalized?.(normalizedQuery.page);
         }
-        if (pageResult.data.length === 0) {
-            renderCatalogState(view, { status: 'empty' }, normalizedQuery);
-        }
-        else {
-            renderCatalogState(view, { status: 'success', data: pageResult }, normalizedQuery);
-        }
+        await updateWithTransition(() => {
+            if (pageResult.data.length === 0) {
+                renderCatalogState(view, { status: 'empty' }, normalizedQuery);
+            }
+            else {
+                renderCatalogState(view, { status: 'success', data: pageResult }, normalizedQuery);
+            }
+        });
         if (options.focusHeading) {
             view.heading.focus();
         }

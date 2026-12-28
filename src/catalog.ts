@@ -5,6 +5,7 @@ import { isAbortError } from './errors.js';
 import type { GameService } from './game-service.js';
 import { withTimeout } from './latest-request.js';
 import { describeError } from './load-state.js';
+import { updateWithTransition } from './motion.js';
 import {
   DEFAULT_RETRY_ATTEMPTS,
   DEFAULT_RETRY_BASE_DELAY_MS,
@@ -126,15 +127,17 @@ export async function loadCatalog(
       options.onPageNormalized?.(normalizedQuery.page);
     }
 
-    if (pageResult.data.length === 0) {
-      renderCatalogState(view, { status: 'empty' }, normalizedQuery);
-    } else {
-      renderCatalogState(
-        view,
-        { status: 'success', data: pageResult },
-        normalizedQuery,
-      );
-    }
+    await updateWithTransition(() => {
+      if (pageResult.data.length === 0) {
+        renderCatalogState(view, { status: 'empty' }, normalizedQuery);
+      } else {
+        renderCatalogState(
+          view,
+          { status: 'success', data: pageResult },
+          normalizedQuery,
+        );
+      }
+    });
 
     if (options.focusHeading) {
       view.heading.focus();

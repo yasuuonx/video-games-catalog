@@ -1828,12 +1828,22 @@
   }
 
   .catalog-list__item {
+    view-transition-name: match-element;
     animation: card-in var(--duration-normal) var(--ease-out) both;
     animation-delay: calc(var(--index, 0) * var(--stagger-step));
   }
 
   .catalog-list__item:has(.card--skeleton) {
+    view-transition-name: none;
     animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
   }
 
   .pagination {
