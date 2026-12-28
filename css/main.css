@@ -1189,6 +1189,7 @@
 @layer components {
   /* 9.3. Дворівнева підсітка картки, пропорції 3/4, псевдокласи та ::before */
   .catalog-list__item {
+    container: card / inline-size;
     display: grid;
     grid-row: span 4;
     grid-template-rows: subgrid;
@@ -1212,6 +1213,10 @@
     padding-block-start: calc(var(--space-l) + 4px);
   }
 
+  .card__title {
+    font-size: clamp(1rem, 0.9rem + 1.5cqi, 1.4rem);
+  }
+
   .card::before {
     content: "";
     position: absolute;
@@ -1226,13 +1231,43 @@
 
   .card__image {
     inline-size: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
   }
 
   .card__footer {
     margin-block-start: 0;
     align-self: end;
+  }
+
+  @container card (width < 15rem) {
+    .card {
+      grid-row: auto;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      grid-template-rows: auto;
+      column-gap: var(--space-s);
+      row-gap: var(--space-xs);
+      padding: var(--space-m);
+      padding-block-start: calc(var(--space-m) + 4px);
+    }
+
+    .card__image {
+      grid-row: 1 / -1;
+      grid-column: 1;
+      aspect-ratio: 1;
+      align-self: start;
+    }
+
+    .card > :not(.card__image) {
+      grid-column: 2;
+    }
+
+    .card__desc-box,
+    .card__description,
+    .card__actions [data-action="toggle-description"],
+    .card__actions [data-action="mark-completed"] {
+      display: none;
+    }
   }
 }
 @layer components {
@@ -1685,7 +1720,7 @@
 
   .skeleton-box--image {
     inline-size: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 3;
   }
 
   .skeleton-box--desc {
